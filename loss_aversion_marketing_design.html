@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1回：損失回避とプロスペクト理論①｜行動経済学 × マーケティングデザイン</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --rose: #f43f5e; --indigo: #818cf8;
+    --green: #22c55e; --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
+  .tag { display: inline-block; background: rgba(244,63,94,0.2); color: var(--rose); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--rose); margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+
+  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .badge { color: var(--rose); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .slider-box { background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; }
+  .range-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+  input[type=range] { flex: 1; accent-color: var(--rose); cursor: pointer; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .stat { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 1.7rem; font-weight: 900; margin-bottom: 4px; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); }
+  .tab-btn.active { background: var(--indigo); color: #0f172a; }
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; align-items: center; }
+  .preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 16px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .info ul { padding-left: 18px; }
+  .info li { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">JNS 行動経済学 講義・体験デモ 第1回</div>
+    <h1>損失回避とプロスペクト理論</h1>
+    <div class="lead">「1万円を得る喜び」より「1万円を失う痛み」が約2倍強い心理とデザイン応用</div>
+  </header>
+
+  <!-- Demo 1: Coin Flip Loss Aversion Simulator -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 01｜コイン投げ実験シミュレーター</div>
+    <div class="sim-title">裏が出たら「-10,000円」。表でいくらもらえるなら参加する？</div>
+    <div class="slider-box">
+      <div style="font-size:0.95rem; font-weight:700;">表が出たときの賞金額を動かして、合理的期待値と心理的バランスを比較しよう：</div>
+      <div class="range-row">
+        <span style="font-size:0.85rem;">10,000円</span>
+        <input type="range" id="winSlider" min="10000" max="30000" step="1000" value="15000" oninput="updateCoin()">
+        <span style="font-size:0.85rem;">30,000円</span>
+      </div>
+      <div class="result-grid">
+        <div class="stat">
+          <div class="stat-val" id="winAmt" style="color:var(--green);">+15,000円</div>
+          <div class="stat-lbl">表が出たときの賞金（裏は -10,000円）</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="evAmt" style="color:var(--indigo);">+2,500円</div>
+          <div class="stat-lbl">数学的な期待値（50%平均）</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="psychVerdict" style="color:var(--rose);">参加しない（多数派）</div>
+          <div class="stat-lbl">損失回避係数 λ≒2.0 での直感判定</div>
+        </div>
+      </div>
+      <p id="coinNote" style="font-size:0.85rem; color:#cbd5e1; margin-top:12px;">
+        期待値は +2,500円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、約7〜8割の人が断ります！
+      </p>
+    </div>
+  </section>
+
+  <!-- Demo 2: Endowment Effect (Mug Experiment) -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 02｜カーネマンのマグカップ実験（保有効果）</div>
+    <div class="sim-title">「まだ持っていない人」vs「たった今もらった人」の価格差</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="m1" onclick="setMug('buyer')">購入者グループ（まだ持っていない）</button>
+      <button class="tab-btn" id="m2" onclick="setMug('seller')">所有者グループ（自分のマグになった直後）</button>
+    </div>
+    <div class="demo-grid">
+      <div class="preview">
+        <div style="font-weight:800; color:var(--indigo); margin-bottom:6px;" id="mugRole">🛒 購入者への質問</div>
+        <p id="mugPrompt" style="font-size:0.95rem; color:#f8fafc;">
+          「この大学ロゴ入りマグカップを、あなたは最大いくらまでなら買いますか？（支払意思額：WTP）」
+        </p>
+      </div>
+      <div class="stat" style="padding:18px;">
+        <div class="stat-val" id="mugPrice" style="color:var(--indigo); font-size:2.4rem;">約 450円</div>
+        <div class="stat-lbl" id="mugSub">実験での中央値（約$2.87）</div>
+        <p id="mugDesc" style="font-size:0.82rem; color:#cbd5e1; margin-top:8px;">
+          まだ自分の物ではないため、冷静に「妥当な価格」で見積もります。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="info">
+      <h3 style="color:var(--rose);">📉 プロスペクト理論の3大特徴</h3>
+      <ul>
+        <li><b>参照点依存性</b>：今の状態（参照点）と比べて「得か損か」で判断する。</li>
+        <li><b>損失回避性（λ≒2.0）</b>：失う痛みは得る喜びの約2倍強い。</li>
+        <li><b>感応度逓減性</b>：金額が大きくなるほど差額の感覚が鈍くなる。</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3 style="color:var(--green);">🎨 誠実なマーケティングデザイン応用</h3>
+      <ul>
+        <li><b>30日間無料お試し（保有効果）</b>：まず体験してもらい「手放したくない価値」を実感してもらう（1タップ解約を明記）。</li>
+        <li><b>返品・返金保証＆送料無料</b>：「買ったら損するかも」という損失不安を先回り解消。</li>
+        <li><b>過度な恐怖煽り（フィア・モンガリング）の禁止</b>：事実に基づく誠実なリスク提示を守る。</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・体験デモ 第1回</footer>
+</div>
+
+<script>
+function updateCoin(){
+  const w = parseInt(document.getElementById('winSlider').value, 10);
+  const ev = (w - 10000) / 2;
+  document.getElementById('winAmt').innerText = '+' + w.toLocaleString() + '円';
+  document.getElementById('evAmt').innerText = (ev >= 0 ? '+' : '') + ev.toLocaleString() + '円';
+  const v = document.getElementById('psychVerdict');
+  const n = document.getElementById('coinNote');
+  if(w < 20000){
+    v.innerText = '参加しない（多数派）'; v.style.color = '#f43f5e';
+    n.innerText = `期待値は +${ev.toLocaleString()}円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、多くの人が断ります。`;
+  } else if(w === 20000){
+    v.innerText = 'ちょうど半々（均衡点）'; v.style.color = '#f59e0b';
+    n.innerText = '賞金が損失の「約2倍（+20,000円）」になって初めて、心理的な損得が釣り合い半数が参加するようになります！';
+  } else {
+    v.innerText = '参加する（多数派）'; v.style.color = '#22c55e';
+    n.innerText = '損失の2倍を超えるリターンが提示されて初めて、損失回避の壁を超えて行動が起きやすくなります。';
+  }
+}
+function setMug(mode){
+  document.getElementById('m1').classList.toggle('active', mode==='buyer');
+  document.getElementById('m2').classList.toggle('active', mode==='seller');
+  if(mode==='buyer'){
+    document.getElementById('mugRole').innerText = '🛒 購入者への質問';
+    document.getElementById('mugPrompt').innerText = '「この大学ロゴ入りマグカップを、あなたは最大いくらまでなら買いますか？（支払意思額：WTP）」';
+    document.getElementById('mugPrice').innerText = '約 450円'; document.getElementById('mugPrice').style.color = '#818cf8';
+    document.getElementById('mugSub').innerText = '実験での中央値（約$2.87）';
+    document.getElementById('mugDesc').innerText = 'まだ自分の物ではないため、冷静に「妥当な価格」で見積もります。';
+  } else {
+    document.getElementById('mugRole').innerText = '☕ 所有者への質問（保有効果）';
+    document.getElementById('mugPrompt').innerText = '「今あなたに差し上げたこのマグカップを、最低いくらなら手放して売ってもいいですか？（受入意思額：WTA）」';
+    document.getElementById('mugPrice').innerText = '約 1,100円'; document.getElementById('mugPrice').style.color = '#f43f5e';
+    document.getElementById('mugSub').innerText = '実験での中央値（約$7.12＝約2.5倍！）';
+    document.getElementById('mugDesc').innerText = '一度「自分の物」になった瞬間、手放すことが「損失」に変わり、同じマグの価値が2倍以上に跳ね上がります。';
+  }
+}
+</script>
+</body>
+</html>

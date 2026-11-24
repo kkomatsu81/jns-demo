@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第7回 体験デモ｜ピーク・エンドの法則（感情カーブ・エディタ）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero { background: linear-gradient(135deg, #881337, #be123c); border: 1px solid #fb7185; border-radius: 16px; padding: 24px 28px; }
+    .hero .tag { display: inline-block; background: #fecdd3; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero p { color: #ffe4e6; font-size: 15px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
+    .card h2 { font-size: 20px; color: #fb7185; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
+    canvas { width: 100%; background: #0f172a; border-radius: 12px; border: 1px solid #334155; }
+    .ctrl { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .ctrl label { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
+    input[type=range] { width: 100%; accent-color: #fb7185; cursor: pointer; }
+    .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .sc { background: #1e293b; border-radius: 10px; padding: 10px; text-align: center; }
+    .sc .l { font-size: 12px; color: #94a3b8; }
+    .sc .v { font-size: 26px; font-weight: 800; color: #fbbf24; }
+    .note { background: #3b0764; border-left: 4px solid #fb7185; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; color: #fce7f3; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="tag">第7回 インタラクティブ体験デモ</div>
+      <h1>ピーク・エンドの法則（感情カーブ・エディタ）</h1>
+      <p>カフェ・EC体験の「ピーク」「マイナス・ピーク」「エンド」を動かして、記憶の星評価がどう変わるか体感しよう！</p>
+    </div>
+
+    <div class="card">
+      <h2>1. カスタマージャーニー感情カーブ・シミュレーター</h2>
+      <div class="grid">
+        <canvas id="cv" width="480" height="320"></canvas>
+        <div class="ctrl">
+          <div><label><span>① 予約・入店（序盤）</span><span id="v0">70</span></label><input type="range" id="s0" min="10" max="100" value="70" /></div>
+          <div><label><span>② 待ち時間・決済（マイナス起きやすい点）</span><span id="v1">65</span></label><input type="range" id="s1" min="10" max="100" value="65" /></div>
+          <div><label><span>③ 商品・開封体験（プラスのピーク）</span><span id="v2">95</span></label><input type="range" id="s2" min="10" max="100" value="95" /></div>
+          <div><label><span>④ 見送り・完了画面（エンド）</span><span id="v3">90</span></label><input type="range" id="s3" min="10" max="100" value="90" /></div>
+          <div class="scores">
+            <div class="sc"><div class="l">全体の単純平均</div><div class="v" id="avgSc" style="color:#94a3b8;">80点</div></div>
+            <div class="sc"><div class="l">記憶の星評価（ピーク・エンド）</div><div class="v" id="memSc">★ 4.6</div></div>
+          </div>
+          <div class="note" id="diag"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const ids = ["s0", "s1", "s2", "s3"];
+    const labels = ["入店", "待ち/決済", "商品/開封", "見送り/終了"];
+    function update() {
+      const vals = ids.map((id, i) => {
+        const v = Number(document.getElementById(id).value);
+        document.getElementById("v" + i).textContent = v;
+        return v;
+      });
+      const avg = vals.reduce((a, b) => a + b, 0) / 4;
+      const maxV = Math.max(...vals), minV = Math.min(...vals), endV = vals[3];
+      // Negative peaks weigh heavily in memory (loss aversion)
+      const peakVal = minV < 40 ? minV : maxV;
+      const mem = (peakVal + endV) / 2;
+      const stars = (1 + (mem / 100) * 4).toFixed(1);
+      document.getElementById("avgSc").textContent = Math.round(avg) + "点";
+      document.getElementById("memSc").textContent = "★ " + stars;
+
+      const diag = document.getElementById("diag");
+      if (minV < 40) diag.innerHTML = "<b>⚠ マイナス・ピーク発生！</b> 1か所でも強い不快（待ち時間・エラー等）があると、他の工程が良くても記憶の評価が急落します。";
+      else if (endV < 50) diag.innerHTML = "<b>⚠ エンド体験が悪化！</b> 最後（会計・見送り・解約）の印象が悪いと『もう行かない』記憶になってしまいます。";
+      else if (maxV >= 85 && endV >= 85) diag.innerHTML = "<b>🌟 理想的なピーク・エンド設計！</b> 途中に小さな波があっても、強烈なハイライト＋気持ちよい終わり方で高評価＆口コミが生まれます！";
+      else diag.innerHTML = "<b>💡 平坦な体験（記憶に残りにくい）</b>：悪くはないですが、意図的なプラスのピークや最後のサプライズを1つ作ると口コミ率が跳ね上がります。";
+
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const pad = 42, W = cv.width - pad * 2, H = cv.height - pad * 2;
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad + (H * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + W, y); ctx.stroke();
+      }
+      ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 4;
+      ctx.beginPath();
+      vals.forEach((v, i) => {
+        const x = pad + (W * i) / 3, y = pad + H - (v / 100) * H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      vals.forEach((v, i) => {
+        const x = pad + (W * i) / 3, y = pad + H - (v / 100) * H;
+        ctx.fillStyle = v < 40 ? "#ef4444" : (i === 3 || v === maxV ? "#fbbf24" : "#38bdf8");
+        ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "12px Meiryo";
+        ctx.fillText(labels[i], x - 24, cv.height - 12);
+        ctx.fillText(v + "点", x - 14, y - 14);
+      });
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

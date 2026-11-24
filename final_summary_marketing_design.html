@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第13回 体験デモ｜実務場面×行動経済学12概念 逆引き診断＆倫理チェッカー</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero { background: linear-gradient(135deg, #1e1b4b, #0f766e); border: 1px solid #2dd4bf; border-radius: 16px; padding: 24px 28px; }
+    .hero .tag { display: inline-block; background: #5eead4; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 27px; margin-bottom: 6px; }
+    .hero p { color: #ccfbf1; font-size: 14.5px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
+    .card h2 { font-size: 20px; color: #38bdf8; margin-bottom: 12px; }
+    .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .scene-btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 14px; color: #f8fafc; cursor: pointer; text-align: left; font-family: inherit; transition: 0.15s; }
+    .scene-btn:hover, .scene-btn.active { border-color: #38bdf8; background: #172554; }
+    .scene-btn b { display: block; color: #fbbf24; font-size: 15px; margin-bottom: 4px; }
+    .scene-btn span { font-size: 12.5px; color: #cbd5e1; }
+    .out-box { margin-top: 16px; background: #0f172a; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 18px; }
+    .chk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .chk-item { background: #0f172a; border: 1px solid #475569; border-radius: 10px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .chk-item input { margin-top: 4px; transform: scale(1.3); accent-color: #10b981; }
+    .eth-res { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    @media (max-width: 760px) { .btn-grid, .chk-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="tag">第13回 総まとめ・インタラクティブ実務ツール</div>
+      <h1>実務場面 × 行動経済学12概念 逆引き診断＆倫理チェッカー</h1>
+      <p>最終課題の企画書を作るとき、まず「どこで顧客が止まっているか」を選んで最適な2概念を探そう！</p>
+    </div>
+
+    <div class="card">
+      <h2>1. 顧客が止まっている場所から逆引き（クリックして表示）</h2>
+      <div class="btn-grid">
+        <button class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
+        <button class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
+        <button class="scene-btn" onclick="pick(2, this)"><b>③ 初回登録・決済で止まる</b><span>面倒・失敗が怖くてボタンを押せない</span></button>
+        <button class="scene-btn" onclick="pick(3, this)"><b>④ トライアル後に解約される</b><span>無料から有料へ移ってもらえない</span></button>
+        <button class="scene-btn" onclick="pick(4, this)"><b>⑤ 待ち時間・体験で星1レビュー</b><span>リピートや口コミにつながらない</span></button>
+        <button class="scene-btn" onclick="pick(5, this)"><b>⑥ キャンペーンが拡散されない</b><span>応募されない・どうせ当たらない</span></button>
+      </div>
+      <div class="out-box" id="outBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. 企画書・施策の「倫理4基準」セルフチェッカー</h2>
+      <div class="chk-list">
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性</b><br><span style="font-size:12.5px; color:#94a3b8;">在庫・期限・実績・比較価格はすべて事実に基づく</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>② 透明性</b><br><span style="font-size:12.5px; color:#94a3b8;">税込総額・更新日・対象外条件が申込前に一目で分かる</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>③ 退出可能性</b><br><span style="font-size:12.5px; color:#94a3b8;">解約・オプション解除が申込と同じチャネルで簡単</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>④ 利益の向き</b><br><span style="font-size:12.5px; color:#94a3b8;">「事実を全部そのまま出しても成り立つ」顧客本位の設計</span></div></label>
+      </div>
+      <div class="eth-res" id="ethRes" style="background:#334155; color:#e2e8f0;">4つすべてにチェックが入る企画に仕上げましょう！</div>
+    </div>
+  </div>
+  <script>
+    const DATA = [
+      { title: "① 広告・集客で素通りされる", rec: "利用可能性ヒューリスティクス（第8回） × フレーミング効果（第9回） × 社会的証明（第12回）",
+        ideas: ["抽象スペックをやめ、ターゲットに近い顧客の具体的な利用シーンを1枚で見せる", "「脂肪分25%」→「赤身75%」のように事実ベースでポジティブに言い換える", "「大学生1,200人が利用中」など実在の属性つき実績を添える"],
+        ng: "架空の口コミ（ステマ）や、まれな事故を煽る恐怖訴求はNG！" },
+      { title: "② 料金表・比較で迷って離脱", rec: "選択過多対策（第8回） × アンカリング効果（第10回） × 参照点依存性（第2回）",
+        ideas: ["12プラン羅列をやめ「誰向けか」を明記した3プラン（松竹梅）に整理する", "上位プランを先に示しつつ、本命プランに根拠ある「一番人気」ラベルを付ける", "30秒の2問診断で迷いを解消する"],
+        ng: "販売実績のない架空の通常価格（二重価格）や、実在しないおとりプランはNG！" },
+      { title: "③ 初回登録・決済で止まる", rec: "現在バイアス（第6回） × 損失回避（第1回） × 確実性効果（第4回）",
+        ideas: ["登録前に30秒で1問体験させ、開始摩擦（現在コスト）をゼロにする", "「14日間100%全額返金保証（Web1分で完結）」で最後の1%の不安を消す", "送料無料までの残り金額ゲージを可視化する"],
+        ng: "返金条件を規約の奥に隠したり、有料オプションを初期チェックONにするのはNG！" },
+      { title: "④ トライアル後に解約される", rec: "保有効果（第5回） × メンタル・アカウンティング（第5回） × 誠実なデフォルト（第11回）",
+        ideas: ["終了3日前に「30日間の積み上げ資産（作品数・学習時間）」レポートを届ける", "年額を「1日約33円（年額12,000円税込）」と総額併記で日常財布へ移す", "解約リンクも同じ画面に明記し、信頼で選ばれる設計にする"],
+        ng: "事前通知なしの自動課金や、データ人質で引き止める設計はNG！" },
+      { title: "⑤ 待ち時間・体験で星1レビュー", rec: "ピーク・エンドの法則（第7回） × 参照点依存性（第2回） × 快楽編集（第3回）",
+        ideas: ["最優先でマイナス・ピーク（見通しのない行列・エラー）をQR通知等で解消する", "開封の儀式や30秒ガイド動画でプラスのピークを1つ作る", "解約・退店画面まで気持ちよく見送り、再加入と推奨につなげる"],
+        ng: "解約だけ電話受付のローチモーテルや、期待を盛りすぎる過剰広告はNG！" },
+      { title: "⑥ キャンペーンが拡散されない", rec: "可能性効果 × 確実性効果（第4回） × 希少性（第12回）",
+        ideas: ["「応募者全員に50円OFF（100%確実）」＋「Wチャンス抽選5名に1万円（可能性）」のハイブリッド設計", "締切は「本日中」ではなく具体的な日時（10/14 23:59まで）を明記", "在庫連動の誠実な残数表示で納得感を高める"],
+        ng: "使えない高額条件クーポンを「全員当選！」と煽ったり、リセットされる偽タイマーはNG！" }
+    ];
+    function pick(idx, btn) {
+      document.querySelectorAll(".scene-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = DATA[idx];
+      document.getElementById("outBox").innerHTML = `
+        <div style="font-size:13px; color:#38bdf8; font-weight:800;">おすすめ概念の組み合わせ</div>
+        <div style="font-size:19px; font-weight:800; color:#fbbf24; margin:4px 0 10px;">${d.rec}</div>
+        <ul style="padding-left:20px; font-size:14px; color:#e2e8f0; margin-bottom:10px;">
+          ${d.ideas.map(x => `<li style="margin-bottom:4px;">${x}</li>`).join("")}
+        </ul>
+        <div style="background:#4c0519; border-left:4px solid #f43f5e; padding:8px 12px; border-radius:6px; font-size:13.5px; color:#ffe4e6;"><b>⚠ 倫理・法規の注意点：</b>${d.ng}</div>
+      `;
+    }
+    pick(0, document.querySelector(".scene-btn.active"));
+    function checkEth() {
+      const cnt = document.querySelectorAll(".chk-item input:checked").length;
+      const box = document.getElementById("ethRes");
+      if (cnt === 4) { box.style.background = "#064e3b"; box.style.color = "#a7f3d0"; box.textContent = "✅ 4基準すべてクリア！誠実で信頼されるマーケティングデザインです！"; }
+      else { box.style.background = "#334155"; box.style.color = "#e2e8f0"; box.textContent = `現在 ${cnt} / 4 項目クリア：残りの基準も確認してダークパターンをゼロにしよう！`; }
+    }
+  </script>
+</body>
+</html>

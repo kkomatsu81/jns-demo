@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11回：デフォルト効果とナッジ｜行動経済学 × マーケティングデザイン</title>
+<style>
+  :root {
+    --bg-main: #0f172a;
+    --card-bg: #1e293b;
+    --accent-blue: #0284c7;
+    --accent-cyan: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --text-white: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-white);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 30px 10px 20px;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 30px;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(2, 132, 199, 0.2);
+    color: var(--accent-cyan);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border: 1px solid var(--accent-blue);
+  }
+  h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .lead { font-size: 1.1rem; color: var(--text-muted); }
+
+  /* Interactive Simulator */
+  .interactive-section {
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+  }
+  .section-badge {
+    color: var(--accent-cyan);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sim-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tab-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: #334155;
+    color: var(--text-white);
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--accent-blue);
+    color: white;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+  }
+
+  .demo-box {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .form-card {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .form-title { font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
+  .form-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 8px;
+    border: 1.5px solid #475569;
+  }
+  .stat-num {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    transition: 0.3s;
+  }
+  .stat-label { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* Grid of Concepts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .card h3 { font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 12px; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+  }
+
+  /* Ethics Table */
+  .table-box {
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  th { background: #0f172a; color: var(--accent-cyan); font-weight: bold; }
+  tr:hover { background: rgba(255,255,255,0.02); }
+
+  footer {
+    text-align: center;
+    padding: 25px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid #334155;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="tag">JNS 行動経済学 講義・演習 第11回</div>
+    <h1>デフォルト効果とナッジ</h1>
+    <div class="lead">初期設定の力・オプトイン／オプトアウト・選択アーキテクチャの倫理</div>
+  </header>
+
+  <!-- Interactive Simulation: Organ Donation Opt-in vs Opt-out -->
+  <section class="interactive-section">
+    <div class="section-badge">Interactive Demo 01</div>
+    <div class="sim-title">初期設定（デフォルト）が変える意思決定実験</div>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">
+      ジョンソン＆ゴールドシュタイン（2003）の実証研究をシミュレーション。フォームの初期状態を切り替えてみましょう。
+    </p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="btnOptIn" onclick="switchMode('optin')">オプトイン方式（ドイツ・デンマーク等）</button>
+      <button class="tab-btn" id="btnOptOut" onclick="switchMode('optout')">オプトアウト方式（フランス・オーストリア等）</button>
+    </div>
+
+    <div class="demo-box">
+      <div class="form-card">
+        <div class="form-title" id="formHeader">📝 登録申請フォーム（オプトイン）</div>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;" id="formPrompt">
+          臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。
+        </p>
+        <label class="form-item">
+          <input type="checkbox" id="checkConsent">
+          <span id="labelConsent" style="font-size: 0.88rem;">提供の意思に同意して登録する</span>
+        </label>
+        <button style="width: 100%; padding: 10px; background: var(--accent-blue); border: none; color: white; border-radius: 6px; font-weight: bold; cursor: pointer;">
+          申請を完了する
+        </button>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-num" id="statRate" style="color: var(--accent-red);">12%</div>
+        <div class="stat-label">実際の国民同意率（実証データ）</div>
+        <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 10px;" id="statDesc">
+          「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Concepts: 3 Mechanisms & EAST -->
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="color: var(--accent-cyan);">🧠 デフォルト効果が働く3大心理</h3>
+      <p>なぜ人間は初期設定を変更しないのか？</p>
+      <div style="font-size: 0.9rem; line-height: 1.7; color: #cbd5e1;">
+        <b>1. 現状維持バイアス</b>：現状を変更することに伴うリスク・後悔を避けようとする損失回避心理。<br>
+        <b>2. 認知負荷の節約</b>：設定変更のための比較・検討・操作のエネルギーを脳が節約する。<br>
+        <b>3. 推奨のシグナル</b>：「専門家や開発者が選んだ最も安全・標準的な値」だと暗黙に信頼する。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color: var(--accent-green);">⚡ EASTフレームワーク（BIT提唱）</h3>
+      <p>人々の行動を無理なく後押しする4原則</p>
+      <div style="font-size: 0.9rem; line-height: 1.7; color: #cbd5e1;">
+        <b>• Easy（簡単に）</b>：デフォルト設定を最適化し、クリック・入力を最小化。<br>
+        <b>• Attractive（魅力的に）</b>：視覚的バッジやパーソナライズで注意を惹く。<br>
+        <b>• Social（社会的に）</b>：「80%の学生が選んでいます」と同調意識を促す。<br>
+        <b>• Timely（タイムリーに）</b>：決定を下す直前の最も効果的なタイミングで提示。
+      </div>
+    </div>
+  </div>
+
+  <!-- Nudge vs Dark Pattern -->
+  <section class="table-box">
+    <h3 style="font-size: 1.3rem; margin-bottom: 6px; color: #f8fafc;">⚖️ 誠実なナッジ vs ダークパターン（欺瞞的UI）の対比</h3>
+    <p style="color: var(--text-muted); font-size: 0.9rem;">
+      デザイナー・事業者が守るべき倫理と、改正特定商取引法・GDPRなどの法規制境界線
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>誠実なナッジ（Choice Architecture）</th>
+          <th>ダークパターン（Dark Patterns）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>初期設定（デフォルト）</b></td>
+          <td>ユーザーの長期的な利益・健康・学習を助けるスマートデフォルト（変更もワンクリック）</td>
+          <td>スニーク・イントゥ・バスケット（不要な有料オプションや定期購入を勝手に追加）</td>
+        </tr>
+        <tr>
+          <td><b>同意・チェックボックス</b></td>
+          <td>自発的かつ明確な意思表示（オプトイン）。事前チェックなし</td>
+          <td>事前チェック済みボックス（Pre-ticked box）。解除しないと課金される仕掛け</td>
+        </tr>
+        <tr>
+          <td><b>解約・変更手続き</b></td>
+          <td>加入時と同等のシンプルさで簡単に設定変更・解約可能</td>
+          <td>ローチモーテル（解約ボタンを隠す、電話のみ、何重もの引き止めアンケート）</td>
+        </tr>
+        <tr>
+          <td><b>法規制・ガイドライン</b></td>
+          <td>改正特商法・GDPR・消費者契約法に完全適合。高い信頼を獲得</td>
+          <td>行政処分・罰則の対象。短期的売上と引き換えにブランド信用を失墜</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・演習 第11回
+  </footer>
+</div>
+
+<script>
+function switchMode(mode) {
+  const btnIn = document.getElementById('btnOptIn');
+  const btnOut = document.getElementById('btnOptOut');
+  const fHeader = document.getElementById('formHeader');
+  const fPrompt = document.getElementById('formPrompt');
+  const chk = document.getElementById('checkConsent');
+  const lbl = document.getElementById('labelConsent');
+  const sRate = document.getElementById('statRate');
+  const sDesc = document.getElementById('statDesc');
+
+  if (mode === 'optin') {
+    btnIn.classList.add('active');
+    btnOut.classList.remove('active');
+    fHeader.innerText = '📝 登録申請フォーム（オプトイン方式）';
+    fPrompt.innerText = '臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。';
+    chk.checked = false;
+    lbl.innerText = '提供の意思に同意して登録する';
+    sRate.innerText = '12%';
+    sRate.style.color = 'var(--accent-red)';
+    sDesc.innerText = '「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。';
+  } else {
+    btnOut.classList.add('active');
+    btnIn.classList.remove('active');
+    fHeader.innerText = '📝 登録申請フォーム（オプトアウト方式）';
+    fPrompt.innerText = '初期状態で臓器提供に同意となっています。拒否したい方のみチェックを入れてください。';
+    chk.checked = false;
+    lbl.innerText = '臓器提供を拒否する';
+    sRate.innerText = '99.9%';
+    sRate.style.color = 'var(--accent-green)';
+    sDesc.innerText = '初期設定を「提供する」に置くだけで、変更の手間と現状維持バイアスが働き、ほぼ全員が同意状態を維持します。';
+  }
+}
+</script>
+
+</body>
+</html>

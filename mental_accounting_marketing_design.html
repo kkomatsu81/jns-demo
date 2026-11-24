@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第5回 体験デモ｜メンタル・アカウンティングと保有効果</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero { background: linear-gradient(135deg, #064e3b, #0f766e); border: 1px solid #14b8a6; border-radius: 16px; padding: 24px 28px; }
+    .hero .tag { display: inline-block; background: #5eead4; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero p { color: #ccfbf1; font-size: 15px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
+    .card h2 { font-size: 20px; color: #2dd4bf; margin-bottom: 12px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    .btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 18px; color: #f8fafc; text-align: left; cursor: pointer; font-family: inherit; transition: 0.15s; }
+    .btn:hover { border-color: #2dd4bf; background: #134e4a; }
+    .btn h3 { font-size: 17px; color: #fbbf24; margin-bottom: 6px; }
+    .btn p { font-size: 14px; color: #cbd5e1; }
+    .res { display: none; margin-top: 14px; background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #ecfdf5; }
+    .price-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 700; font-family: inherit; }
+    .tab.active { background: #0d9488; border-color: #2dd4bf; color: #fff; }
+    .big-price { font-size: 36px; font-weight: 800; color: #5eead4; margin: 6px 0; }
+    @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="tag">第5回 インタラクティブ体験デモ</div>
+      <h1>メンタル・アカウンティング（心の会計）と保有効果</h1>
+      <p>同じ1万円なのに判断が変わる「頭の中の財布分け」と、自分のものになると手放せない心理を体感しよう！</p>
+    </div>
+
+    <div class="card">
+      <h2>1. 体験実験A：1万円のライブチケット紛失実験</h2>
+      <p style="font-size:14px; color:#cbd5e1;">あなたは楽しみにしていたライブ（10,000円）に来ました。次の2つの場面で、もう1回10,000円払って入場しますか？</p>
+      <div class="choice-grid">
+        <button class="btn" onclick="show('r1','A')">
+          <h3>ケースA：チケットを紛失</h3>
+          <p>事前に買った1万円のチケットを入り口で無くした！当日券をもう1万円で買う？</p>
+        </button>
+        <button class="btn" onclick="show('r1','B')">
+          <h3>ケースB：現金1万円を紛失</h3>
+          <p>会場で買う予定の現金1万円を道で無くした！予備の1万円でチケットを買う？</p>
+        </button>
+      </div>
+      <div class="res" id="r1"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. 心の財布シフト・シミュレーター（年額12,000円の表現比較）</h2>
+      <div class="price-box">
+        <div class="tabs">
+          <button class="tab active" onclick="setMode('year', this)">① 年額そのまま表示</button>
+          <button class="tab" onclick="setMode('month', this)">② 月額換算（総額併記）</button>
+          <button class="tab" onclick="setMode('day', this)">③ 1日換算（総額併記・誠実版）</button>
+        </div>
+        <div id="priceDisplay">
+          <div style="font-size:14px; color:#94a3b8;">オンライン学習プラン</div>
+          <div class="big-price">年額 12,000円（税込）</div>
+          <div style="font-size:14px; color:#cbd5e1;">心の財布：「大きな出費（特別支出）」勘定に入り、購入のハードルが高く感じられます。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. 体験実験B：保有効果（無料トライアル終了前の通知設計）</h2>
+      <p style="font-size:14px; color:#cbd5e1;">30日間無料お試し終了の3日前。ユーザーに継続を納得してもらいやすいのは？</p>
+      <div class="choice-grid">
+        <button class="btn" onclick="show('r2','A')">
+          <h3>案1：事務的な課金予告のみ</h3>
+          <p>「3日後に月額980円が自動引き落としされます。」</p>
+        </button>
+        <button class="btn" onclick="show('r2','B')">
+          <h3>案2：積み上げ資産レポート＋解約リンク明記</h3>
+          <p>「今月あなたは18時間学習し、作品3点を保存しました！継続ならこのまま、解約も1クリックでOK」</p>
+        </button>
+      </div>
+      <div class="res" id="r2"></div>
+    </div>
+  </div>
+  <script>
+    function show(id, c) {
+      const el = document.getElementById(id); el.style.display = "block";
+      if (id === "r1") {
+        el.innerHTML = c === "A"
+          ? "<b>🎫 実験では約54%が「買わない」と回答！</b> 現金紛失と同じ1万円の損なのに、『ライブ娯楽費の財布から合計2万円』と感じて痛みが倍増します（メンタル・アカウンティング）。"
+          : "<b>💴 実験では約88%が「買う」と回答！</b> 現金紛失は『一般の財布の損』、チケット代は『娯楽費の財布』と別々に計算するため、すんなり買えてしまいます。";
+      } else {
+        el.innerHTML = c === "A"
+          ? "<b>⚠️ 損失感だけが前に出やすい設計</b>：『980円取られる』という痛みだけが強調され、解約率が上がりやすくなります。"
+          : "<b>✅ 保有効果 × 誠実な透明性の王道設計！</b> 自分が積み上げた作品・学習履歴（保有効果）を可視化しつつ、解約導線も隠さないことで高い納得感と継続率を両立できます。";
+      }
+    }
+    function setMode(m, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      const d = document.getElementById("priceDisplay");
+      if (m === "year") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">年額 12,000円（税込）</div><div style="font-size:14px;color:#cbd5e1;">心の財布：「大きな出費」勘定に入り、財布の紐が固くなりやすい表示です。</div>';
+      if (m === "month") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">月あたり 1,000円 <span style="font-size:16px;color:#94a3b8;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#cbd5e1;">心の財布：「毎月の固定費・ランチ1回分」勘定へ移動。総額を併記することで誠実さも担保します。</div>';
+      if (m === "day") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:16px;color:#94a3b8;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#cbd5e1;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12回：社会的証明と希少性効果｜行動経済学 × マーケティングデザイン</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --amber: #f59e0b; --blue: #38bdf8;
+    --green: #22c55e; --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
+  .tag { display: inline-block; background: rgba(245,158,11,0.2); color: var(--amber); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--amber); margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+
+  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .badge { color: var(--amber); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); transition: 0.2s; }
+  .tab-btn.active { background: var(--amber); color: #0f172a; }
+
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; }
+  .card-preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 18px; }
+  .stat-box { text-align: center; background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 20px; }
+  .stat-num { font-size: 3.4rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .info p, .info li { font-size: 0.92rem; color: #cbd5e1; }
+  .info ul { padding-left: 18px; }
+  .info li { margin-bottom: 6px; }
+
+  .table-box { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  th { background: #0f172a; color: var(--amber); }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">JNS 行動経済学 講義・演習 第12回</div>
+    <h1>社会的証明と希少性効果</h1>
+    <div class="lead">レビュー・人気No.1・数量限定・FOMO の心理メカニズムとステマ規制・倫理</div>
+  </header>
+
+  <!-- Demo 1: Hotel Towel Experiment -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 01｜チャルディーニのホテル実験</div>
+    <div class="sim-title">「誰の行動か」で変わる社会的証明のインパクト</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="t1" onclick="setTowel(1)">① 環境保護のお願い（標準）</button>
+      <button class="tab-btn" id="t2" onclick="setTowel(2)">② ホテル全体の75%（一般的規範）</button>
+      <button class="tab-btn" id="t3" onclick="setTowel(3)">③ この部屋の75%（類似性の高い規範）</button>
+    </div>
+    <div class="demo-grid">
+      <div class="card-preview">
+        <div style="font-weight:800; color:var(--amber); margin-bottom:8px;">🏨 客室バスルームの案内カード</div>
+        <p id="towelMsg" style="font-size:1.05rem; font-weight:700; color:#f8fafc;">
+          「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」
+        </p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="towelRate" style="color:var(--muted);">35.1%</div>
+        <div style="font-size:0.85rem; color:var(--muted);">実際のタオル再利用率（実証データ）</div>
+        <p id="towelNote" style="font-size:0.82rem; color:#cbd5e1; margin-top:8px;">正論の「環境保護」だけでは約35%にとどまります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo 2: Fake Urgency vs Honest Scarcity -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 02｜希少性UIの比較</div>
+    <div class="sim-title">偽の緊急性（ダークパターン） vs 誠実な希少性デザイン</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="s1" onclick="setScarcity('fake')">❌ 偽の緊急性（煽りUI）</button>
+      <button class="tab-btn" id="s2" onclick="setScarcity('honest')">✅ 誠実な希少性（根拠明示UI）</button>
+    </div>
+    <div class="demo-grid">
+      <div class="card-preview" id="scarcityPreview">
+        <div style="color:var(--red); font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div>
+        <div style="font-size:0.85rem; color:#fca5a5; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div>
+        <div style="background:var(--red); color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>
+      </div>
+      <div class="stat-box">
+        <div id="scarcityVerdict" style="font-size:1.3rem; font-weight:900; color:var(--red); margin-bottom:8px;">❌ 信頼低下・法令違反リスク</div>
+        <p id="scarcityDesc" style="font-size:0.85rem; color:#cbd5e1;">
+          リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="info">
+      <h3 style="color:var(--blue);">👥 社会的証明（Social Proof）のツボ</h3>
+      <ul>
+        <li><b>不確実な状況ほど働く</b>：初めての店・高額商品・比較が難しいサービスほど他人の評価に頼る。</li>
+        <li><b>類似性（Similarity）が鍵</b>：「みんな」より「同じ大学生」「同じ悩みを持つ人」の声が刺さる。</li>
+        <li><b>星4.2〜4.6の黄金帯</b>：星5.0満点だけはサクラを疑われやすい。正直な注意点がある方が購買率が上がる。</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3 style="color:var(--amber);">⏳ 希少性効果と FOMO の3大心理</h3>
+      <ul>
+        <li><b>心理的リアクタンス</b>：手に入れる自由が制限されると、かえって強く欲しくなる反発心理。</li>
+        <li><b>品質ヒューリスティック</b>：「残り少ない＝良いものだから売れている」という直感。</li>
+        <li><b>損失回避（FOMO）</b>：得をする喜びより「逃して後悔する痛み」を避けようと即決する。</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="table-box">
+    <h3 style="font-size:1.25rem;">⚖️ ステマ規制（2023年10月施行）と景品表示法の境界線</h3>
+    <table>
+      <thead>
+        <tr><th>手法</th><th>❌ 違法・ダークパターン</th><th>✅ 誠実なデザイン</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>インフルエンサーPR</b></td><td>依頼・報酬提供を隠して一般口コミを装う（ステマ規制違反）</td><td>冒頭に「PR」「提供：〇〇社」と一目で分かる位置に明記</td></tr>
+        <tr><td><b>レビュー・No.1表示</b></td><td>低評価削除、社員のなりすまし投稿、根拠なき「満足度No.1」</td><td>購入確認済みバッジ、低評価も公開、調査期間・母数を明記</td></tr>
+        <tr><td><b>数量限定・締切</b></td><td>リロードでリセットされるタイマー、在庫豊富なのに「残りわずか」</td><td>実在庫・会場定員と連動し「なぜ限定か」の理由を誠実に説明</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・演習 第12回</footer>
+</div>
+
+<script>
+function setTowel(n) {
+  ['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active', i+1===n));
+  const msg = document.getElementById('towelMsg');
+  const rate = document.getElementById('towelRate');
+  const note = document.getElementById('towelNote');
+  if(n===1){
+    msg.innerText = '「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」';
+    rate.innerText = '35.1%'; rate.style.color = '#94a3b8';
+    note.innerText = '正論の「環境保護」だけでは約35%にとどまります。';
+  } else if(n===2){
+    msg.innerText = '「このホテルに宿泊されたお客様の75%が、滞在中にタオルを再利用されています。」';
+    rate.innerText = '44.1%'; rate.style.color = '#38bdf8';
+    note.innerText = '他者の行動（記述的規範）を示すだけで +9% 上昇します。';
+  } else {
+    msg.innerText = '「このお部屋（305号室）に以前宿泊されたお客様の75%が、タオルを再利用されています。」';
+    rate.innerText = '49.3%'; rate.style.color = '#22c55e';
+    note.innerText = '自分と状況・属性が近い他者を示すと最も強力な社会的証明になります！';
+  }
+}
+function setScarcity(mode) {
+  document.getElementById('s1').classList.toggle('active', mode==='fake');
+  document.getElementById('s2').classList.toggle('active', mode==='honest');
+  const p = document.getElementById('scarcityPreview');
+  const v = document.getElementById('scarcityVerdict');
+  const d = document.getElementById('scarcityDesc');
+  if(mode==='fake'){
+    p.innerHTML = '<div style="color:#ef4444; font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div><div style="font-size:0.85rem; color:#fca5a5; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div><div style="background:#ef4444; color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>';
+    v.innerText = '❌ 信頼低下・法令違反リスク'; v.style.color = '#ef4444';
+    d.innerText = 'リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。';
+  } else {
+    p.innerHTML = '<div style="color:#22c55e; font-weight:800; font-size:0.95rem;">📅 12/15（日）開催｜定員20名（残り4席）</div><div style="font-size:0.85rem; color:#cbd5e1; margin:6px 0;">※講師が全員の作品を個別添削するため20名限定です（次回開催：1月下旬予定）</div><div style="background:#22c55e; color:#0f172a; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">残席を確認して申し込む</div>';
+    v.innerText = '✅ 納得感と高い申込率を両立'; v.style.color = '#22c55e';
+    d.innerText = '「なぜ限定なのか（個別添削）」という誠実な理由と実在庫（残り4席）を示すことで、焦らせずに自然な行動を促せます。';
+  }
+}
+</script>
+</body>
+</html>

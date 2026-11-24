@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アンカリング効果とマーケティングデザイン</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --indigo: #4f46e5;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Meiryo", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #dbeafe;
+      font-size: 16px;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    section {
+      margin-bottom: 36px;
+    }
+    h2 {
+      font-size: 22px;
+      color: var(--navy);
+      border-left: 5px solid var(--blue);
+      padding-left: 12px;
+      margin: 0 0 18px;
+    }
+    .intro-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 2px 10px rgba(15, 37, 68, 0.05);
+    }
+    .intro-box strong { color: var(--blue); }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 37, 68, 0.05);
+      font-size: 14px;
+    }
+    .summary-table th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 14px;
+    }
+    .summary-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 37, 68, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 5px solid var(--blue);
+    }
+    .card.c1 { border-top-color: var(--rose); }
+    .card.c2 { border-top-color: var(--teal); }
+    .card.c3 { border-top-color: var(--blue); }
+    .card.c4 { border-top-color: var(--indigo); }
+    .card.c5 { border-top-color: var(--amber); }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .visual-chip {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      color: var(--navy);
+    }
+    .visual-chip .strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-weight: 500;
+      margin-right: 8px;
+    }
+    .visual-chip .accent {
+      color: var(--rose);
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+    }
+    .apply {
+      margin-top: auto;
+      background: #eff6ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #1e40af;
+    }
+
+    /* Interactive Demo */
+    .demo-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .demo-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .demo-btn {
+      border: 1px solid var(--blue);
+      background: #fff;
+      color: var(--blue);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .demo-btn.active, .demo-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+    .demo-stage {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-display {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .price-old {
+      font-size: 16px;
+      color: var(--muted);
+      text-decoration: line-through;
+      display: block;
+    }
+    .price-badge {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .demo-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .ethics-card {
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 14px;
+    }
+    .ethics-good {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .ethics-bad {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+    .ethics-card h3 { margin: 0 0 8px; font-size: 16px; }
+
+    .work-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 26px;
+    }
+    .work-list ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .work-list li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      header { padding: 24px; }
+      .demo-tabs { display: none; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">マーケティングデザイン学科｜行動経済学 講義・演習資料</div>
+    <h1>アンカリング効果とマーケティングデザイン</h1>
+    <p>最初の「基準（アンカー）」をどう設計するかで、同じ商品・価格の感じ方が劇的に変わる</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. アンカリング効果（Anchoring Effect）とは？</h2>
+      <div class="intro-box">
+        <strong>アンカリング効果</strong>とは、人間が判断や見積もりを行う際に、<strong>最初に目にした数字や情報（アンカー＝船のいかり）が基準点となり、その後の判断が基準に強く引きずられる心理現象</strong>です。<br />
+        消費者は「絶対的な適正価格」を常に知っているわけではないため、売り手や画面（UI）が最初に提示する数字を手がかりに「安い／高い」「お得／損」を判断します。
+      </div>
+    </section>
+
+    <section>
+      <h2>2. アンカリング効果の5つの具体例</h2>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>具体例</th>
+            <th>アンカーになるもの</th>
+            <th>デザイン応用領域</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>二重価格表示</strong>（10,000円 → 5,980円）</td>
+            <td>元の高い価格</td>
+            <td>ECサイト、セールPOP、松竹梅メニュー</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>個数制限ポップ</strong>（お一人様12缶まで！）</td>
+            <td>上限の大きな数字</td>
+            <td>店頭POP、まとめ買いUI、セット販売</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>寄付・チップの金額ボタン</strong></td>
+            <td>初期選択肢・おすすめ枠</td>
+            <td>料金表UI、クラファン、タブレットレジ</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>無関係な数字とワイン入札実験</strong></td>
+            <td>直前に見た無関係な数字</td>
+            <td>価格提示前の文脈・実績の見せ方</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>フリマアプリの高め出品→値下げ戦略</strong></td>
+            <td>最初の提示価格</td>
+            <td>価格交渉、見積書、初回クーポン導線</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. 5つの具体例とデザインへの応用</h2>
+      <div class="cards">
+        <article class="card c1">
+          <div class="card-tag">事例 ①｜価格のアンカー</div>
+          <h3>二重価格表示（通常価格 → 特別価格）</h3>
+          <div class="visual-chip">
+            <span class="strike">通常 10,000円</span> → <span class="accent">今だけ 5,980円</span>
+          </div>
+          <p>最初に見た「10,000円」が基準になり、5,980円を見た瞬間に「約4,000円もお得！」と安く感じます。</p>
+          <div class="apply"><strong>デザイン応用：</strong>ECサイトの元値取り消し線、レストランのメニュー最上部に高額コースを置く配置。</div>
+        </article>
+
+        <article class="card c2">
+          <div class="card-tag">事例 ②｜数量のアンカー</div>
+          <h3>スーパーの「お一人様 12缶まで！」</h3>
+          <div class="visual-chip">制限なし：平均 3.3缶 → 「12缶まで」：平均 <span class="accent">7.0缶</span></div>
+          <p>キャンベル・スープの店頭実験（1998年）。買い占め防止の表示が「12」という基準を作り、購入数が約2倍に増えました。</p>
+          <div class="apply"><strong>デザイン応用：</strong>「3点まとめ買いで送料無料」「6本セット人気No.1」など目標数量の基準をPOPやUIで提示。</div>
+        </article>
+
+        <article class="card c3">
+          <div class="card-tag">事例 ③｜UI選択肢のアンカー</div>
+          <h3>寄付・チップ画面の「金額ボタン」</h3>
+          <div class="visual-chip">[ 3,000円 ] [ 5,000円 ] [ 10,000円 ] [ 30,000円 ]</div>
+          <p>自由入力よりも大きめの選択肢ボタンを並べることで、「これが相場」という基準が形成され平均額が上がります。</p>
+          <div class="apply"><strong>デザイン応用：</strong>料金表（Pricing Table）のプラン順や「おすすめ」バッジ配置、タブレットレジのチップUI。</div>
+        </article>
+
+        <article class="card c4">
+          <div class="card-tag">事例 ④｜無関係な数字のアンカー</div>
+          <h3>社会保障番号の下2桁とワイン入札実験</h3>
+          <div class="visual-chip">下2桁 80〜99 の人 ＝ 下2桁 00〜19 の人の <span class="accent">2〜3倍</span></div>
+          <p>ダン・アリエリー（2003年）の有名実験。商品と無関係な数字でも、直前に書いた数字の大小に入札額が強く引っ張られました。</p>
+          <div class="apply"><strong>デザイン応用：</strong>価格を見せる直前に「累計100万人」「5年開発」など価値の大きさを連想させる数字を配置。</div>
+        </article>
+
+        <article class="card c5">
+          <div class="card-tag">事例 ⑤｜交渉のアンカー</div>
+          <h3>フリマアプリの「高め出品 → 値下げ」</h3>
+          <div class="visual-chip">3,800円で出品 → 交渉で <span class="accent">3,000円</span> に値下げ</div>
+          <p>最初に提示した「3,800円」が交渉の基準になるため、本来の希望額3,000円でも「800円得した！」と即決されやすくなります。</p>
+          <div class="apply"><strong>デザイン応用：</strong>BtoB見積書でのフルスペック案の先行提示、定価を示した上での初回限定クーポン導線。</div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 体験ミニデモ：見え方の違いを比べよう</h2>
+      <div class="demo-box">
+        <div class="demo-tabs">
+          <button class="demo-btn active" onclick="showDemo('plain', this)">アンカーなし（単独表示）</button>
+          <button class="demo-btn" onclick="showDemo('anchor', this)">アンカーあり（二重価格）</button>
+        </div>
+        <div class="demo-stage" id="demo-stage">
+          <div>
+            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
+          </div>
+          <div class="demo-note">
+            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. デザイナーの倫理と法律（景品表示法）</h2>
+      <div class="ethics-grid">
+        <div class="ethics-card ethics-good">
+          <h3>✅ 誠実なアンカリング（良いデザイン）</h3>
+          <p>実際の定価・相場・上位プランの価値を正直に比較できる形で提示し、顧客が納得して選べる「ものさし」を提供する。</p>
+        </div>
+        <div class="ethics-card ethics-bad">
+          <h3>⚠️ NGなアンカリング（景品表示法違反・ダークパターン）</h3>
+          <p>一度も売ったことのない架空の元値で「通常10,000円→5,980円」と見せる行為は<strong>有利誤認表示（違法）</strong>。ブランド信頼も破壊します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 実務ケース3選（Before→After＆ダークパターン解説）</h2>
+      <div class="work-list">
+        <ol>
+          <li><strong>大学近くのカフェの新作ランチ（980円）</strong>：メニュー表やPOPで「お得！」と感じさせる誠実なアンカー設計</li>
+          <li><strong>学生向けポートフォリオツールの料金表（月額500円 / 1,200円 / 2,500円）</strong>：1,200円プランが選ばれやすいUI設計</li>
+          <li><strong>学園祭の模擬店（焼きそば 400円）</strong>：まとめ買いやセット注文を自然に増やす店頭POP案</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    マーケティングデザイン学科 講義・演習用資料｜アンカリング効果（2026-11-22）
+  </footer>
+
+  <script>
+    function showDemo(mode, btn) {
+      document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const stage = document.getElementById('demo-stage');
+      if (mode === 'plain') {
+        stage.innerHTML = `
+          <div>
+            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
+          </div>
+          <div class="demo-note">
+            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
+          </div>`;
+      } else {
+        stage.innerHTML = `
+          <div>
+            <span class="price-old">通常価格 10,000円 (税込)</span>
+            <div class="price-display" style="color:#e11d48;">5,980円 <span class="price-badge">40% OFF / 4,020円お得</span></div>
+          </div>
+          <div class="demo-note">
+            <strong>アンカーあり：</strong>支払う金額は同じ5,980円なのに、「10,000円」が基準（アンカー）になることで一気にお得感が高まります！
+          </div>`;
+      }
+    }
+  </script>
+</body>
+</html>

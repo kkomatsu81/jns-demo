@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3回：感応度逓減性と快楽編集｜行動経済学 × マーケティングデザイン</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --emerald: #10b981; --amber: #f59e0b;
+    --rose: #f43f5e; --cyan: #38bdf8; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
+  .tag { display: inline-block; background: rgba(16,185,129,0.2); color: var(--emerald); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--emerald); margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+
+  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .badge { color: var(--emerald); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); }
+  .tab-btn.active { background: var(--emerald); color: #0f172a; }
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; align-items: center; }
+  .preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 16px; }
+  .stat { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 18px; text-align: center; }
+  .big-val { font-size: 2.6rem; font-weight: 900; line-height: 1.1; margin-bottom: 6px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .info ul { padding-left: 18px; }
+  .info li { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">JNS 行動経済学 講義・個人演習 第3回</div>
+    <h1>感応度逓減性と快楽編集（プロスペクト理論③）</h1>
+    <div class="lead">同じ5,000円なのに感じ方が激変する心理と「利得は分割・損失は統合」の法則</div>
+  </header>
+
+  <!-- Demo 1: 5,000 yen walk experiment -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 01｜5,000円引き・15分徒歩実験</div>
+    <div class="sim-title">歩いて15分の別店舗なら「5,000円安い」。あなたは歩く？</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="w1" onclick="setWalk('earphone')">🎧 10,000円のイヤホン（→ 5,000円）</button>
+      <button class="tab-btn" id="w2" onclick="setWalk('mac')">💻 200,000円のMacBook（→ 195,000円）</button>
+    </div>
+    <div class="demo-grid">
+      <div class="preview">
+        <div style="font-weight:800; color:var(--emerald); margin-bottom:6px;" id="walkTitle">🎧 10,000円のイヤホン購入時</div>
+        <p id="walkText" style="font-size:0.98rem;">目の前の店では10,000円。歩いて15分の支店なら<b>5,000円（5,000円引き）</b>で買えます。歩きますか？</p>
+      </div>
+      <div class="stat">
+        <div class="big-val" id="walkRate" style="color:var(--emerald);">68% が歩く</div>
+        <p id="walkNote" style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">
+          ベース金額が小さい（1万円）と5,000円の差が非常に大きく感じられ、約7割が15分歩きます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo 2: Hedonic Editing -->
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo 02｜セイラーの快楽編集（Hedonic Editing）</div>
+    <div class="sim-title">「嬉しい特典（利得）」と「嫌な支払い（損失）」は、分ける？まとめる？</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="h1" onclick="setHedonic('gain')">🎁 嬉しい特典（利得）は「分割」が勝ち！</button>
+      <button class="tab-btn" id="h2" onclick="setHedonic('loss')">💳 嫌な支払い（損失）は「統合」が勝ち！</button>
+    </div>
+    <div class="demo-grid">
+      <div class="preview" id="hedCard">
+        <div style="font-weight:800; color:var(--emerald); margin-bottom:6px;">🎁 同じ合計500ポイントの付与方法</div>
+        <p style="font-size:0.9rem; color:#cbd5e1;">
+          ❌ 一括：初回登録でまとめて500pt<br>
+          ✅ <b style="color:#10b981;">分割：登録200pt ＋ プロフ入力150pt ＋ 初回投稿150pt</b>
+        </p>
+      </div>
+      <div class="stat">
+        <div id="hedVerdict" style="font-size:1.3rem; font-weight:900; color:var(--emerald); margin-bottom:6px;">利得は小出しにするほど嬉しい！</div>
+        <p id="hedNote" style="font-size:0.82rem; color:#cbd5e1;">
+          感応度逓減により、1回で500ptもらうより3回に分けて「0からの立ち上がり」を3回味わう方が総幸福度が高まります。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="info">
+      <h3 style="color:var(--emerald);">📉 プロスペクト理論S字カーブついに完成！</h3>
+      <ul>
+        <li><b>第1回 損失回避</b>：原点より左（損失側）が約2倍急。</li>
+        <li><b>第2回 参照点依存性</b>：原点は絶対値ではなく基準点（期待）。</li>
+        <li><b>第3回 感応度逓減性</b>：原点から離れるほどカーブが緩やかに寝る。</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3 style="color:var(--amber);">🎨 誠実なマーケティングデザイン応用</h3>
+      <ul>
+        <li><b>納得感あるオプション提案</b>：高額購入時のオプションは不要な押し売りをせず、合計額と必要性を透明に表示。</li>
+        <li><b>オールインクルーシブ設計</b>：都度課金のチクチクした痛みをなくし、一括価格で心から楽しんでもらう。</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・個人演習 第3回</footer>
+</div>
+
+<script>
+function setWalk(mode){
+  document.getElementById('w1').classList.toggle('active', mode==='earphone');
+  document.getElementById('w2').classList.toggle('active', mode==='mac');
+  if(mode==='earphone'){
+    document.getElementById('walkTitle').innerText = '🎧 10,000円のイヤホン購入時';
+    document.getElementById('walkText').innerHTML = '目の前の店では10,000円。歩いて15分の支店なら<b>5,000円（5,000円引き）</b>で買えます。歩きますか？';
+    document.getElementById('walkRate').innerText = '68% が歩く'; document.getElementById('walkRate').style.color = '#10b981';
+    document.getElementById('walkNote').innerText = 'ベース金額が小さい（1万円）と5,000円の差が非常に大きく感じられ、約7割が15分歩きます。';
+  } else {
+    document.getElementById('walkTitle').innerText = '💻 200,000円のMacBook購入時';
+    document.getElementById('walkText').innerHTML = '目の前の店では200,000円。歩いて15分の支店なら<b>195,000円（5,000円引き）</b>で買えます。歩きますか？';
+    document.getElementById('walkRate').innerText = '29% しか歩かない'; document.getElementById('walkRate').style.color = '#f43f5e';
+    document.getElementById('walkNote').innerText = '同じ5,000円引きなのに、20万円という大きな金額の端では感応度が逓減して「誤差」に感じられます！';
+  }
+}
+function setHedonic(mode){
+  document.getElementById('h1').classList.toggle('active', mode==='gain');
+  document.getElementById('h2').classList.toggle('active', mode==='loss');
+  if(mode==='gain'){
+    document.getElementById('hedCard').innerHTML = '<div style="font-weight:800; color:#10b981; margin-bottom:6px;">🎁 同じ合計500ポイントの付与方法</div><p style="font-size:0.9rem; color:#cbd5e1;">❌ 一括：初回登録でまとめて500pt<br>✅ <b style="color:#10b981;">分割：登録200pt ＋ プロフ入力150pt ＋ 初回投稿150pt</b></p>';
+    document.getElementById('hedVerdict').innerText = '利得は小出しにするほど嬉しい！'; document.getElementById('hedVerdict').style.color = '#10b981';
+    document.getElementById('hedNote').innerText = '感応度逓減により、1回で500ptもらうより3回に分けて「0からの立ち上がり」を3回味わう方が総幸福度が高まります。';
+  } else {
+    document.getElementById('hedCard').innerHTML = '<div style="font-weight:800; color:#38bdf8; margin-bottom:6px;">🏨 旅行ホテルでの支払い体験（合計20,000円）</div><p style="font-size:0.9rem; color:#cbd5e1;">❌ 都度払い：宿泊15,000円＋夕食3,000円＋ドリンク800円＋温泉税1,200円<br>✅ <b style="color:#38bdf8;">一括：オールインクルーシブ 20,000円（現地財布いらず）</b></p>';
+    document.getElementById('hedVerdict').innerText = '損失は1回にまとめるほど痛みが小さい！'; document.getElementById('hedVerdict').style.color = '#38bdf8';
+    document.getElementById('hedNote').innerText = '都度財布を開くたびに「0からの損失の痛み」が発生します。1回に統合すると感応度逓減でトータルの痛みが激減します。';
+  }
+}
+</script>
+</body>
+</html>

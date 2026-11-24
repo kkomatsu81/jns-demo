@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JNS 行動経済学 × マーケティングデザイン｜体験デモ一覧</title>
+  <style>
+    :root {
+      --navy: #0f2547;
+      --blue: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Meiryo UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 28px 18px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      line-height: 1.35;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 0.92rem;
+      color: #e0f2fe;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    .tip-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--blue);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+    .tip-box strong { color: var(--navy); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 3px rgba(15, 37, 71, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 37, 71, 0.12);
+      border-color: var(--blue);
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #0f2547;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .badge.final { background: #b45309; }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .cta {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--blue);
+    }
+    footer {
+      text-align: center;
+      padding: 18px 14px 30px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>情報ネットワーク社会<br>行動経済学 × マーケティングデザイン 体験デモ集</h1>
+    <p>教室での直感実験 ＆ 授業後の復習用インタラクティブ教材（全13回）</p>
+  </header>
+
+  <main class="container">
+    <div class="tip-box">
+      <strong>復習のコツ：</strong>授業後に体験デモをもう一度自分で動かしながら、<strong>「なぜ人の心が動くのか？」「顧客を騙さずにわかりやすくする誠実なUIデザインはどう作れるか？」</strong>を考えてメモしておくと、第13回の手書き1枚企画書にそのまま活かせます。
+    </div>
+
+    <div class="grid">
+      <a class="card" href="loss_aversion_marketing_design.html">
+        <span class="badge">第1回</span>
+        <h2>損失回避とプロスペクト理論①</h2>
+        <p>コイン投げ実験・マグカップ保有効果を通じて「失う痛みは約2倍」を体感する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="reference_point_marketing_design.html">
+        <span class="badge">第2回</span>
+        <h2>参照点依存性とプロスペクト理論②</h2>
+        <p>基準点（参照点）のズレによる損得感の変化と、おとり効果（デコイ価格）を体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="diminishing_sensitivity_marketing_design.html">
+        <span class="badge">第3回</span>
+        <h2>感応度逓減性と快楽編集</h2>
+        <p>価値関数のS字カーブと「得は分け・損はまとめる」快楽編集の4原則を操作する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="probability_weighting_marketing_design.html">
+        <span class="badge">第4回</span>
+        <h2>確率加重関数と確実性効果</h2>
+        <p>1%の過大評価と99%→100%の安心感など、確率の感じ方の歪みをシミュレートする。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="mental_accounting_marketing_design.html">
+        <span class="badge">第5回</span>
+        <h2>メンタル・アカウンティング</h2>
+        <p>心の財布・支払いの痛み・1日あたり換算表示による購買心理の違いを体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="present_bias_marketing_design.html">
+        <span class="badge">第6回</span>
+        <h2>現在バイアスと双曲割引</h2>
+        <p>「今日 vs 明日」と「1年後 vs 1年1日後」の選好逆転と習慣化UIを体感する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="peak_end_marketing_design.html">
+        <span class="badge">第7回</span>
+        <h2>ピーク・エンドの法則（CX設計）</h2>
+        <p>感情カーブ・エディタで「山場（ピーク）」と「終わり方（エンド）」の記憶への影響を体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="heuristics_choice_marketing_design.html">
+        <span class="badge">第8回</span>
+        <h2>System 1/2・ヒューリスティクスと選択過多</h2>
+        <p>直感のワナとジャムの法則（選択肢が多すぎると買えない現象）を体感する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="framing_effect_marketing_design.html">
+        <span class="badge">第9回</span>
+        <h2>フレーミング効果とコピー設計</h2>
+        <p>同じ事実でも「90%成功」と「10%失敗」で印象が激変するコピー設計を体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="anchoring_effect_marketing_design.html">
+        <span class="badge">第10回</span>
+        <h2>アンカリング効果と価格・UI設計</h2>
+        <p>最初の数字が基準になるアンカリングと、松竹梅の3段階価格・二重価格の境界線を体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="default_effect_marketing_design.html">
+        <span class="badge">第11回</span>
+        <h2>デフォルト効果とナッジ設計</h2>
+        <p>初期設定（オプトイン／オプトアウト）の威力と、誠実なナッジ vs ダークパターンを体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="social_scarcity_marketing_design.html">
+        <span class="badge">第12回</span>
+        <h2>社会的証明・希少性と倫理</h2>
+        <p>口コミ・ランキング・限定表示の心理と、偽カウントダウン等の見抜き方を体験する。</p>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+      <a class="card" href="final_summary_marketing_design.html">
+        <span class="badge final">第13回 総まとめ</span>
+        <h2>全12回 逆引きマップ ＆ 復習ポータル</h2>
+        <p>第13回の授業内テスト・手書き1枚UI改善企画書に向けた全12概念の横断マップ。</p>
+        <span class="cta">総まとめマップを開く →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    情報ネットワーク社会（行動経済学 × マーケティングデザイン）授業用教材
+  </footer>
+</body>
+</html>
