@@ -5,30 +5,31 @@
   <title>第8回 体験デモ｜System 1/2・ヒューリスティクスと選択設計</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
     .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    .hero { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); border: 1px solid #60a5fa; border-radius: 16px; padding: 24px 28px; }
-    .hero .tag { display: inline-block; background: #bfdbfe; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); border: 1px solid #1d4ed8; border-radius: 16px; padding: 24px 28px; color: #ffffff; }
+    .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; color: #ffffff; }
     .hero p { color: #dbeafe; font-size: 15px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
-    .card h2 { font-size: 20px; color: #60a5fa; margin-bottom: 12px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-    .btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 16px; color: #f8fafc; text-align: left; cursor: pointer; font-family: inherit; }
-    .btn:hover { border-color: #60a5fa; background: #172554; }
-    .btn h3 { font-size: 17px; color: #fbbf24; margin-bottom: 4px; }
-    .btn p { font-size: 13.5px; color: #cbd5e1; }
-    .res { display: none; margin-top: 14px; background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #ecfdf5; }
+    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 16px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; }
+    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
+    .btn h3 { font-size: 17px; color: #b45309; margin-bottom: 4px; }
+    .btn p { font-size: 13.5px; color: #475569; }
+    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
     .jam-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
-    .jam-item { background: #0f172a; border: 1px solid #475569; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: #cbd5e1; }
+    .jam-item { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: #334155; }
     .tabs { display: flex; gap: 10px; margin-bottom: 10px; }
-    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; cursor: pointer; font-weight: 700; font-family: inherit; }
-    .tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; cursor: pointer; font-weight: 700; font-family: inherit; }
+    .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
     @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } .jam-grid { grid-template-columns: repeat(3, 1fr); } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
     <div class="hero">
       <div class="tag">第8回 インタラクティブ体験デモ</div>
       <h1>System 1/2・ヒューリスティクスと「選択の設計」</h1>
@@ -37,7 +38,7 @@
 
     <div class="card">
       <h2>1. 体験実験A：System 1 のワナ（バットとボール問題）</h2>
-      <p style="font-size:14px; color:#cbd5e1;">直感で3秒以内に答えてください！<strong>「バットとボールの合計は 1,100円。バットはボールより 1,000円 高い。では、ボールはいくら？」</strong></p>
+      <p style="font-size:14px; color:#475569;">直感で3秒以内に答えてください！<strong>「バットとボールの合計は 1,100円。バットはボールより 1,000円 高い。では、ボールはいくら？」</strong></p>
       <div class="choice-grid">
         <button class="btn" onclick="show('r1','A')"><h3>100円！</h3><p>パッと頭に浮かんだ直感の答え</p></button>
         <button class="btn" onclick="show('r1','B')"><h3>50円！</h3><p>一度立ち止まって検算した答え</p></button>
@@ -68,28 +69,28 @@
       if (mode === "many") {
         let html = '<div class="jam-grid">';
         for (let i = 1; i <= 18; i++) html += `<div class="jam-item">プラン #${i}<br>月額 ${400 + i*120}円</div>`;
-        html += '</div><div style="margin-top:10px; font-size:13.5px; color:#fca5a5;">⚠ 選択肢が多すぎて違いが分からず、「あとで考えよう」と離脱しやすい状態です。</div>';
+        html += '</div><div style="margin-top:10px; font-size:13.5px; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 12px;">⚠ 選択肢が多すぎて違いが分からず、「あとで考えよう」と離脱しやすい状態です。</div>';
         area.innerHTML = html;
       } else {
         area.innerHTML = `
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px;">
-            <div style="background:#0f172a; border:1px solid #475569; border-radius:10px; padding:12px;">
-              <div style="color:#94a3b8; font-size:12px;">まず試したい人向け</div>
-              <div style="font-size:18px; font-weight:800; color:#f8fafc;">ライト｜500円</div>
-              <div style="font-size:12.5px; color:#cbd5e1; margin-top:4px;">基本機能のみ・広告あり</div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
+              <div style="color:#64748b; font-size:12px;">まず試したい人向け</div>
+              <div style="font-size:18px; font-weight:800; color:#0f2547;">ライト｜500円</div>
+              <div style="font-size:12.5px; color:#475569; margin-top:4px;">基本機能のみ・広告あり</div>
             </div>
-            <div style="background:#172554; border:2px solid #38bdf8; border-radius:10px; padding:12px;">
-              <div style="color:#38bdf8; font-size:12px; font-weight:800;">★ 大学生に一番人気</div>
-              <div style="font-size:18px; font-weight:800; color:#fff;">標準｜1,200円</div>
-              <div style="font-size:12.5px; color:#e0f2fe; margin-top:4px;">全動画見放題・オフライン対応</div>
+            <div style="background:#eff6ff; border:2px solid #0284c7; border-radius:10px; padding:12px;">
+              <div style="color:#0284c7; font-size:12px; font-weight:800;">★ 大学生に一番人気</div>
+              <div style="font-size:18px; font-weight:800; color:#0f2547;">標準｜1,200円</div>
+              <div style="font-size:12.5px; color:#1e293b; margin-top:4px;">全動画見放題・オフライン対応</div>
             </div>
-            <div style="background:#0f172a; border:1px solid #475569; border-radius:10px; padding:12px;">
-              <div style="color:#94a3b8; font-size:12px;">就活・本格派向け</div>
-              <div style="font-size:18px; font-weight:800; color:#f8fafc;">プロ｜2,400円</div>
-              <div style="font-size:12.5px; color:#cbd5e1; margin-top:4px;">全機能＋個別ポートフォリオ添削</div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
+              <div style="color:#64748b; font-size:12px;">就活・本格派向け</div>
+              <div style="font-size:18px; font-weight:800; color:#0f2547;">プロ｜2,400円</div>
+              <div style="font-size:12.5px; color:#475569; margin-top:4px;">全機能＋個別ポートフォリオ添削</div>
             </div>
           </div>
-          <div style="margin-top:10px; font-size:13.5px; color:#86efac;">✅ 「誰向けか（比較軸）」と推奨ラベルを整理するだけで、迷わず納得して選べます！</div>
+          <div style="margin-top:10px; font-size:13.5px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px 12px;">✅ 「誰向けか（比較軸）」と推奨ラベルを整理するだけで、迷わず納得して選べます！</div>
         `;
       }
     }

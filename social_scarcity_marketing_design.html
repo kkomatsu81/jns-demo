@@ -6,46 +6,48 @@
 <title>第12回：社会的証明と希少性効果｜行動経済学 × マーケティングデザイン</title>
 <style>
   :root {
-    --bg: #0f172a; --card: #1e293b; --amber: #f59e0b; --blue: #38bdf8;
-    --green: #22c55e; --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+    --bg: #f8fafc; --card: #ffffff; --amber: #d97706; --blue: #0284c7;
+    --green: #059669; --red: #dc2626; --text: #1e293b; --muted: #475569;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
   .container { max-width: 1000px; margin: 0 auto; }
-  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
-  .tag { display: inline-block; background: rgba(245,158,11,0.2); color: var(--amber); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--amber); margin-bottom: 10px; }
-  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #cbd5e1; margin-bottom: 28px; }
+  .tag { display: inline-block; background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid #f59e0b; margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; color: #0f2547; }
   .lead { color: var(--muted); font-size: 1.05rem; }
 
-  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .demo-sec { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
   .badge { color: var(--amber); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
-  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: #0f2547; }
   .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); transition: 0.2s; }
-  .tab-btn.active { background: var(--amber); color: #0f172a; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #e2e8f0; color: #1e293b; transition: 0.2s; }
+  .tab-btn.active { background: #1d4ed8; color: #ffffff; }
 
-  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; }
-  .card-preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 18px; }
-  .stat-box { text-align: center; background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 20px; }
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+  .card-preview { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+  .stat-box { text-align: center; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 20px; }
   .stat-num { font-size: 3.4rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
-  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
-  .info p, .info li { font-size: 0.92rem; color: #cbd5e1; }
+  .info { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; color: #0f2547; }
+  .info p, .info li { font-size: 0.92rem; color: #1e293b; }
   .info ul { padding-left: 18px; }
   .info li { margin-bottom: 6px; }
 
-  .table-box { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .table-box { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+  .table-box h3 { color: #0f2547; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
-  th { background: #0f172a; color: var(--amber); }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #cbd5e1; font-size: 0.9rem; color: #1e293b; }
+  th { background: #f1f5f9; color: #0f2547; }
 
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
 </head>
 <body>
 <div class="container">
+  <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
   <header>
     <div class="tag">JNS 行動経済学 講義・演習 第12回</div>
     <h1>社会的証明と希少性効果</h1>
@@ -64,14 +66,14 @@
     <div class="demo-grid">
       <div class="card-preview">
         <div style="font-weight:800; color:var(--amber); margin-bottom:8px;">🏨 客室バスルームの案内カード</div>
-        <p id="towelMsg" style="font-size:1.05rem; font-weight:700; color:#f8fafc;">
+        <p id="towelMsg" style="font-size:1.05rem; font-weight:700; color:#1e293b;">
           「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」
         </p>
       </div>
       <div class="stat-box">
         <div class="stat-num" id="towelRate" style="color:var(--muted);">35.1%</div>
         <div style="font-size:0.85rem; color:var(--muted);">実際のタオル再利用率（実証データ）</div>
-        <p id="towelNote" style="font-size:0.82rem; color:#cbd5e1; margin-top:8px;">正論の「環境保護」だけでは約35%にとどまります。</p>
+        <p id="towelNote" style="font-size:0.82rem; color:#475569; margin-top:8px;">正論の「環境保護」だけでは約35%にとどまります。</p>
       </div>
     </div>
   </section>
@@ -87,12 +89,12 @@
     <div class="demo-grid">
       <div class="card-preview" id="scarcityPreview">
         <div style="color:var(--red); font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div>
-        <div style="font-size:0.85rem; color:#fca5a5; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div>
+        <div style="font-size:0.85rem; color:#9f1239; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div>
         <div style="background:var(--red); color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>
       </div>
       <div class="stat-box">
         <div id="scarcityVerdict" style="font-size:1.3rem; font-weight:900; color:var(--red); margin-bottom:8px;">❌ 信頼低下・法令違反リスク</div>
-        <p id="scarcityDesc" style="font-size:0.85rem; color:#cbd5e1;">
+        <p id="scarcityDesc" style="font-size:0.85rem; color:#475569;">
           リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。
         </p>
       </div>
@@ -143,15 +145,15 @@ function setTowel(n) {
   const note = document.getElementById('towelNote');
   if(n===1){
     msg.innerText = '「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」';
-    rate.innerText = '35.1%'; rate.style.color = '#94a3b8';
+    rate.innerText = '35.1%'; rate.style.color = '#475569';
     note.innerText = '正論の「環境保護」だけでは約35%にとどまります。';
   } else if(n===2){
     msg.innerText = '「このホテルに宿泊されたお客様の75%が、滞在中にタオルを再利用されています。」';
-    rate.innerText = '44.1%'; rate.style.color = '#38bdf8';
+    rate.innerText = '44.1%'; rate.style.color = '#0284c7';
     note.innerText = '他者の行動（記述的規範）を示すだけで +9% 上昇します。';
   } else {
     msg.innerText = '「このお部屋（305号室）に以前宿泊されたお客様の75%が、タオルを再利用されています。」';
-    rate.innerText = '49.3%'; rate.style.color = '#22c55e';
+    rate.innerText = '49.3%'; rate.style.color = '#059669';
     note.innerText = '自分と状況・属性が近い他者を示すと最も強力な社会的証明になります！';
   }
 }
@@ -162,12 +164,12 @@ function setScarcity(mode) {
   const v = document.getElementById('scarcityVerdict');
   const d = document.getElementById('scarcityDesc');
   if(mode==='fake'){
-    p.innerHTML = '<div style="color:#ef4444; font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div><div style="font-size:0.85rem; color:#fca5a5; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div><div style="background:#ef4444; color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>';
-    v.innerText = '❌ 信頼低下・法令違反リスク'; v.style.color = '#ef4444';
+    p.innerHTML = '<div style="color:#dc2626; font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div><div style="font-size:0.85rem; color:#9f1239; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div><div style="background:#dc2626; color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>';
+    v.innerText = '❌ 信頼低下・法令違反リスク'; v.style.color = '#dc2626';
     d.innerText = 'リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。';
   } else {
-    p.innerHTML = '<div style="color:#22c55e; font-weight:800; font-size:0.95rem;">📅 12/15（日）開催｜定員20名（残り4席）</div><div style="font-size:0.85rem; color:#cbd5e1; margin:6px 0;">※講師が全員の作品を個別添削するため20名限定です（次回開催：1月下旬予定）</div><div style="background:#22c55e; color:#0f172a; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">残席を確認して申し込む</div>';
-    v.innerText = '✅ 納得感と高い申込率を両立'; v.style.color = '#22c55e';
+    p.innerHTML = '<div style="color:#059669; font-weight:800; font-size:0.95rem;">📅 12/15（日）開催｜定員20名（残り4席）</div><div style="font-size:0.85rem; color:#475569; margin:6px 0;">※講師が全員の作品を個別添削するため20名限定です（次回開催：1月下旬予定）</div><div style="background:#059669; color:#ffffff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">残席を確認して申し込む</div>';
+    v.innerText = '✅ 納得感と高い申込率を両立'; v.style.color = '#059669';
     d.innerText = '「なぜ限定なのか（個別添削）」という誠実な理由と実在庫（残り4席）を示すことで、焦らせずに自然な行動を促せます。';
   }
 }

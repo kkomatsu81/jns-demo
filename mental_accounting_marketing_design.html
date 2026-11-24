@@ -5,30 +5,31 @@
   <title>第5回 体験デモ｜メンタル・アカウンティングと保有効果</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
     .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    .hero { background: linear-gradient(135deg, #064e3b, #0f766e); border: 1px solid #14b8a6; border-radius: 16px; padding: 24px 28px; }
-    .hero .tag { display: inline-block; background: #5eead4; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 28px; margin-bottom: 6px; }
-    .hero p { color: #ccfbf1; font-size: 15px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
-    .card h2 { font-size: 20px; color: #2dd4bf; margin-bottom: 12px; }
+    .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); color: #ffffff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 12px rgba(15, 37, 71, 0.12); }
+    .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; color: #ffffff; }
+    .hero p { color: #dbeafe; font-size: 15px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 18px; color: #f8fafc; text-align: left; cursor: pointer; font-family: inherit; transition: 0.15s; }
-    .btn:hover { border-color: #2dd4bf; background: #134e4a; }
-    .btn h3 { font-size: 17px; color: #fbbf24; margin-bottom: 6px; }
-    .btn p { font-size: 14px; color: #cbd5e1; }
-    .res { display: none; margin-top: 14px; background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #ecfdf5; }
-    .price-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; transition: 0.15s; }
+    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
+    .btn h3 { font-size: 17px; color: #1d4ed8; margin-bottom: 6px; }
+    .btn p { font-size: 14px; color: #475569; }
+    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
+    .price-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
     .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 700; font-family: inherit; }
-    .tab.active { background: #0d9488; border-color: #2dd4bf; color: #fff; }
-    .big-price { font-size: 36px; font-weight: 800; color: #5eead4; margin: 6px 0; }
+    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; cursor: pointer; font-weight: 700; font-family: inherit; }
+    .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .big-price { font-size: 36px; font-weight: 800; color: #0f766e; margin: 6px 0; }
     @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
     <div class="hero">
       <div class="tag">第5回 インタラクティブ体験デモ</div>
       <h1>メンタル・アカウンティング（心の会計）と保有効果</h1>
@@ -37,7 +38,7 @@
 
     <div class="card">
       <h2>1. 体験実験A：1万円のライブチケット紛失実験</h2>
-      <p style="font-size:14px; color:#cbd5e1;">あなたは楽しみにしていたライブ（10,000円）に来ました。次の2つの場面で、もう1回10,000円払って入場しますか？</p>
+      <p style="font-size:14px; color:#475569;">あなたは楽しみにしていたライブ（10,000円）に来ました。次の2つの場面で、もう1回10,000円払って入場しますか？</p>
       <div class="choice-grid">
         <button class="btn" onclick="show('r1','A')">
           <h3>ケースA：チケットを紛失</h3>
@@ -60,16 +61,16 @@
           <button class="tab" onclick="setMode('day', this)">③ 1日換算（総額併記・誠実版）</button>
         </div>
         <div id="priceDisplay">
-          <div style="font-size:14px; color:#94a3b8;">オンライン学習プラン</div>
+          <div style="font-size:14px; color:#64748b;">オンライン学習プラン</div>
           <div class="big-price">年額 12,000円（税込）</div>
-          <div style="font-size:14px; color:#cbd5e1;">心の財布：「大きな出費（特別支出）」勘定に入り、購入のハードルが高く感じられます。</div>
+          <div style="font-size:14px; color:#475569;">心の財布：「大きな出費（特別支出）」勘定に入り、購入のハードルが高く感じられます。</div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h2>3. 体験実験B：保有効果（無料トライアル終了前の通知設計）</h2>
-      <p style="font-size:14px; color:#cbd5e1;">30日間無料お試し終了の3日前。ユーザーに継続を納得してもらいやすいのは？</p>
+      <p style="font-size:14px; color:#475569;">30日間無料お試し終了の3日前。ユーザーに継続を納得してもらいやすいのは？</p>
       <div class="choice-grid">
         <button class="btn" onclick="show('r2','A')">
           <h3>案1：事務的な課金予告のみ</h3>
@@ -100,9 +101,9 @@
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
       const d = document.getElementById("priceDisplay");
-      if (m === "year") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">年額 12,000円（税込）</div><div style="font-size:14px;color:#cbd5e1;">心の財布：「大きな出費」勘定に入り、財布の紐が固くなりやすい表示です。</div>';
-      if (m === "month") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">月あたり 1,000円 <span style="font-size:16px;color:#94a3b8;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#cbd5e1;">心の財布：「毎月の固定費・ランチ1回分」勘定へ移動。総額を併記することで誠実さも担保します。</div>';
-      if (m === "day") d.innerHTML = '<div style="font-size:14px;color:#94a3b8;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:16px;color:#94a3b8;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#cbd5e1;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
+      if (m === "year") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">年額 12,000円（税込）</div><div style="font-size:14px;color:#475569;">心の財布：「大きな出費」勘定に入り、財布の紐が固くなりやすい表示です。</div>';
+      if (m === "month") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">月あたり 1,000円 <span style="font-size:16px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎月の固定費・ランチ1回分」勘定へ移動。総額を併記することで誠実さも担保します。</div>';
+      if (m === "day") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:16px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
     }
   </script>
 </body>

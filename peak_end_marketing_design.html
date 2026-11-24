@@ -5,29 +5,30 @@
   <title>第7回 体験デモ｜ピーク・エンドの法則（感情カーブ・エディタ）</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
     .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    .hero { background: linear-gradient(135deg, #881337, #be123c); border: 1px solid #fb7185; border-radius: 16px; padding: 24px 28px; }
-    .hero .tag { display: inline-block; background: #fecdd3; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 28px; margin-bottom: 6px; }
-    .hero p { color: #ffe4e6; font-size: 15px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
-    .card h2 { font-size: 20px; color: #fb7185; margin-bottom: 12px; }
+    .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; border-radius: 16px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; color: #ffffff; }
+    .hero p { color: #e2e8f0; font-size: 15px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
-    canvas { width: 100%; background: #0f172a; border-radius: 12px; border: 1px solid #334155; }
-    .ctrl { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .ctrl label { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
-    input[type=range] { width: 100%; accent-color: #fb7185; cursor: pointer; }
+    canvas { width: 100%; background: #f8fafc; border-radius: 12px; border: 1px solid #cbd5e1; }
+    .ctrl { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .ctrl label { font-size: 13px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; }
+    input[type=range] { width: 100%; accent-color: #e11d48; cursor: pointer; }
     .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    .sc { background: #1e293b; border-radius: 10px; padding: 10px; text-align: center; }
-    .sc .l { font-size: 12px; color: #94a3b8; }
-    .sc .v { font-size: 26px; font-weight: 800; color: #fbbf24; }
-    .note { background: #3b0764; border-left: 4px solid #fb7185; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; color: #fce7f3; }
+    .sc { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; text-align: center; }
+    .sc .l { font-size: 12px; color: #475569; }
+    .sc .v { font-size: 26px; font-weight: 800; color: #d97706; }
+    .note { background: #fff1f2; border-left: 4px solid #e11d48; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; color: #9f1239; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
     <div class="hero">
       <div class="tag">第7回 インタラクティブ体験デモ</div>
       <h1>ピーク・エンドの法則（感情カーブ・エディタ）</h1>
@@ -44,7 +45,7 @@
           <div><label><span>③ 商品・開封体験（プラスのピーク）</span><span id="v2">95</span></label><input type="range" id="s2" min="10" max="100" value="95" /></div>
           <div><label><span>④ 見送り・完了画面（エンド）</span><span id="v3">90</span></label><input type="range" id="s3" min="10" max="100" value="90" /></div>
           <div class="scores">
-            <div class="sc"><div class="l">全体の単純平均</div><div class="v" id="avgSc" style="color:#94a3b8;">80点</div></div>
+            <div class="sc"><div class="l">全体の単純平均</div><div class="v" id="avgSc" style="color:#475569;">80点</div></div>
             <div class="sc"><div class="l">記憶の星評価（ピーク・エンド）</div><div class="v" id="memSc">★ 4.6</div></div>
           </div>
           <div class="note" id="diag"></div>
@@ -79,12 +80,12 @@
 
       ctx.clearRect(0, 0, cv.width, cv.height);
       const pad = 42, W = cv.width - pad * 2, H = cv.height - pad * 2;
-      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
         const y = pad + (H * i) / 4;
         ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + W, y); ctx.stroke();
       }
-      ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 4;
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 4;
       ctx.beginPath();
       vals.forEach((v, i) => {
         const x = pad + (W * i) / 3, y = pad + H - (v / 100) * H;
@@ -93,9 +94,9 @@
       ctx.stroke();
       vals.forEach((v, i) => {
         const x = pad + (W * i) / 3, y = pad + H - (v / 100) * H;
-        ctx.fillStyle = v < 40 ? "#ef4444" : (i === 3 || v === maxV ? "#fbbf24" : "#38bdf8");
+        ctx.fillStyle = v < 40 ? "#dc2626" : (i === 3 || v === maxV ? "#d97706" : "#0284c7");
         ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#e2e8f0"; ctx.font = "12px Meiryo";
+        ctx.fillStyle = "#1e293b"; ctx.font = "12px Meiryo";
         ctx.fillText(labels[i], x - 24, cv.height - 12);
         ctx.fillText(v + "点", x - 14, y - 14);
       });

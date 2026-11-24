@@ -5,29 +5,30 @@
   <title>第6回 体験デモ｜現在バイアスと双曲割引</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
     .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    .hero { background: linear-gradient(135deg, #78350f, #b45309); border: 1px solid #f59e0b; border-radius: 16px; padding: 24px 28px; }
-    .hero .tag { display: inline-block; background: #fde68a; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 28px; margin-bottom: 6px; }
-    .hero p { color: #fef3c7; font-size: 15px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
-    .card h2 { font-size: 20px; color: #fbbf24; margin-bottom: 12px; }
+    .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; border-radius: 16px; padding: 24px 28px; }
+    .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; color: #ffffff; }
+    .hero p { color: #e2e8f0; font-size: 15px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 18px; color: #f8fafc; text-align: left; cursor: pointer; font-family: inherit; }
-    .btn:hover { border-color: #fbbf24; background: #451a03; }
-    .btn h3 { font-size: 17px; color: #fde68a; margin-bottom: 6px; }
-    .btn p { font-size: 14px; color: #cbd5e1; }
-    .res { display: none; margin-top: 14px; background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #ecfdf5; }
-    .slider-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
-    input[type=range] { width: 100%; accent-color: #f59e0b; margin: 10px 0; cursor: pointer; }
-    .bar-bg { width: 100%; height: 26px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: 0.2s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-weight: 800; font-size: 13px; color: #0f172a; }
+    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; }
+    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
+    .btn h3 { font-size: 17px; color: #1d4ed8; margin-bottom: 6px; }
+    .btn p { font-size: 14px; color: #475569; }
+    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
+    .slider-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
+    input[type=range] { width: 100%; accent-color: #1d4ed8; margin: 10px 0; cursor: pointer; }
+    .bar-bg { width: 100%; height: 26px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #059669, #0284c7); transition: 0.2s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-weight: 800; font-size: 13px; color: #ffffff; }
     @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
     <div class="hero">
       <div class="tag">第6回 インタラクティブ体験デモ</div>
       <h1>現在バイアスと双曲割引（先延ばしと習慣化の設計）</h1>
@@ -55,11 +56,11 @@
     <div class="card">
       <h2>3. 開始摩擦シミュレーター（登録フォーム項目数と完了率の目安）</h2>
       <div class="slider-box">
-        <div style="font-weight:700;">初回登録の入力項目数：<span id="fCount" style="color:#fbbf24; font-size:22px;">2</span> 項目</div>
+        <div style="font-weight:700;">初回登録の入力項目数：<span id="fCount" style="color:#1d4ed8; font-size:22px;">2</span> 項目</div>
         <input type="range" id="fSlider" min="1" max="12" value="2" />
-        <div style="font-size:13px; color:#94a3b8;">推定登録完了率（モデルイメージ）：</div>
+        <div style="font-size:13px; color:#475569;">推定登録完了率（モデルイメージ）：</div>
         <div class="bar-bg"><div class="bar-fill" id="fBar" style="width:82%;">82%</div></div>
-        <div id="fNote" style="margin-top:10px; font-size:14px; color:#fde68a;"></div>
+        <div id="fNote" style="margin-top:10px; font-size:14px; color:#0f2547;"></div>
       </div>
     </div>
   </div>

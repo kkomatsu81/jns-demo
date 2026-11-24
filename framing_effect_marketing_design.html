@@ -6,44 +6,45 @@
 <title>第9回：フレーミング効果とマーケティングデザイン｜行動経済学</title>
 <style>
   :root {
-    --bg: #0f172a; --card: #1e293b; --teal: #14b8a6; --coral: #f43f5e;
-    --blue: #38bdf8; --text: #f8fafc; --muted: #94a3b8;
+    --bg: #f8fafc; --card: #ffffff; --teal: #0f766e; --coral: #e11d48;
+    --blue: #0284c7; --text: #1e293b; --muted: #475569;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
   .container { max-width: 1000px; margin: 0 auto; }
-  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
-  .tag { display: inline-block; background: rgba(20,184,166,0.2); color: var(--teal); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--teal); margin-bottom: 10px; }
-  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #cbd5e1; margin-bottom: 28px; }
+  .tag { display: inline-block; background: #ccfbf1; color: var(--teal); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--teal); margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; color: #0f2547; }
   .lead { color: var(--muted); font-size: 1.05rem; }
 
-  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .demo-sec { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
   .badge { color: var(--teal); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
-  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: #0f2547; }
   .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); transition: 0.2s; }
-  .tab-btn.active { background: var(--teal); color: #0f172a; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #e2e8f0; color: #1e293b; transition: 0.2s; }
+  .tab-btn.active { background: var(--teal); color: #ffffff; }
 
-  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; }
-  .card-preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 18px; }
-  .stat-box { text-align: center; background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 20px; }
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+  .card-preview { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+  .stat-box { text-align: center; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 20px; }
   .big-val { font-size: 2.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
-  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
-  .info li { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 6px; }
+  .info { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; color: #0f2547; }
+  .info li { font-size: 0.92rem; color: #1e293b; margin-bottom: 6px; }
   .info ul { padding-left: 18px; }
 
-  .table-box { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .table-box { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
-  th { background: #0f172a; color: var(--teal); }
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #cbd5e1; font-size: 0.9rem; }
+  th { background: #f1f5f9; color: var(--teal); }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
 </head>
 <body>
 <div class="container">
+  <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
   <header>
     <div class="tag">JNS 行動経済学 講義・演習 第9回</div>
     <h1>フレーミング効果とマーケティングデザイン</h1>
@@ -61,14 +62,14 @@
     <div class="demo-grid">
       <div class="card-preview">
         <div style="font-weight:800; color:var(--teal); margin-bottom:8px;">🏥 手術の説明 ＆ 🥩 食品パッケージ</div>
-        <p id="attrText" style="font-size:1.1rem; font-weight:800; color:#f8fafc;">
+        <p id="attrText" style="font-size:1.1rem; font-weight:800; color:#1e293b;">
           「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>
           「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」
         </p>
       </div>
       <div class="stat-box">
         <div class="big-val" id="attrMood" style="color:var(--teal);">安心・選ばれやすい</div>
-        <p id="attrNote" style="font-size:0.84rem; color:#cbd5e1;">
+        <p id="attrNote" style="font-size:0.84rem; color:#475569;">
           客観的事実は完全に同一ですが、ポジティブ属性を前面に出すと脳の直感（システム1）が好意的に反応します。
         </p>
       </div>
@@ -88,11 +89,11 @@
       <div class="card-preview" id="priceCard">
         <div style="font-size:0.85rem; color:var(--muted);">オンライン英会話スタンダードプラン</div>
         <div style="font-size:2rem; font-weight:900; color:var(--coral); margin:6px 0;">年間 35,760円</div>
-        <div style="font-size:0.85rem; color:#cbd5e1;">※一括・年間契約での総支払額</div>
+        <div style="font-size:0.85rem; color:#475569;">※一括・年間契約での総支払額</div>
       </div>
       <div class="stat-box">
         <div id="priceFeel" style="font-size:1.3rem; font-weight:900; color:var(--coral); margin-bottom:8px;">支払いの痛みが大きい</div>
-        <p id="priceDesc" style="font-size:0.84rem; color:#cbd5e1;">
+        <p id="priceDesc" style="font-size:0.84rem; color:#475569;">
           学生にとって「3.5万円」は大きな損失として知覚され、申し込みの心理的ハードルが急上昇します。
         </p>
       </div>
@@ -100,7 +101,7 @@
   </section>
 
   <section class="table-box">
-    <h3 style="font-size:1.25rem;">📊 フレーミング効果の5大類型とデザイン応用</h3>
+    <h3 style="font-size:1.25rem; color:#0f2547;">📊 フレーミング効果の5大類型とデザイン応用</h3>
     <table>
       <thead><tr><th>類型</th><th>表現の対比（同一事実）</th><th>デザイン応用領域</th></tr></thead>
       <tbody>
@@ -123,12 +124,12 @@ function setAttr(mode){
   if(mode==='pos'){
     document.getElementById('attrText').innerHTML = '「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」';
     document.getElementById('attrMood').innerText = '安心・選ばれやすい';
-    document.getElementById('attrMood').style.color = '#14b8a6';
+    document.getElementById('attrMood').style.color = '#0f766e';
     document.getElementById('attrNote').innerText = '客観的事実は完全に同一ですが、ポジティブ属性を前面に出すと脳の直感（システム1）が好意的に反応します。';
   } else {
     document.getElementById('attrText').innerHTML = '「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂身 20%</b> です」';
     document.getElementById('attrMood').innerText = '不安・敬遠されやすい';
-    document.getElementById('attrMood').style.color = '#f43f5e';
+    document.getElementById('attrMood').style.color = '#e11d48';
     document.getElementById('attrNote').innerText = '数学的には90%生存＝10%死亡と完全一致ですが、「死亡」「脂身」という言葉が損失回避を強く刺激します。';
   }
 }
@@ -139,18 +140,18 @@ function setPrice(mode){
   const desc = document.getElementById('priceDesc');
   if(mode==='year'){
     document.getElementById('p1').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#94a3b8;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#f43f5e; margin:6px 0;">年間 35,760円</div><div style="font-size:0.85rem; color:#cbd5e1;">※一括・年間契約での総支払額</div>';
-    feel.innerText = '支払いの痛みが大きい'; feel.style.color = '#f43f5e';
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#e11d48; margin:6px 0;">年間 35,760円</div><div style="font-size:0.85rem; color:#475569;">※一括・年間契約での総支払額</div>';
+    feel.innerText = '支払いの痛みが大きい'; feel.style.color = '#e11d48';
     desc.innerText = '学生にとって「3.5万円」は大きな損失として知覚され、申し込みの心理的ハードルが急上昇します。';
   } else if(mode==='month'){
     document.getElementById('p2').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#94a3b8;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#38bdf8; margin:6px 0;">月額 2,980円（税込）</div><div style="font-size:0.85rem; color:#cbd5e1;">※毎日1レッスン受講可能</div>';
-    feel.innerText = '毎月かかる固定費の意識'; feel.style.color = '#38bdf8';
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#0284c7; margin:6px 0;">月額 2,980円（税込）</div><div style="font-size:0.85rem; color:#475569;">※毎日1レッスン受講可能</div>';
+    feel.innerText = '毎月かかる固定費の意識'; feel.style.color = '#0284c7';
     desc.innerText = '年額よりは軽く感じますが、「毎月約3,000円の固定費が増える」という抵抗感がまだ残ります。';
   } else {
     document.getElementById('p3').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#94a3b8;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#14b8a6; margin:6px 0;">1日たった 99円</div><div style="font-size:0.85rem; color:#cbd5e1;">※月額2,980円（税込・30日換算）／いつでも1タップ解約OK</div>';
-    feel.innerText = 'カフェラテより安い自己投資！'; feel.style.color = '#14b8a6';
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#0f766e; margin:6px 0;">1日たった 99円</div><div style="font-size:0.85rem; color:#475569;">※月額2,980円（税込・30日換算）／いつでも1タップ解約OK</div>';
+    feel.innerText = 'カフェラテより安い自己投資！'; feel.style.color = '#0f766e';
     desc.innerText = '日常の小銭（缶コーヒー・ラテ）に置き換えることで心理的ハードルが激減。月額総額も誠実に併記するのが倫理の鉄則です。';
   }
 }

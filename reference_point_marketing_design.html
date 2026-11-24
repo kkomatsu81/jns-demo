@@ -6,38 +6,39 @@
 <title>第2回：参照点依存性とプロスペクト理論②｜行動経済学 × マーケティングデザイン</title>
 <style>
   :root {
-    --bg: #0f172a; --card: #1e293b; --indigo: #818cf8; --cyan: #38bdf8;
-    --green: #22c55e; --rose: #f43f5e; --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8;
+    --bg: #f8fafc; --card: #ffffff; --indigo: #4f46e5; --cyan: #0284c7;
+    --green: #059669; --rose: #e11d48; --amber: #d97706; --text: #1e293b; --muted: #475569;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
   .container { max-width: 1000px; margin: 0 auto; }
-  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #334155; margin-bottom: 28px; }
-  .tag { display: inline-block; background: rgba(129,140,248,0.2); color: var(--indigo); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--indigo); margin-bottom: 10px; }
-  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+  header { text-align: center; padding: 28px 10px 20px; border-bottom: 1px solid #cbd5e1; margin-bottom: 28px; }
+  .tag { display: inline-block; background: #e0e7ff; color: var(--indigo); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--indigo); margin-bottom: 10px; }
+  h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; color: #0f2547; }
   .lead { color: var(--muted); font-size: 1.05rem; }
 
-  .demo-sec { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .demo-sec { background: var(--card); border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
   .badge { color: var(--indigo); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
-  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: #0f2547; }
   .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #334155; color: var(--text); }
-  .tab-btn.active { background: var(--indigo); color: #0f172a; }
-  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 18px; align-items: center; }
-  .preview { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 16px; }
-  .stat { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 18px; text-align: center; }
+  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #e2e8f0; color: #1e293b; }
+  .tab-btn.active { background: #1d4ed8; color: #ffffff; }
+  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; align-items: center; }
+  .preview { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+  .stat { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 18px; text-align: center; }
   .big-val { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin-bottom: 6px; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
-  .info { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-  .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .info { background: var(--card); border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border-radius: 12px; padding: 20px; }
+  .info h3 { font-size: 1.15rem; margin-bottom: 10px; color: #0f2547; }
   .info ul { padding-left: 18px; }
-  .info li { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 6px; }
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #334155; }
+  .info li { font-size: 0.92rem; color: #334155; margin-bottom: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
 </head>
 <body>
 <div class="container">
+  <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
   <header>
     <div class="tag">JNS 行動経済学 講義・個人演習 第2回</div>
     <h1>参照点依存性とプロスペクト理論②</h1>
@@ -55,7 +56,7 @@
     <div class="demo-grid">
       <div class="preview">
         <div style="font-weight:800; color:var(--indigo); margin-bottom:6px;" id="expAdTitle">📢 広告コピー（事前期待＝参照点）</div>
-        <p id="expAdText" style="font-size:0.98rem; font-weight:700; color:#f8fafc;">
+        <p id="expAdText" style="font-size:0.98rem; font-weight:700; color:#0f2547;">
           「人生が変わる究極のカフェ！待ち時間ゼロで世界最高峰のラテを体験！」
         </p>
         <div style="margin-top:8px; font-size:0.85rem; color:var(--muted);">
@@ -65,7 +66,7 @@
       <div class="stat">
         <div class="big-val" id="expStar" style="color:var(--rose);">★★☆☆☆ 2.4</div>
         <div id="expDiff" style="font-size:0.9rem; font-weight:800; color:var(--rose);">80点 − 95点 ＝ −15点（損失！）</div>
-        <p id="expNote" style="font-size:0.82rem; color:#cbd5e1; margin-top:8px;">
+        <p id="expNote" style="font-size:0.82rem; color:#475569; margin-top:8px;">
           品質80点の立派な店なのに、広告で参照点を95点に上げすぎたため「期待外れ（損失）」と感じられ低評価がつきます。
         </p>
       </div>
@@ -82,15 +83,15 @@
     </div>
     <div class="demo-grid">
       <div class="preview" id="decoyCard">
-        <div style="font-weight:800; margin-bottom:6px;">📱 学習サブスク料金表（2択）</div>
-        <div style="font-size:0.9rem; color:#cbd5e1;">
+        <div style="font-weight:800; margin-bottom:6px; color:#0f2547;">📱 学習サブスク料金表（2択）</div>
+        <div style="font-size:0.9rem; color:#334155;">
           ・ライト（広告あり）：<b>500円</b><br>
           ・スタンダード（全機能）：<b>1,200円</b>
         </div>
       </div>
       <div class="stat">
         <div class="big-val" id="decoyRes" style="color:var(--amber); font-size:1.8rem;">安い500円が選ばれやすい</div>
-        <p id="decoyNote" style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">
+        <p id="decoyNote" style="font-size:0.82rem; color:#475569; margin-top:6px;">
           500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます。
         </p>
       </div>
@@ -124,13 +125,13 @@ function setExp(mode){
   document.getElementById('e2').classList.toggle('active', mode==='honest');
   if(mode==='hype'){
     document.getElementById('expAdText').innerText = '「人生が変わる究極のカフェ！待ち時間ゼロで世界最高峰のラテを体験！」';
-    document.getElementById('expStar').innerText = '★★☆☆☆ 2.4'; document.getElementById('expStar').style.color = '#f43f5e';
-    document.getElementById('expDiff').innerText = '80点 − 95点 ＝ −15点（損失！）'; document.getElementById('expDiff').style.color = '#f43f5e';
+    document.getElementById('expStar').innerText = '★★☆☆☆ 2.4'; document.getElementById('expStar').style.color = '#e11d48';
+    document.getElementById('expDiff').innerText = '80点 − 95点 ＝ −15点（損失！）'; document.getElementById('expDiff').style.color = '#e11d48';
     document.getElementById('expNote').innerText = '品質80点の立派な店なのに、広告で参照点を95点に上げすぎたため「期待外れ（損失）」と感じられ低評価がつきます。';
   } else {
     document.getElementById('expAdText').innerText = '「全席電源つきの落ち着いたカフェ。1杯ずつ丁寧に淹れるため3〜5分お待ちいただきます。」';
-    document.getElementById('expStar').innerText = '★★★★★ 4.7'; document.getElementById('expStar').style.color = '#22c55e';
-    document.getElementById('expDiff').innerText = '80点 − 70点 ＝ ＋10点（嬉しい利得！）'; document.getElementById('expDiff').style.color = '#22c55e';
+    document.getElementById('expStar').innerText = '★★★★★ 4.7'; document.getElementById('expStar').style.color = '#059669';
+    document.getElementById('expDiff').innerText = '80点 − 70点 ＝ ＋10点（嬉しい利得！）'; document.getElementById('expDiff').style.color = '#059669';
     document.getElementById('expNote').innerText = '誠実な予告で適正な参照点（70点）を作っておくと、実際の80点体験が「思った以上に良い！」という大きな利得に変わります。';
   }
 }
@@ -138,12 +139,12 @@ function setDecoy(mode){
   document.getElementById('d1').classList.toggle('active', mode==='two');
   document.getElementById('d2').classList.toggle('active', mode==='three');
   if(mode==='two'){
-    document.getElementById('decoyCard').innerHTML = '<div style="font-weight:800; margin-bottom:6px;">📱 学習サブスク料金表（2択）</div><div style="font-size:0.9rem; color:#cbd5e1;">・ライト（広告あり）：<b>500円</b><br>・スタンダード（全機能）：<b>1,200円</b></div>';
-    document.getElementById('decoyRes').innerText = '安い500円が選ばれやすい'; document.getElementById('decoyRes').style.color = '#f59e0b';
+    document.getElementById('decoyCard').innerHTML = '<div style="font-weight:800; margin-bottom:6px; color:#0f2547;">📱 学習サブスク料金表（2択）</div><div style="font-size:0.9rem; color:#334155;">・ライト（広告あり）：<b>500円</b><br>・スタンダード（全機能）：<b>1,200円</b></div>';
+    document.getElementById('decoyRes').innerText = '安い500円が選ばれやすい'; document.getElementById('decoyRes').style.color = '#d97706';
     document.getElementById('decoyNote').innerText = '500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます。';
   } else {
-    document.getElementById('decoyCard').innerHTML = '<div style="font-weight:800; margin-bottom:6px;">📱 学習サブスク料金表（3択：松竹梅）</div><div style="font-size:0.9rem; color:#cbd5e1;">・ライト（広告あり）：500円<br>・<b style="color:#22c55e;">★ スタンダード（全機能）：1,200円（人気No.1）</b><br>・プロ（全機能＋個別質問）：2,400円</div>';
-    document.getElementById('decoyRes').innerText = '真ん中の1,200円が約6割に！'; document.getElementById('decoyRes').style.color = '#22c55e';
+    document.getElementById('decoyCard').innerHTML = '<div style="font-weight:800; margin-bottom:6px; color:#0f2547;">📱 学習サブスク料金表（3択：松竹梅）</div><div style="font-size:0.9rem; color:#334155;">・ライト（広告あり）：500円<br>・<b style="color:#059669;">★ スタンダード（全機能）：1,200円（人気No.1）</b><br>・プロ（全機能＋個別質問）：2,400円</div>';
+    document.getElementById('decoyRes').innerText = '真ん中の1,200円が約6割に！'; document.getElementById('decoyRes').style.color = '#059669';
     document.getElementById('decoyNote').innerText = '上位2,400円が新しい参照点となり、真ん中の1,200円が「妥当でコスパ最高（極端の回避）」に選ばれます。';
   }
 }

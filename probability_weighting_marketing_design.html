@@ -6,39 +6,40 @@
   <title>第4回 体験デモ｜確率加重関数とマーケティングデザイン</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 24px; }
+    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
     .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-    .hero { background: linear-gradient(135deg, #1e1b4b, #312e81); border: 1px solid #4338ca; border-radius: 16px; padding: 24px 28px; }
-    .hero .tag { display: inline-block; background: #818cf8; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 28px; margin-bottom: 6px; }
-    .hero p { color: #c7d2fe; font-size: 15px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px 24px; }
-    .card h2 { font-size: 20px; color: #38bdf8; margin-bottom: 12px; }
+    .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; border-radius: 16px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; color: #ffffff; }
+    .hero p { color: #e0f2fe; font-size: 15px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
-    canvas { width: 100%; max-width: 460px; height: auto; background: #0f172a; border-radius: 12px; border: 1px solid #334155; }
-    .slider-box { background: #0f172a; border-radius: 12px; padding: 18px; border: 1px solid #334155; }
-    input[type=range] { width: 100%; accent-color: #38bdf8; margin: 12px 0; cursor: pointer; }
+    canvas { width: 100%; max-width: 460px; height: auto; background: #ffffff; border-radius: 12px; border: 1px solid #cbd5e1; }
+    .slider-box { background: #f1f5f9; border-radius: 12px; padding: 18px; border: 1px solid #cbd5e1; }
+    input[type=range] { width: 100%; accent-color: #1d4ed8; margin: 12px 0; cursor: pointer; }
     .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .metric { background: #1e293b; border-radius: 10px; padding: 12px; text-align: center; }
-    .metric .label { font-size: 12px; color: #94a3b8; }
-    .metric .val { font-size: 28px; font-weight: 800; color: #38bdf8; }
-    .metric .val.sub { color: #f472b6; }
-    .explain { margin-top: 14px; background: #172554; border-left: 4px solid #38bdf8; padding: 12px 14px; border-radius: 8px; font-size: 14px; color: #e0f2fe; }
+    .metric { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; }
+    .metric .label { font-size: 12px; color: #475569; }
+    .metric .val { font-size: 28px; font-weight: 800; color: #0284c7; }
+    .metric .val.sub { color: #e11d48; }
+    .explain { margin-top: 14px; background: #eff6ff; border-left: 4px solid #0284c7; padding: 12px 14px; border-radius: 8px; font-size: 14px; color: #1e293b; }
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .choice-btn { background: #0f172a; border: 2px solid #475569; border-radius: 12px; padding: 18px; color: #f8fafc; text-align: left; cursor: pointer; transition: 0.15s; font-family: inherit; }
-    .choice-btn:hover { border-color: #38bdf8; background: #172554; }
-    .choice-btn h3 { font-size: 17px; margin-bottom: 6px; color: #fbbf24; }
-    .choice-btn p { font-size: 14px; color: #cbd5e1; }
-    .result-box { display: none; margin-top: 14px; background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #ecfdf5; }
+    .choice-btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; transition: 0.15s; font-family: inherit; }
+    .choice-btn:hover { border-color: #1d4ed8; background: #eff6ff; }
+    .choice-btn h3 { font-size: 17px; margin-bottom: 6px; color: #1d4ed8; }
+    .choice-btn p { font-size: 14px; color: #475569; }
+    .result-box { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
     .quad-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-    .quad-table th, .quad-table td { border: 1px solid #334155; padding: 12px; vertical-align: top; }
-    .quad-table th { background: #0f172a; color: #38bdf8; }
-    .quad-table td { background: #0f172a; }
+    .quad-table th, .quad-table td { border: 1px solid #cbd5e1; padding: 12px; vertical-align: top; }
+    .quad-table th { background: #f1f5f9; color: #0f2547; }
+    .quad-table td { background: #ffffff; color: #1e293b; }
     @media (max-width: 760px) { .sim-grid, .choice-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
     <div class="hero">
       <div class="tag">第4回 インタラクティブ体験デモ（プロスペクト理論④）</div>
       <h1>確率加重関数とマーケティングデザイン</h1>
@@ -52,7 +53,7 @@
         <div class="slider-box">
           <div style="font-weight:700; font-size:15px;">客観的な確率（p）を動かしてみよう：</div>
           <input type="range" id="pSlider" min="0" max="100" value="5" step="1" />
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#94a3b8;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#475569;">
             <span>0%（絶対なし）</span><span>35%（交差点）</span><span>100%（確実）</span>
           </div>
           <div class="metric-row">
@@ -66,7 +67,7 @@
 
     <div class="card">
       <h2>2. 体験実験A：確実性効果（アレのパラドックス）</h2>
-      <p style="font-size:14px; color:#cbd5e1;">どちらか1つだけもらえるとしたら、あなたはどちらを選びますか？</p>
+      <p style="font-size:14px; color:#475569;">どちらか1つだけもらえるとしたら、あなたはどちらを選びますか？</p>
       <div class="choice-grid">
         <button class="choice-btn" onclick="showRes('resA', 'A')">
           <h3>選択肢 A：確実に 30,000円</h3>
@@ -82,7 +83,7 @@
 
     <div class="card">
       <h2>3. 体験実験B：SNSキャンペーン設計（可能性効果 vs 確実性効果）</h2>
-      <p style="font-size:14px; color:#cbd5e1;">予算総額はどちらも <strong>10万円（参加者1,000人想定）</strong>。フォロー＆リポストしたくなるのは？</p>
+      <p style="font-size:14px; color:#475569;">予算総額はどちらも <strong>10万円（参加者1,000人想定）</strong>。フォロー＆リポストしたくなるのは？</p>
       <div class="choice-grid">
         <button class="choice-btn" onclick="showRes('resB', 'A')">
           <h3>案1：抽選で10名に 10,000円</h3>
@@ -98,7 +99,7 @@
 
     <div class="card">
       <h2>4. 体験実験C：スマホ画面割れ補償（低確率×損失の過大評価）</h2>
-      <p style="font-size:14px; color:#cbd5e1;">新品12万円のスマホを購入。1年以内に画面を割る確率は <strong>3%</strong>（修理費30,000円 → 期待損失 <strong>900円</strong>）。月額200円（年2,400円）の安心補償に入りますか？</p>
+      <p style="font-size:14px; color:#475569;">新品12万円のスマホを購入。1年以内に画面を割る確率は <strong>3%</strong>（修理費30,000円 → 期待損失 <strong>900円</strong>）。月額200円（年2,400円）の安心補償に入りますか？</p>
       <div class="choice-grid">
         <button class="choice-btn" onclick="showRes('resC', 'A')">
           <h3>補償に入る（年 2,400円で安心）</h3>
@@ -118,13 +119,13 @@
         <tr><th>確率 ＼ 結果</th><th>利得（得をする）</th><th>損失（損をする）</th></tr>
         <tr>
           <td><strong>高確率（80〜95%）</strong></td>
-          <td><b style="color:#4ade80;">リスク回避</b><br>確実な利益を好む（100%返金保証・全員特典）</td>
-          <td><b style="color:#f87171;">リスク愛好</b><br>確定損を避けて賭けに出る（損切りできない心理）</td>
+          <td><b style="color:#059669;">リスク回避</b><br>確実な利益を好む（100%返金保証・全員特典）</td>
+          <td><b style="color:#dc2626;">リスク愛好</b><br>確定損を避けて賭けに出る（損切りできない心理）</td>
         </tr>
         <tr>
           <td><strong>低確率（1〜5%）</strong></td>
-          <td><b style="color:#fbbf24;">リスク愛好</b><br>わずかな夢に賭ける（ガチャ・宝くじ・SNS抽選）</td>
-          <td><b style="color:#38bdf8;">リスク回避</b><br>万が一の大損を恐れる（スマホ補償・旅行保険）</td>
+          <td><b style="color:#b45309;">リスク愛好</b><br>わずかな夢に賭ける（ガチャ・宝くじ・SNS抽選）</td>
+          <td><b style="color:#0284c7;">リスク回避</b><br>万が一の大損を恐れる（スマホ補償・旅行保険）</td>
         </tr>
       </table>
     </div>
@@ -153,7 +154,7 @@
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const pad = 48, W = canvas.width - pad * 2, H = canvas.height - pad * 2;
-      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
         const x = pad + (W * i) / 5, y = pad + (H * i) / 5;
         ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, pad + H); ctx.stroke();
@@ -162,7 +163,7 @@
       ctx.strokeStyle = "#64748b"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(pad, pad + H); ctx.lineTo(pad + W, pad); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3.5;
       ctx.beginPath();
       for (let i = 0; i <= 100; i++) {
         const px = pad + (i / 100) * W, py = pad + H - weight(i / 100) * H;
@@ -170,12 +171,12 @@
       }
       ctx.stroke();
       const cx = pad + p * W, cy = pad + H - w * H;
-      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "12px Meiryo";
+      ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0f2547"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#1e293b"; ctx.font = "12px Meiryo";
       ctx.fillText("客観確率 p →", pad + W / 2 - 35, canvas.height - 12);
       ctx.fillText("体感重み π(p)", 8, 22);
-      ctx.fillStyle = "#94a3b8"; ctx.fillText("45度線（合理的）", pad + W - 110, pad + 26);
+      ctx.fillStyle = "#475569"; ctx.fillText("45度線（合理的）", pad + W - 110, pad + 26);
     }
     slider.addEventListener("input", e => draw(Number(e.target.value)));
     draw(5);
