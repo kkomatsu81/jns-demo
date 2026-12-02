@@ -68,13 +68,31 @@
     });
   }
 
+  function initChoiceGridHighlights() {
+    var grids = document.querySelectorAll(".choice-grid");
+    grids.forEach(function (grid) {
+      var btns = Array.prototype.slice.call(grid.children).filter(function (el) {
+        return el.tagName === "BUTTON";
+      });
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          btns.forEach(function (b) {
+            b.classList.toggle("is-selected", b === btn);
+          });
+        });
+      });
+    });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initTopbar();
       initSilentChoiceQuizzes();
+      initChoiceGridHighlights();
     });
   } else {
     initTopbar();
     initSilentChoiceQuizzes();
+    initChoiceGridHighlights();
   }
 })();

@@ -23,6 +23,9 @@
     .sc .l { font-size: 12px; color: #475569; }
     .sc .v { font-size: 26px; font-weight: 800; color: #d97706; }
     .note { background: #fff1f2; border-left: 4px solid #e11d48; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; color: #9f1239; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .preset-btn { padding: 6px 10px; font-size: 12.5px; font-weight: 700; border-radius: 8px; border: 1px solid #94a3b8; background: #ffffff; color: #0f2547; cursor: pointer; font-family: inherit; }
+    .preset-btn:hover { border-color: #1d4ed8; background: #eff6ff; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
@@ -41,6 +44,11 @@
       <div class="grid">
         <canvas id="cv" width="480" height="320"></canvas>
         <div class="ctrl">
+          <div class="presets">
+            <button type="button" class="preset-btn" onclick="applyPreset(70, 65, 95, 90)">🌟 理想（開封＋見送り最高）</button>
+            <button type="button" class="preset-btn" onclick="applyPreset(75, 20, 90, 80)">😱 行列で台無し（マイナス・ピーク）</button>
+            <button type="button" class="preset-btn" onclick="applyPreset(65, 65, 68, 65)">😐 平坦で印象薄い</button>
+          </div>
           <div><label><span>① 予約・入店（序盤）</span><span id="v0">70</span></label><input type="range" id="s0" min="10" max="100" value="70" /></div>
           <div><label><span>② 待ち時間・決済（マイナス起きやすい点）</span><span id="v1">65</span></label><input type="range" id="s1" min="10" max="100" value="65" /></div>
           <div><label><span>③ 商品・開封体験（プラスのピーク）</span><span id="v2">95</span></label><input type="range" id="s2" min="10" max="100" value="95" /></div>
@@ -124,7 +132,7 @@
       else diag.innerHTML = "<b>💡 平坦な体験（記憶に残りにくい）</b>：悪くはないですが、意図的なプラスのピークや最後のサプライズを1つ作ると口コミ率が跳ね上がります。";
 
       ctx.clearRect(0, 0, cv.width, cv.height);
-      const pad = 42, W = cv.width - pad * 2, H = cv.height - pad * 2;
+      const pad = 48, W = cv.width - pad * 2, H = cv.height - pad * 2;
       ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
         const y = pad + (H * i) / 4;
@@ -137,14 +145,20 @@
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
+      ctx.textAlign = "center";
       vals.forEach((v, i) => {
         const x = pad + (W * i) / 3, y = pad + H - (v / 100) * H;
         ctx.fillStyle = v < 40 ? "#dc2626" : (i === 3 || v === maxV ? "#d97706" : "#0284c7");
         ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#1e293b"; ctx.font = "12px Meiryo";
-        ctx.fillText(labels[i], x - 24, cv.height - 12);
-        ctx.fillText(v + "点", x - 14, y - 14);
+        ctx.fillText(labels[i], x, cv.height - 12);
+        ctx.fillText(v + "点", x, y - 14);
       });
+      ctx.textAlign = "left";
+    }
+    function applyPreset(a, b, c, d) {
+      [a, b, c, d].forEach((val, i) => { document.getElementById(ids[i]).value = val; });
+      update();
     }
     ids.forEach(id => document.getElementById(id).addEventListener("input", update));
     update();

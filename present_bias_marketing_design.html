@@ -52,6 +52,7 @@
         <button class="btn" onclick="show('r2','B')"><h3>53週間後 11,000円</h3><p>さらに7日待つと＋1,000円増える</p></button>
       </div>
       <div class="res" id="r2"></div>
+      <div id="revJudge" style="display:none; margin-top:14px; border-radius:10px; padding:14px 16px; font-size:14px; font-weight:700;"></div>
     </div>
 
     <div class="card">
@@ -110,7 +111,35 @@
   </section>
 
 <script>
+    const picks = { r1: null, r2: null };
+    function updateReversalJudge() {
+      if (!picks.r1 || !picks.r2) return;
+      const box = document.getElementById("revJudge");
+      box.style.display = "block";
+      if (picks.r1 === "A" && picks.r2 === "B") {
+        box.style.background = "#ecfdf5";
+        box.style.border = "2px solid #10b981";
+        box.style.color = "#065f46";
+        box.innerHTML = "🔄 <b>選好逆転（双曲割引）が成立しました！</b><br>同じ「7日待てば＋1,000円」なのに、<b>今すぐ</b>が絡むと我慢できず、1年後なら待てる――これが現在バイアスです。";
+      } else if (picks.r1 === "B" && picks.r2 === "B") {
+        box.style.background = "#eff6ff";
+        box.style.border = "2px solid #3b82f6";
+        box.style.color = "#1e3a8a";
+        box.innerHTML = "🧭 <b>どちらも1週間待つ一貫した選択（合理的・指数割引型）</b><br>時間軸にぶれない判断ですが、実務では多くの顧客が実験①で「今日」を選びます。";
+      } else if (picks.r1 === "A" && picks.r2 === "A") {
+        box.style.background = "#fefce8";
+        box.style.border = "2px solid #eab308";
+        box.style.color = "#854d0e";
+        box.innerHTML = "⚡ <b>どちらも早い受取を重視する選択</b><br>不確実性を避けて早く確定させたい傾向が強く表れています。";
+      } else {
+        box.style.background = "#f1f5f9";
+        box.style.border = "2px solid #94a3b8";
+        box.style.color = "#334155";
+        box.innerHTML = "🤔 <b>珍しい逆パターン</b><br>実験①では待てたのに、1年後は早い方を選びました。基準点や状況の違いを比べてみましょう。";
+      }
+    }
     function show(id, c) {
+      picks[id] = c;
       const el = document.getElementById(id); el.style.display = "block";
       if (id === "r1") el.innerHTML = c === "A"
         ? "<b>🔥 現在バイアス発動！</b> 多くの人が「今日」を選びます。目の前の1万円が特別に魅力的に見えるためです。"
@@ -118,6 +147,7 @@
       else el.innerHTML = c === "B"
         ? "<b>✅ 選好逆転が起きました！</b> 実験①で「今日」を選んだ人の大半が、1年後なら「あと1週間待って11,000円」を選びます。これが<b>双曲割引</b>です。"
         : "<b>💡 一貫した選択！</b> 一般的には未来の判断では冷静になり、いざ当日になると先延ばし（選好逆転）が起きます。";
+      updateReversalJudge();
     }
     const sl = document.getElementById("fSlider");
     function upd(n) {

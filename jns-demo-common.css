@@ -273,3 +273,10 @@ body.jns-projector-mode .jns-ext-proj-btn {
     grid-template-columns: 1fr;
   }
 }
+
+.choice-grid .choice-btn.is-selected,
+.choice-grid .btn.is-selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+}

@@ -24,7 +24,8 @@
     .tabs { display: flex; gap: 10px; margin-bottom: 10px; }
     .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; cursor: pointer; font-weight: 700; font-family: inherit; }
     .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-    @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } .jam-grid { grid-template-columns: repeat(3, 1fr); } }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+    @media (max-width: 720px) { .choice-grid, .plan-grid { grid-template-columns: 1fr; } .jam-grid { grid-template-columns: repeat(3, 1fr); } }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
@@ -118,7 +119,7 @@
         area.innerHTML = html;
       } else {
         area.innerHTML = `
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px;">
+          <div class="plan-grid">
             <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
               <div style="color:#64748b; font-size:12px;">まず試したい人向け</div>
               <div style="font-size:18px; font-weight:800; color:#0f2547;">ライト｜500円</div>
