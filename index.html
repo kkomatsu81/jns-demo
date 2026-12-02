@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JNS 行動経済学 × マーケティングデザイン｜体験デモ一覧</title>
+  <link rel="stylesheet" href="jns-demo-common.css">
   <style>
     :root {
       --navy: #0f2547;
@@ -35,27 +36,101 @@
     }
     header p {
       margin: 0 auto;
-      max-width: 720px;
+      max-width: 780px;
       font-size: 0.92rem;
       color: #e0f2fe;
     }
     .container {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 20px 14px 48px;
+      padding: 18px 14px 48px;
     }
     .tip-box {
       background: #eff6ff;
       border-left: 5px solid var(--blue);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 14px 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       font-size: 0.9rem;
     }
     .tip-box strong { color: var(--navy); }
+
+    .filter-panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 37, 71, 0.04);
+    }
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .filter-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .filter-count {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .filter-group {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-group-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--blue);
+      background: #eff6ff;
+      color: var(--navy);
+    }
+    .filter-btn.is-active {
+      background: #0f2547;
+      border-color: #0f2547;
+      color: #ffffff;
+    }
+    .filter-btn.is-phenomenon.is-active {
+      background: #b45309;
+      border-color: #b45309;
+    }
+    .filter-btn.is-digima.is-active {
+      background: #047857;
+      border-color: #047857;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
     .card {
@@ -63,12 +138,15 @@
       flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px;
       text-decoration: none;
       color: inherit;
       box-shadow: 0 1px 3px rgba(15, 37, 71, 0.06);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card.is-hidden {
+      display: none;
     }
     .card:hover {
       transform: translateY(-2px);
@@ -94,10 +172,30 @@
       line-height: 1.35;
     }
     .card p {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 0.85rem;
       color: var(--muted);
       flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .mini-tag.ph {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .mini-tag.dg {
+      background: #ecfdf5;
+      color: #065f46;
     }
     .cta {
       font-size: 0.85rem;
@@ -115,92 +213,199 @@
 <body>
   <header>
     <h1>情報ネットワーク社会<br>行動経済学 × マーケティングデザイン 体験デモ集</h1>
-    <p>教室での直感実験 ＆ 授業後の復習用インタラクティブ教材（全13回）</p>
+    <p>主要12理論 × 10大マーケティング現象 × デジタルマーケティング5領域（全13回インタラクティブ教材）</p>
   </header>
 
   <main class="container">
     <div class="tip-box">
-      <strong>復習のコツ：</strong>授業後に体験デモをもう一度自分で動かしながら、<strong>「なぜ人の心が動くのか？」「顧客を騙さずにわかりやすくする誠実なUIデザインはどう作れるか？」</strong>を考えてメモしておくと、第13回の手書き1枚企画書にそのまま活かせます。
+      <strong>復習と第13回企画書への活用：</strong>各回のデモを自分で動かしながら、<strong>「①どの心理・現象が働くか」「②デジタルマーケのどの領域・KPIに効くか」「③顧客を騙さない誠実なUIはどう設計するか」</strong>をメモしておくと、第13回の授業内テストと手書き1枚企画書にそのまま活かせます。
     </div>
 
-    <div class="grid">
-      <a class="card" href="loss_aversion_marketing_design.html">
+    <section class="filter-panel" aria-label="カリキュラム横断フィルタ">
+      <div class="filter-header">
+        <span class="filter-title">🔍 10大マーケティング現象・デジマ5領域で絞り込む</span>
+        <span class="filter-count" id="filterCount">表示中：13 / 13 件</span>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="filter-btn is-active" data-filter-type="all" data-filter-value="all">すべて表示（13回）</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">10大現象：</span>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="FOMO">FOMO</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="サンクコスト効果">サンクコスト効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="おとり効果">おとり効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="ウィンザー効果">ウィンザー効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="ツァイガルニク効果">ツァイガルニク効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="コントラスト効果">コントラスト効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="ゼロ価格効果">ゼロ価格効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="イケア効果">イケア効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="カリギュラ効果">カリギュラ効果</button>
+        <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="バンドワゴン効果">バンドワゴン効果</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">デジマ5領域：</span>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="Web集客・LPO/EFO">① Web集客・LPO/EFO</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="PESO＆KPI">② PESO＆KPI</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="オムニチャネル・DX">③ オムニチャネル・DX</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="ナーチャリング・MA/SFA/CRM">④ ナーチャリング・MA/SFA/CRM</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="AIマーケ・法規制">⑤ AIマーケ・法規制</button>
+      </div>
+    </section>
+
+    <div class="grid" id="demoGrid">
+      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="サンクコスト効果,FOMO" data-digima="Web集客・LPO/EFO">
         <span class="badge">第1回</span>
         <h2>損失回避とプロスペクト理論①</h2>
         <p>コイン投げ実験・マグカップ保有効果を通じて「失う痛みは約2倍」を体感する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">サンクコスト効果</span>
+          <span class="mini-tag ph">FOMO</span>
+          <span class="mini-tag dg">① Web集客8施策</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="reference_point_marketing_design.html">
+
+      <a class="card" href="reference_point_marketing_design.html" data-phenomena="おとり効果,ウィンザー効果" data-digima="PESO＆KPI">
         <span class="badge">第2回</span>
         <h2>参照点依存性とプロスペクト理論②</h2>
         <p>基準点（参照点）のズレによる損得感の変化と、おとり効果（デコイ価格）を体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">おとり効果</span>
+          <span class="mini-tag ph">ウィンザー効果</span>
+          <span class="mini-tag dg">② POEM→PESO</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="diminishing_sensitivity_marketing_design.html">
+
+      <a class="card" href="diminishing_sensitivity_marketing_design.html" data-phenomena="ツァイガルニク効果,コントラスト効果" data-digima="Web集客・LPO/EFO">
         <span class="badge">第3回</span>
         <h2>感応度逓減性と快楽編集</h2>
         <p>価値関数のS字カーブと「得は分け・損はまとめる」快楽編集の4原則を操作する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">ツァイガルニク効果</span>
+          <span class="mini-tag ph">コントラスト効果</span>
+          <span class="mini-tag dg">① LPO・EFO・CJM</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="probability_weighting_marketing_design.html">
+
+      <a class="card" href="probability_weighting_marketing_design.html" data-phenomena="ゼロ価格効果" data-digima="PESO＆KPI">
         <span class="badge">第4回</span>
         <h2>確率加重関数と確実性効果</h2>
         <p>1%の過大評価と99%→100%の安心感など、確率の感じ方の歪みをシミュレートする。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">ゼロ価格効果</span>
+          <span class="mini-tag dg">② PESO KPI 4段階</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="mental_accounting_marketing_design.html">
+
+      <a class="card" href="mental_accounting_marketing_design.html" data-phenomena="イケア効果,サンクコスト効果" data-digima="オムニチャネル・DX">
         <span class="badge">第5回</span>
         <h2>メンタル・アカウンティング</h2>
         <p>心の財布・支払いの痛み・1日あたり換算表示による購買心理の違いを体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">イケア効果</span>
+          <span class="mini-tag ph">サンクコスト効果</span>
+          <span class="mini-tag dg">③ オムニチャネル</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="present_bias_marketing_design.html">
+
+      <a class="card" href="present_bias_marketing_design.html" data-phenomena="ツァイガルニク効果,FOMO" data-digima="ナーチャリング・MA/SFA/CRM">
         <span class="badge">第6回</span>
         <h2>現在バイアスと双曲割引</h2>
         <p>「今日 vs 明日」と「1年後 vs 1年1日後」の選好逆転と習慣化UIを体感する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">ツァイガルニク効果</span>
+          <span class="mini-tag ph">FOMO</span>
+          <span class="mini-tag dg">④ ナーチャリング・SLA</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="peak_end_marketing_design.html">
+
+      <a class="card" href="peak_end_marketing_design.html" data-phenomena="カリギュラ効果,サンクコスト効果" data-digima="オムニチャネル・DX">
         <span class="badge">第7回</span>
         <h2>ピーク・エンドの法則（CX設計）</h2>
         <p>感情カーブ・エディタで「山場（ピーク）」と「終わり方（エンド）」の記憶への影響を体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">カリギュラ効果</span>
+          <span class="mini-tag ph">サンクコスト効果</span>
+          <span class="mini-tag dg">③ マーケDX事例</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="heuristics_choice_marketing_design.html">
+
+      <a class="card" href="heuristics_choice_marketing_design.html" data-phenomena="バンドワゴン効果,おとり効果" data-digima="ナーチャリング・MA/SFA/CRM">
         <span class="badge">第8回</span>
         <h2>System 1/2・ヒューリスティクスと選択過多</h2>
         <p>直感のワナとジャムの法則（選択肢が多すぎると買えない現象）を体感する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">バンドワゴン効果</span>
+          <span class="mini-tag ph">おとり効果</span>
+          <span class="mini-tag dg">④ MA・SFA・CRM</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="framing_effect_marketing_design.html">
+
+      <a class="card" href="framing_effect_marketing_design.html" data-phenomena="ゼロ価格効果,カリギュラ効果" data-digima="AIマーケ・法規制">
         <span class="badge">第9回</span>
         <h2>フレーミング効果とコピー設計</h2>
         <p>同じ事実でも「90%成功」と「10%失敗」で印象が激変するコピー設計を体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">ゼロ価格効果</span>
+          <span class="mini-tag ph">カリギュラ効果</span>
+          <span class="mini-tag dg">⑤ AIマーケ10領域</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="anchoring_effect_marketing_design.html">
+
+      <a class="card" href="anchoring_effect_marketing_design.html" data-phenomena="おとり効果,コントラスト効果,ゼロ価格効果" data-digima="AIマーケ・法規制">
         <span class="badge">第10回</span>
         <h2>アンカリング効果と価格・UI設計</h2>
         <p>最初の数字が基準になるアンカリングと、松竹梅の3段階価格・二重価格の境界線を体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">おとり効果</span>
+          <span class="mini-tag ph">コントラスト効果</span>
+          <span class="mini-tag ph">ゼロ価格効果</span>
+          <span class="mini-tag dg">⑤ AI動的価格・GA4</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="default_effect_marketing_design.html">
+
+      <a class="card" href="default_effect_marketing_design.html" data-phenomena="ツァイガルニク効果,バンドワゴン効果,イケア効果" data-digima="AIマーケ・法規制">
         <span class="badge">第11回</span>
         <h2>デフォルト効果とナッジ設計</h2>
         <p>初期設定（オプトイン／オプトアウト）の威力と、誠実なナッジ vs ダークパターンを体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">ツァイガルニク効果</span>
+          <span class="mini-tag ph">バンドワゴン効果</span>
+          <span class="mini-tag ph">イケア効果</span>
+          <span class="mini-tag dg">⑤ AIO/GEO・一次情報</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="social_scarcity_marketing_design.html">
+
+      <a class="card" href="social_scarcity_marketing_design.html" data-phenomena="FOMO,カリギュラ効果,バンドワゴン効果,ウィンザー効果" data-digima="AIマーケ・法規制">
         <span class="badge">第12回</span>
         <h2>社会的証明・希少性と倫理</h2>
         <p>口コミ・ランキング・限定表示の心理と、偽カウントダウン等の見抜き方を体験する。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">FOMO・カリギュラ・バンドワゴン・ウィンザー</span>
+          <span class="mini-tag dg">⑤ ステマ規制・AI著作権</span>
+        </div>
         <span class="cta">体験デモを開く →</span>
       </a>
-      <a class="card" href="final_summary_marketing_design.html">
+
+      <a class="card" href="final_summary_marketing_design.html" data-phenomena="FOMO,サンクコスト効果,おとり効果,ウィンザー効果,ツァイガルニク効果,コントラスト効果,ゼロ価格効果,イケア効果,カリギュラ効果,バンドワゴン効果" data-digima="Web集客・LPO/EFO,PESO＆KPI,オムニチャネル・DX,ナーチャリング・MA/SFA/CRM,AIマーケ・法規制">
         <span class="badge final">第13回 総まとめ</span>
-        <h2>全12回 逆引きマップ ＆ 復習ポータル</h2>
-        <p>第13回の授業内テスト・手書き1枚UI改善企画書に向けた全12概念の横断マップ。</p>
-        <span class="cta">総まとめマップを開く →</span>
+        <h2>12理論×10大現象×デジマ5領域 逆引き＆企画書ツール</h2>
+        <p>場面別の逆引き診断、第13回手書き1枚企画書「枠②」組み合わせシミュレーター、倫理4基準チェッカー。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">10大現象 全横断</span>
+          <span class="mini-tag dg">デジマ5領域 全横断</span>
+        </div>
+        <span class="cta">総まとめツールを開く →</span>
       </a>
     </div>
   </main>
@@ -208,5 +413,44 @@
   <footer>
     情報ネットワーク社会（行動経済学 × マーケティングデザイン）授業用教材
   </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll("#demoGrid .card");
+      const countEl = document.getElementById("filterCount");
+
+      function applyFilter(type, value, activeBtn) {
+        buttons.forEach(function (b) {
+          b.classList.toggle("is-active", b === activeBtn);
+        });
+        let shown = 0;
+        cards.forEach(function (card) {
+          let match = true;
+          if (type === "phenomenon") {
+            const list = (card.getAttribute("data-phenomena") || "").split(",");
+            match = list.indexOf(value) !== -1;
+          } else if (type === "digima") {
+            const list = (card.getAttribute("data-digima") || "").split(",");
+            match = list.indexOf(value) !== -1;
+          }
+          card.classList.toggle("is-hidden", !match);
+          if (match) shown++;
+        });
+        countEl.textContent = "表示中：" + shown + " / " + cards.length + " 件";
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(
+            btn.getAttribute("data-filter-type"),
+            btn.getAttribute("data-filter-value"),
+            btn
+          );
+        });
+      });
+    })();
+  </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

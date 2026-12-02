@@ -1,0 +1,275 @@
+/* JNS 体験デモ共通スタイル（既存ページのCSSと干渉しない jns-ext- 名前空間） */
+@media (min-width: 769px) {
+  body.jns-projector-mode {
+    zoom: 1.24;
+  }
+}
+
+@media (max-width: 768px) {
+  body.jns-projector-mode {
+    zoom: 1.06;
+  }
+}
+
+.jns-ext-topbar {
+  max-width: 1000px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jns-ext-topbar.jns-ext-topbar-right {
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.jns-ext-proj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Meiryo UI", "Meiryo", "Yu Gothic", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f2547;
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(15, 37, 71, 0.08);
+}
+
+.jns-ext-proj-btn:hover {
+  border-color: #0284c7;
+  background: #eff6ff;
+}
+
+body.jns-projector-mode .jns-ext-proj-btn {
+  background: #0f2547;
+  color: #ffffff;
+  border-color: #f59e0b;
+}
+
+.jns-ext-section {
+  max-width: 1000px;
+  margin: 24px auto 32px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 5px solid #0284c7;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 14px rgba(15, 37, 71, 0.07);
+  color: #1e293b;
+  font-family: "Meiryo UI", "Meiryo", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.jns-ext-section * {
+  box-sizing: border-box;
+}
+
+.jns-ext-badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0f2547;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.jns-ext-title {
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f2547;
+}
+
+.jns-ext-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.jns-ext-tag {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.jns-ext-tag.is-theory {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.jns-ext-tag.is-phenomenon {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.jns-ext-tag.is-digima {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.jns-ext-quiz {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.jns-ext-quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.jns-ext-quiz-label {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f2547;
+}
+
+.jns-ext-silent-note {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.jns-ext-prompt {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.jns-ext-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.jns-ext-choice {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #1e293b;
+  transition: all 0.15s ease;
+}
+
+.jns-ext-choice:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+}
+
+.jns-ext-choice.is-selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.jns-ext-choice strong {
+  display: block;
+  font-size: 15px;
+  color: #0f2547;
+  margin-bottom: 4px;
+}
+
+.jns-ext-choice span {
+  display: block;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.jns-ext-result {
+  display: none;
+  margin-top: 14px;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  border-left: 5px solid #1d4ed8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+.jns-ext-result.is-visible {
+  display: block;
+}
+
+.jns-ext-result-lead {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f2547;
+  margin-bottom: 8px;
+}
+
+.jns-ext-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.jns-ext-meta-box {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jns-ext-meta-box b {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.jns-ext-meta-box.is-good {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.jns-ext-meta-box.is-ng {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+}
+
+.jns-ext-meta-box.is-exam {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+@media (max-width: 720px) {
+  .jns-ext-section {
+    padding: 18px 16px;
+  }
+  .jns-ext-choices {
+    grid-template-columns: 1fr;
+  }
+}

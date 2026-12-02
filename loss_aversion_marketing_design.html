@@ -41,6 +41,7 @@
   .info li { font-size: 0.92rem; color: #1e293b; margin-bottom: 6px; }
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div class="container">
@@ -129,6 +130,50 @@
   <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・体験デモ 第1回</footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第1回 横断マップ：応用現象 × Webマーケ集客</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：損失回避・保有効果（λ≒2.0）</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 サンクコスト効果</span><span class="jns-ext-tag is-phenomenon">🔥 FOMO（見逃し不安）</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ①：Webマーケ全体像・集客8施策・5ステップ</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">語学アプリの広告バナー。あなたが思わずタップしそうになるのはどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：『1日5分で英語が話せる！楽しく続けよう』</strong>
+          <span>ポジティブなメリット訴求（標準的）</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『あなたの英語力、このままだと今年中にさらに忘れます』</strong>
+          <span>現状維持の損失・見逃し不安を突く訴求</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 直感メモ（メリット訴求）：</b>ポジティブ訴求は好感を持たれやすい一方、Web集客8施策（SNS広告・SEO・リスティング等）では「今すぐ始める理由」が弱いと素通りされがちです。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>Web集客のLPでは「14日間全額返金保証」「無料トライアル」で金銭的損失の不安を消しつつ、学習ログの可視化で誠実な継続支援につなげる。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1時間で値上げ」と毎回リセットされる偽カウントダウンや、根拠なく危機感を煽る恐怖訴求は景表法・ダークパターンでNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、損失回避＋FOMO／サンクコスト効果＋Web集客・LPOの組み合わせが鉄板！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（FOMO × 損失回避）：</b>「このまま何もしないと損をする・乗り遅れる（FOMO）」はクリック率を強く動かします。また一度課金・学習を始めると「ここまで続けた時間（サンクコスト）」が継続動機になります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>Web集客のLPでは「14日間全額返金保証」「無料トライアル」で金銭的損失の不安を消しつつ、学習ログの可視化で誠実な継続支援につなげる。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1時間で値上げ」と毎回リセットされる偽カウントダウンや、根拠なく危機感を煽る恐怖訴求は景表法・ダークパターンでNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、損失回避＋FOMO／サンクコスト効果＋Web集客・LPOの組み合わせが鉄板！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function updateCoin(){
   const w = parseInt(document.getElementById('winSlider').value, 10);
@@ -166,5 +211,6 @@ function setMug(mode){
   }
 }
 </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

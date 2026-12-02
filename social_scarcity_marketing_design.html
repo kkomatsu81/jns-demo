@@ -44,6 +44,7 @@
 
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div class="container">
@@ -137,6 +138,50 @@
   <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・演習 第12回</footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第12回 横断マップ：10大現象総統合 × ステマ規制・AI著作権</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：社会的証明・希少性・OECD倫理4基準</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 FOMO</span><span class="jns-ext-tag is-phenomenon">🔥 カリギュラ効果</span><span class="jns-ext-tag is-phenomenon">🔥 バンドワゴン効果</span><span class="jns-ext-tag is-phenomenon">🔥 ウィンザー効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ⑤：ステマ規制・AI著作権管理・半期総合マップ</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">SNSタイアップ企画で新商品を広めるとき、倫理と法規（ステマ規制）を完全に守っているのはどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：インフルエンサーに依頼したが『PR表記は任意』と伝える</strong>
+          <span>第三者の口コミ（ウィンザー効果）を装うステマ規制違反</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『#PR』を明記したうえで、正直なメリット・デメリットも語ってもらう</strong>
+          <span>透明性を確保した誠実な社会的証明＋ウィンザー効果</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 ステマ規制（景表法）違反：</b>広告であることを隠して口コミ風に見せる行為は、日本では景品表示法違反（不当表示）となります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PR表記・実在庫・実期限を徹底し、AI生成素材を使う場合も著作権・肖像権を事前確認して、OECD倫理4基準をすべて満たす。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿、リセットされる偽カウントダウン、権利未確認のAI画像を商用広告に使う行為はすべてNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②＆枠④」では、社会的証明・希少性＋4大現象＋ステマ規制・AI著作権・OECD倫理4基準で完璧な総仕上げ！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 10大現象の総統合 × 誠実な倫理：</b>「#PR」を明記しても、本当に良い体験であれば<b>ウィンザー効果</b>や<b>バンドワゴン効果</b>は十分に働きます。また残り席数・期間限定（FOMO）や対象者限定（カリギュラ）も、すべて「事実」に基づくことが大前提です。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PR表記・実在庫・実期限を徹底し、AI生成素材を使う場合も著作権・肖像権を事前確認して、OECD倫理4基準をすべて満たす。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿、リセットされる偽カウントダウン、権利未確認のAI画像を商用広告に使う行為はすべてNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②＆枠④」では、社会的証明・希少性＋4大現象＋ステマ規制・AI著作権・OECD倫理4基準で完璧な総仕上げ！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function setTowel(n) {
   ['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active', i+1===n));
@@ -174,5 +219,6 @@ function setScarcity(mode) {
   }
 }
 </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

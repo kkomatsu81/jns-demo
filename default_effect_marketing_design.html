@@ -168,6 +168,7 @@
     margin-top: 30px;
   }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 
@@ -286,6 +287,50 @@
   </footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第11回 横断マップ：応用現象 × AIO/GEO・生成AI時代の購買</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：デフォルト効果・現状維持バイアス・ナッジ</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 ツァイガルニク効果</span><span class="jns-ext-tag is-phenomenon">🔥 バンドワゴン効果</span><span class="jns-ext-tag is-phenomenon">🔥 イケア効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ⑤：生成AI時代の消費者行動・AIO/GEO・一次情報</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">生成AI検索（AIO/GEO）でサービスを比較したユーザーが、あなたのサイトで安心して設定を完了できるUIはどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：有料オプションに最初からチェックが入っている初期設定</strong>
+          <span>ダークパターン（スニーキング）で不信感を生む</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『人気構成（バンドワゴン）をワンタップ試用＋自分好みに調整（イケア）』</strong>
+          <span>誠実なデフォルト＋未完了ガイド（ツァイガルニク）</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 ダークパターンのリスク：</b>初期設定を悪用すると短期的には通っても、生成AI検索時代の口コミ・評価で一気に信頼を失います。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>AIO/GEO時代こそ、嘘のない一次情報と誠実なオプトイン（有料追加は明示同意）で「選ばれ続ける初期設定」を設計する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>メール配信や有料保証を初期チェックONにして、解除リンクを小さく隠すUIは特商法・OECD指針違反でNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、デフォルト効果・ナッジ＋イケア／バンドワゴン／ツァイガルニク＋AIO/GEO（一次情報開示）が先進的！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（ナッジ × イケア/バンドワゴン × AIO/GEO）：</b>一次情報（料金条件・サポート実態）を隠さず出し、初期設定はユーザー利益を優先した誠実なプリセット＋自分の手で調整できるUI（イケア効果）にすると、AI検索でも高評価として引用されやすくなります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>AIO/GEO時代こそ、嘘のない一次情報と誠実なオプトイン（有料追加は明示同意）で「選ばれ続ける初期設定」を設計する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>メール配信や有料保証を初期チェックONにして、解除リンクを小さく隠すUIは特商法・OECD指針違反でNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、デフォルト効果・ナッジ＋イケア／バンドワゴン／ツァイガルニク＋AIO/GEO（一次情報開示）が先進的！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function switchMode(mode) {
   const btnIn = document.getElementById('btnOptIn');
@@ -321,5 +366,6 @@ function switchMode(mode) {
 }
 </script>
 
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

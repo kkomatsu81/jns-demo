@@ -1,108 +1,348 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>第13回 体験デモ｜実務場面×行動経済学12概念 逆引き診断＆倫理チェッカー</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第13回 体験デモ｜12理論×10大現象×デジマ5領域 逆引き＆企画書シミュレーター</title>
+  <link rel="stylesheet" href="jns-demo-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
-    .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    body { font-family: "Meiryo UI", "Meiryo", "Yu Gothic", sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px 16px 48px; }
+    .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
     .hero { background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%); color: #ffffff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 12px rgba(15, 37, 71, 0.15); }
     .hero .tag { display: inline-block; background: #e0f2fe; color: #0f2547; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .hero h1 { font-size: 27px; margin-bottom: 6px; color: #ffffff; }
+    .hero h1 { font-size: 26px; margin-bottom: 6px; color: #ffffff; line-height: 1.35; }
     .hero p { color: #dbeafe; font-size: 14.5px; }
     .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
-    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
+    .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 8px; }
+    .sub-lead { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+
+    /* Section 1: 6-scene reverse lookup */
     .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .scene-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; color: #1e293b; cursor: pointer; text-align: left; font-family: inherit; transition: 0.15s; }
     .scene-btn:hover { border-color: #1d4ed8; background: #eff6ff; }
     .scene-btn.active { border-color: #1d4ed8; background: #1d4ed8; color: #ffffff; }
-    .scene-btn b { display: block; color: #0f2547; font-size: 15px; margin-bottom: 4px; }
+    .scene-btn b { display: block; color: #0f2547; font-size: 14.5px; margin-bottom: 4px; }
     .scene-btn span { font-size: 12.5px; color: #475569; }
     .scene-btn.active b { color: #ffffff; }
     .scene-btn.active span { color: #dbeafe; }
-    .out-box { margin-top: 16px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
+    .out-box { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
+    .axis-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .axis-pill { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+    .axis-pill.th { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .axis-pill.ph { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .axis-pill.dg { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+
+    /* Section 2: Proposal Simulator */
+    .sim-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-radius: 10px; font-weight: 800; font-size: 14px; margin-bottom: 14px; background: #e2e8f0; color: #1e293b; }
+    .sim-status.is-ready { background: #ecfdf5; color: #065f46; border: 1px solid #10b981; }
+    .reset-btn { border: 1px solid #94a3b8; background: #ffffff; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .reset-btn:hover { border-color: #0284c7; color: #0f2547; }
+    .sim-group { margin-bottom: 14px; }
+    .sim-group-title { font-size: 13.5px; font-weight: 800; color: #0f2547; margin-bottom: 8px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip-lbl { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12.5px; font-weight: 700; cursor: pointer; user-select: none; transition: 0.15s; }
+    .chip-lbl:hover { border-color: #0284c7; background: #eff6ff; }
+    .chip-lbl input { accent-color: #1d4ed8; cursor: pointer; }
+    .chip-lbl.is-checked.t-th { background: #eff6ff; border-color: #1d4ed8; color: #1d4ed8; }
+    .chip-lbl.is-checked.t-ph { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .chip-lbl.is-checked.t-dg { background: #ecfdf5; border-color: #059669; color: #065f46; }
+    .memo-box { margin-top: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+    .memo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .memo-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+    .memo-item a { color: #0284c7; font-weight: 700; text-decoration: none; margin-left: 6px; }
+    .memo-item a:hover { text-decoration: underline; }
+
+    /* Section 3: Ethics Checker */
     .chk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     .chk-item { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; color: #1e293b; }
-    .chk-item input { margin-top: 4px; transform: scale(1.3); accent-color: #059669; }
-    .eth-res { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    .chk-item input { margin-top: 4px; transform: scale(1.25); accent-color: #059669; }
+    .eth-res { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 14.5px; }
+
     @media (max-width: 760px) { .btn-grid, .chk-list { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
+
     <div class="hero">
-      <div class="tag">第13回 総まとめ・インタラクティブ実務ツール</div>
-      <h1>実務場面 × 行動経済学12概念 逆引き診断＆倫理チェッカー</h1>
-      <p>最終課題の企画書を作るとき、まず「どこで顧客が止まっているか」を選んで最適な2概念を探そう！</p>
+      <div class="tag">第13回 総まとめ・実務＆企画書シミュレーター</div>
+      <h1>12理論 × 10大マーケ現象 × デジマ5領域 逆引き診断</h1>
+      <p>最終評価（手書き1枚UI改善企画書）に向けて、「どこで顧客が止まるか」の逆引きと、枠②の組み合わせチェックをここで完成させよう！</p>
     </div>
 
+    <!-- 1. 場面別逆引き -->
     <div class="card">
-      <h2>1. 顧客が止まっている場所から逆引き（クリックして表示）</h2>
+      <h2>1. 顧客が止まっている場面から逆引き（3軸マッチング）</h2>
+      <p class="sub-lead">課題の場面を選ぶと、相性のよい「主要12理論 × 10大現象 × デジマ5領域」と Before→After 案・法規NG例が表示されます。</p>
       <div class="btn-grid">
-        <button class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
-        <button class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
-        <button class="scene-btn" onclick="pick(2, this)"><b>③ 初回登録・決済で止まる</b><span>面倒・失敗が怖くてボタンを押せない</span></button>
-        <button class="scene-btn" onclick="pick(3, this)"><b>④ トライアル後に解約される</b><span>無料から有料へ移ってもらえない</span></button>
-        <button class="scene-btn" onclick="pick(4, this)"><b>⑤ 待ち時間・体験で星1レビュー</b><span>リピートや口コミにつながらない</span></button>
-        <button class="scene-btn" onclick="pick(5, this)"><b>⑥ キャンペーンが拡散されない</b><span>応募されない・どうせ当たらない</span></button>
+        <button type="button" class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
+        <button type="button" class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
+        <button type="button" class="scene-btn" onclick="pick(2, this)"><b>③ 初回登録・決済で止まる</b><span>面倒・失敗が怖くてボタンを押せない</span></button>
+        <button type="button" class="scene-btn" onclick="pick(3, this)"><b>④ トライアル後に解約される</b><span>無料から有料へ移ってもらえない</span></button>
+        <button type="button" class="scene-btn" onclick="pick(4, this)"><b>⑤ 待ち時間・体験で星1レビュー</b><span>リピートや口コミにつながらない</span></button>
+        <button type="button" class="scene-btn" onclick="pick(5, this)"><b>⑥ キャンペーンが拡散されない</b><span>応募されない・どうせ当たらない</span></button>
       </div>
       <div class="out-box" id="outBox"></div>
     </div>
 
+    <!-- 2. 第13回 企画書「枠②」組み合わせシミュレーター -->
     <div class="card">
-      <h2>2. 企画書・施策の「倫理4基準」セルフチェッカー</h2>
+      <h2>2. 第13回 手書き1枚企画書「枠②」組み合わせシミュレーター</h2>
+      <p class="sub-lead">企画書の枠②条件（<strong>主要12理論＋10大現象から計2つ以上</strong> ＋ <strong>デジタルマーケ5領域の実装視点</strong>）を満たしているか試せます。</p>
+
+      <div class="sim-status" id="simStatus">
+        <span id="simStatusText">理論・現象をあと2つ、デジマ領域をあと1つ選んでみましょう</span>
+        <button type="button" class="reset-btn" onclick="resetSim()">選択をリセット</button>
+      </div>
+
+      <div class="sim-group">
+        <div class="sim-group-title">📘 主要12理論（第1〜12回）</div>
+        <div class="chip-wrap" id="thChips"></div>
+      </div>
+
+      <div class="sim-group">
+        <div class="sim-group-title">🔥 10大マーケティング現象</div>
+        <div class="chip-wrap" id="phChips"></div>
+      </div>
+
+      <div class="sim-group">
+        <div class="sim-group-title">💻 デジタルマーケティング5領域</div>
+        <div class="chip-wrap" id="dgChips"></div>
+      </div>
+
+      <div class="memo-box" id="simMemo">
+        <strong>📝 企画書ドラフト整理メモ：</strong>
+        <p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに企画書へそのまま書ける「定義・狙い・KPI視点・復習リンク」がまとまります。</p>
+      </div>
+    </div>
+
+    <!-- 3. 倫理4基準＋法規チェッカー -->
+    <div class="card">
+      <h2>3. OECD倫理4基準 ＋ 法規セルフチェッカー</h2>
+      <p class="sub-lead">企画書の「枠④（倫理配慮）」で減点されないため、4項目すべてを満たしているか点検しましょう。</p>
       <div class="chk-list">
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性</b><br><span style="font-size:12.5px; color:#475569;">在庫・期限・実績・比較価格はすべて事実に基づく</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>② 透明性</b><br><span style="font-size:12.5px; color:#475569;">税込総額・更新日・対象外条件が申込前に一目で分かる</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>③ 退出可能性</b><br><span style="font-size:12.5px; color:#475569;">解約・オプション解除が申込と同じチャネルで簡単</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>④ 利益の向き</b><br><span style="font-size:12.5px; color:#475569;">「事実を全部そのまま出しても成り立つ」顧客本位の設計</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性（景表法・ステマ規制）</b><br><span style="font-size:12.5px; color:#475569;">在庫・期限・実績・比較価格はすべて事実に基づき、PR表記も明記</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>② 透明性（特商法・UI明瞭性）</b><br><span style="font-size:12.5px; color:#475569;">税込総額・更新日・対象外条件が申込前に一目で分かる</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>③ 退出可能性（ローチモーテル禁止）</b><br><span style="font-size:12.5px; color:#475569;">解約・オプション解除が申込と同じチャネル（Web等）で簡単</span></div></label>
+        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>④ 顧客利益＆AI著作権</b><br><span style="font-size:12.5px; color:#475569;">「事実を全部出しても成り立つ」顧客本位設計・生成AI素材も権利確認済み</span></div></label>
       </div>
       <div class="eth-res" id="ethRes" style="background:#e2e8f0; color:#1e293b;">4つすべてにチェックが入る企画に仕上げましょう！</div>
     </div>
   </div>
+
   <script>
-    const DATA = [
-      { title: "① 広告・集客で素通りされる", rec: "利用可能性ヒューリスティクス（第8回） × フレーミング効果（第9回） × 社会的証明（第12回）",
-        ideas: ["抽象スペックをやめ、ターゲットに近い顧客の具体的な利用シーンを1枚で見せる", "「脂肪分25%」→「赤身75%」のように事実ベースでポジティブに言い換える", "「大学生1,200人が利用中」など実在の属性つき実績を添える"],
-        ng: "架空の口コミ（ステマ）や、まれな事故を煽る恐怖訴求はNG！" },
-      { title: "② 料金表・比較で迷って離脱", rec: "選択過多対策（第8回） × アンカリング効果（第10回） × 参照点依存性（第2回）",
-        ideas: ["12プラン羅列をやめ「誰向けか」を明記した3プラン（松竹梅）に整理する", "上位プランを先に示しつつ、本命プランに根拠ある「一番人気」ラベルを付ける", "30秒の2問診断で迷いを解消する"],
-        ng: "販売実績のない架空の通常価格（二重価格）や、実在しないおとりプランはNG！" },
-      { title: "③ 初回登録・決済で止まる", rec: "現在バイアス（第6回） × 損失回避（第1回） × 確実性効果（第4回）",
-        ideas: ["登録前に30秒で1問体験させ、開始摩擦（現在コスト）をゼロにする", "「14日間100%全額返金保証（Web1分で完結）」で最後の1%の不安を消す", "送料無料までの残り金額ゲージを可視化する"],
-        ng: "返金条件を規約の奥に隠したり、有料オプションを初期チェックONにするのはNG！" },
-      { title: "④ トライアル後に解約される", rec: "保有効果（第5回） × メンタル・アカウンティング（第5回） × 誠実なデフォルト（第11回）",
-        ideas: ["終了3日前に「30日間の積み上げ資産（作品数・学習時間）」レポートを届ける", "年額を「1日約33円（年額12,000円税込）」と総額併記で日常財布へ移す", "解約リンクも同じ画面に明記し、信頼で選ばれる設計にする"],
-        ng: "事前通知なしの自動課金や、データ人質で引き止める設計はNG！" },
-      { title: "⑤ 待ち時間・体験で星1レビュー", rec: "ピーク・エンドの法則（第7回） × 参照点依存性（第2回） × 快楽編集（第3回）",
-        ideas: ["最優先でマイナス・ピーク（見通しのない行列・エラー）をQR通知等で解消する", "開封の儀式や30秒ガイド動画でプラスのピークを1つ作る", "解約・退店画面まで気持ちよく見送り、再加入と推奨につなげる"],
-        ng: "解約だけ電話受付のローチモーテルや、期待を盛りすぎる過剰広告はNG！" },
-      { title: "⑥ キャンペーンが拡散されない", rec: "可能性効果 × 確実性効果（第4回） × 希少性（第12回）",
-        ideas: ["「応募者全員に50円OFF（100%確実）」＋「Wチャンス抽選5名に1万円（可能性）」のハイブリッド設計", "締切は「本日中」ではなく具体的な日時（10/14 23:59まで）を明記", "在庫連動の誠実な残数表示で納得感を高める"],
-        ng: "使えない高額条件クーポンを「全員当選！」と煽ったり、リセットされる偽タイマーはNG！" }
+    const SCENES = [
+      {
+        theories: "利用可能性ヒューリスティクス（第8回） × フレーミング効果（第9回） × 社会的証明（第12回）",
+        phenomena: "ウィンザー効果・バンドワゴン効果・カリギュラ効果",
+        digima: "① Web集客8施策・LPO ／ ② PESO（Earned/Paid）",
+        ideas: [
+          "抽象スペックをやめ、ターゲットに近い利用シーンをファーストビュー1枚で具体化する（LPO）",
+          "「脂肪分25%」→「赤身75%」のように事実ベースでポジティブに言い換える",
+          "第三者レビュー（ウィンザー効果）と「大学生1,200人利用中」等の実在実績を添える"
+        ],
+        ng: "架空口コミ（ステマ規制違反）や、根拠のないNo.1表記（景表法・優良誤認）、AI生成画像の無断権利侵害はNG！"
+      },
+      {
+        theories: "選択過多対策（第8回） × アンカリング効果（第10回） × 参照点依存性（第2回）",
+        phenomena: "おとり効果・コントラスト効果",
+        digima: "① 接客施策（LPO/UX） ／ ⑤ AI動的価格・GA4計測",
+        ideas: [
+          "12プラン羅列をやめ「誰向けか」を明記した松竹梅3プランに整理し、選択過多を防ぐ",
+          "上位プラン（松）のあとに本命（竹）を並べてコントラスト効果と納得感をつくる",
+          "30秒の2問診断UIで最適な1プランへ案内し、GA4で比較離脱率を計測する"
+        ],
+        ng: "販売実績のない架空の通常価格を並べる二重価格（景表法・有利誤認）や、契約させる気のない虚偽のおとりプランはNG！"
+      },
+      {
+        theories: "現在バイアス（第6回） × 損失回避（第1回） × 確実性効果（第4回）",
+        phenomena: "ツァイガルニク効果・ゼロ価格効果",
+        digima: "① EFO（入力フォーム最適化） ／ ④ リードナーチャリング",
+        ideas: [
+          "登録前に「30秒・1問体験」を先に出して開始摩擦を下げ、進捗バー（ツァイガルニク効果）で離脱を防ぐ",
+          "「14日間全額返金保証（Web1分で解約可）」で最後の1%の失敗不安を取り除く",
+          "「初回相談0円」等のゼロ価格効果と、送料無料までの残り金額ゲージを明示する"
+        ],
+        ng: "返金条件を規約の奥に隠したり、有料オプションを初期チェックON（スニーキング）にするのは特商法・ダークパターンでNG！"
+      },
+      {
+        theories: "保有効果（第5回） × メンタル・アカウンティング（第5回） × 誠実なデフォルト（第11回）",
+        phenomena: "イケア効果・サンクコスト効果",
+        digima: "③ オムニチャネル・DX ／ ④ MA・CRM（継続率改善）",
+        ideas: [
+          "終了3日前に「自分のカスタマイズ履歴・積み上げ実績」を通知し、イケア効果＋保有効果を誠実に伝える",
+          "年額を「1日約33円（年額12,000円税込）」と総額併記で日常財布へ移し替える",
+          "解約リンクも同じ画面に明記し、自動更新の事前通知メールをMAで確実に送る"
+        ],
+        ng: "事前通知なしの自動課金や、データ人質・電話限定解約（ローチモーテル）で引き止める設計はNG！"
+      },
+      {
+        theories: "ピーク・エンドの法則（第7回） × 参照点依存性（第2回） × 快楽編集（第3回）",
+        phenomena: "コントラスト効果・カリギュラ効果",
+        digima: "③ マーケティングDX（店舗×アプリ連携） ／ ② PESO KPI",
+        ideas: [
+          "最優先でマイナス・ピーク（見通しのない待ち時間）をスマホ順番通知DXで解消する",
+          "開封時のメッセージカードや30秒ガイドでプラスのピークを1つ設計する",
+          "退店・解約画面まで気持ちよく見送り、再訪・推奨（NPS向上）につなげる"
+        ],
+        ng: "期待値を過剰に盛る誇大広告や、低評価レビューの意図的な削除・隠蔽はNG！"
+      },
+      {
+        theories: "確率加重関数（第4回） × 希少性（第12回） × 社会的証明（第12回）",
+        phenomena: "FOMO・バンドワゴン効果・ウィンザー効果",
+        digima: "② PESO（Shared/Earned連携） ／ ⑤ SNS・ステマ規制遵守",
+        ideas: [
+          "「応募者全員に50円OFF（確実性）」＋「抽選5名に1万円（可能性）」のハイブリッド設計にする",
+          "締切は「本日中」ではなく具体的な日時（例：10/14 23:59まで）を明記し、誠実なFOMOを設計",
+          "PR投稿は「#PR」を明記したうえで、リアルな体験談（ウィンザー効果）を促す"
+        ],
+        ng: "リセットされる偽カウントダウンタイマーや、PR表記なしのステマ投稿は景表法違反でNG！"
+      }
     ];
+
+    const THEORIES = [
+      { name: "損失回避（第1回）", url: "loss_aversion_marketing_design.html", desc: "得る喜びより失う痛みの方が約2倍大きく感じる心理。返金保証・無料体験で不安を消す。" },
+      { name: "参照点依存性（第2回）", url: "reference_point_marketing_design.html", desc: "基準点（参照点）次第で同じ価格も高くも安くも感じる心理。比較の基準を明確にする。" },
+      { name: "感応度逓減性・快楽編集（第3回）", url: "diminishing_sensitivity_marketing_design.html", desc: "得は小分けに・損はひとまとめにすると満足度が上がる設計原則。" },
+      { name: "確率加重関数・確実性効果（第4回）", url: "probability_weighting_marketing_design.html", desc: "1%の当選や失敗を過大評価し、100%保証に強い安心感を覚える心理。" },
+      { name: "メンタル・アカウンティング（第5回）", url: "mental_accounting_marketing_design.html", desc: "心の財布分けと支払いの痛み。1日換算（総額併記）で負担感を和らげる。" },
+      { name: "現在バイアス・双曲割引（第6回）", url: "present_bias_marketing_design.html", desc: "未来の利益より目の前の面倒を重く見る心理。開始摩擦（入力項目）を最小化する。" },
+      { name: "ピーク・エンドの法則（第7回）", url: "peak_end_marketing_design.html", desc: "体験の記憶は「最も感情が動いた山場」と「終わり方」で決まる。" },
+      { name: "ヒューリスティクス・選択過多（第8回）", url: "heuristics_choice_marketing_design.html", desc: "選択肢が多すぎると決められなくなる心理。3案＋診断で迷いを減らす。" },
+      { name: "フレーミング効果（第9回）", url: "framing_effect_marketing_design.html", desc: "同じ事実でも「90%成功」と「10%失敗」で印象が変わるコピー設計。" },
+      { name: "アンカリング効果（第10回）", url: "anchoring_effect_marketing_design.html", desc: "最初に提示された数字が判断の軸になる心理。松竹梅の並び順に活かす。" },
+      { name: "デフォルト効果・ナッジ（第11回）", url: "default_effect_marketing_design.html", desc: "初期設定がそのまま選ばれやすい心理。顧客にとって良い選択肢を分かりやすく提示。" },
+      { name: "社会的証明・希少性（第12回）", url: "social_scarcity_marketing_design.html", desc: "他者の行動や実在庫・実期限を判断の手がかりにする心理。" }
+    ];
+
+    const PHENOMENA = [
+      { name: "FOMO", url: "loss_aversion_marketing_design.html", desc: "見逃し・乗り遅れへの不安。実在の締切日時・限定枠を明示して誠実に活用。" },
+      { name: "サンクコスト効果", url: "mental_accounting_marketing_design.html", desc: "費やした時間や労力を惜しむ心理。継続の達成ログ可視化に活用（解約妨害はNG）。" },
+      { name: "おとり効果", url: "reference_point_marketing_design.html", desc: "比較用の第3案により本命プランが魅力的に見える現象。実在プランで構成する。" },
+      { name: "ウィンザー効果", url: "reference_point_marketing_design.html", desc: "企業発信より第三者の口コミを信頼しやすい現象。検証済みレビューを表示。" },
+      { name: "ツァイガルニク効果", url: "diminishing_sensitivity_marketing_design.html", desc: "やりかけの課題ほど記憶に残り完了したくなる心理。EFOの進捗バーに有効。" },
+      { name: "コントラスト効果", url: "anchoring_effect_marketing_design.html", desc: "直前の比較対象との対比で印象が強調される現象。Before/After提示に有効。" },
+      { name: "ゼロ価格効果", url: "probability_weighting_marketing_design.html", desc: "「0円・無料」に特別な魅力を感じる現象。初回0円＋有料条件の透明表示が必須。" },
+      { name: "イケア効果", url: "mental_accounting_marketing_design.html", desc: "自分で手を加えた・選んだものに愛着が湧く心理。カスタム診断や初期設定に活用。" },
+      { name: "カリギュラ効果", url: "peak_end_marketing_design.html", desc: "「○○な人は見ないで」等の制限で逆に関心が高まる心理。誇大煽りは避ける。" },
+      { name: "バンドワゴン効果", url: "heuristics_choice_marketing_design.html", desc: "多くの人が選んでいるものほど安心・人気に見える現象。実測データを添える。" }
+    ];
+
+    const DIGIMA = [
+      { name: "① Web集客・LPO/EFO", url: "diminishing_sensitivity_marketing_design.html", desc: "集客8施策・LPのファーストビュー最適化・入力フォーム離脱防止（KPI：CTR・CVR）。" },
+      { name: "② PESO＆KPI", url: "probability_weighting_marketing_design.html", desc: "Paid/Earned/Shared/Ownedの統合配分と4段階KPI（バルセロナ原則4.0準拠）。" },
+      { name: "③ オムニチャネル・DX", url: "peak_end_marketing_design.html", desc: "Webと実店舗・アプリのシームレス連携、順番待ち通知や受取体験のDX（KPI：LTV・NPS）。" },
+      { name: "④ ナーチャリング・MA/SFA/CRM", url: "heuristics_choice_marketing_design.html", desc: "見込み客の段階的育成（MA）と営業連携（SLA）、既存顧客の継続支援（KPI：継続率・MQL）。" },
+      { name: "⑤ AIマーケ・法規制", url: "social_scarcity_marketing_design.html", desc: "生成AI活用・AIO/GEO・GA4計測に加え、景表法・ステマ規制・AI著作権管理を徹底。" }
+    ];
+
     function pick(idx, btn) {
-      document.querySelectorAll(".scene-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".scene-btn").forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
-      const d = DATA[idx];
+      const d = SCENES[idx];
       document.getElementById("outBox").innerHTML = `
-        <div style="font-size:13px; color:#0284c7; font-weight:800;">おすすめ概念の組み合わせ</div>
-        <div style="font-size:19px; font-weight:800; color:#b45309; margin:4px 0 10px;">${d.rec}</div>
+        <div class="axis-row">
+          <span class="axis-pill th">📘 主要理論：${d.theories}</span>
+          <span class="axis-pill ph">🔥 応用現象：${d.phenomena}</span>
+          <span class="axis-pill dg">💻 デジマ領域：${d.digima}</span>
+        </div>
         <ul style="padding-left:20px; font-size:14px; color:#1e293b; margin-bottom:10px;">
-          ${d.ideas.map(x => `<li style="margin-bottom:4px;">${x}</li>`).join("")}
+          ${d.ideas.map(function (x) { return '<li style="margin-bottom:5px;">' + x + "</li>"; }).join("")}
         </ul>
-        <div style="background:#fff1f2; border-left:4px solid #e11d48; padding:8px 12px; border-radius:6px; font-size:13.5px; color:#9f1239;"><b>⚠ 倫理・法規の注意点：</b>${d.ng}</div>
+        <div style="background:#fff1f2; border-left:4px solid #e11d48; padding:9px 12px; border-radius:6px; font-size:13.5px; color:#9f1239;"><b>⚠ 倫理・法規の注意点：</b>${d.ng}</div>
       `;
     }
     pick(0, document.querySelector(".scene-btn.active"));
+
+    function buildChips(list, containerId, cls, groupName) {
+      const wrap = document.getElementById(containerId);
+      list.forEach(function (item, idx) {
+        const lbl = document.createElement("label");
+        lbl.className = "chip-lbl " + cls;
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.setAttribute("data-group", groupName);
+        cb.setAttribute("data-idx", String(idx));
+        cb.addEventListener("change", function () {
+          lbl.classList.toggle("is-checked", cb.checked);
+          updateSim();
+        });
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(item.name));
+        wrap.appendChild(lbl);
+      });
+    }
+
+    buildChips(THEORIES, "thChips", "t-th", "th");
+    buildChips(PHENOMENA, "phChips", "t-ph", "ph");
+    buildChips(DIGIMA, "dgChips", "t-dg", "dg");
+
+    function updateSim() {
+      const checked = document.querySelectorAll('#thChips input:checked, #phChips input:checked, #dgChips input:checked');
+      let thPhCount = 0;
+      let dgCount = 0;
+      const items = [];
+
+      checked.forEach(function (cb) {
+        const g = cb.getAttribute("data-group");
+        const i = Number(cb.getAttribute("data-idx"));
+        if (g === "th") { thPhCount++; items.push({ badge: "📘 理論", item: THEORIES[i] }); }
+        if (g === "ph") { thPhCount++; items.push({ badge: "🔥 現象", item: PHENOMENA[i] }); }
+        if (g === "dg") { dgCount++; items.push({ badge: "💻 デジマ", item: DIGIMA[i] }); }
+      });
+
+      const statusBox = document.getElementById("simStatus");
+      const statusText = document.getElementById("simStatusText");
+      const ready = thPhCount >= 2 && dgCount >= 1;
+      statusBox.classList.toggle("is-ready", ready);
+
+      if (ready) {
+        statusText.textContent = "✅ 枠②の準備OK！（理論・現象 " + thPhCount + "個 ＋ デジマ領域 " + dgCount + "個を選択中）";
+      } else {
+        const needTp = Math.max(0, 2 - thPhCount);
+        const needDg = Math.max(0, 1 - dgCount);
+        const msgs = [];
+        if (needTp > 0) msgs.push("理論・現象をあと" + needTp + "つ");
+        if (needDg > 0) msgs.push("デジマ領域をあと" + needDg + "つ");
+        statusText.textContent = "選択中（理論・現象 " + thPhCount + " / 2以上、デジマ " + dgCount + " / 1以上）→ " + msgs.join("、") + "選ぼう";
+      }
+
+      const memoBox = document.getElementById("simMemo");
+      if (items.length === 0) {
+        memoBox.innerHTML = '<strong>📝 企画書ドラフト整理メモ：</strong><p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに企画書へそのまま書ける「定義・狙い・KPI視点・復習リンク」がまとまります。</p>';
+      } else {
+        memoBox.innerHTML = '<strong>📝 企画書ドラフト整理メモ（選択中の ' + items.length + ' 要素）：</strong><ul class="memo-list">' +
+          items.map(function (x) {
+            return '<li class="memo-item"><b>[' + x.badge + '] ' + x.item.name + '</b>：' + x.item.desc + '<a href="' + x.item.url + '">体験デモで確認 →</a></li>';
+          }).join("") +
+          "</ul>";
+      }
+    }
+
+    function resetSim() {
+      document.querySelectorAll('#thChips input, #phChips input, #dgChips input').forEach(function (cb) {
+        cb.checked = false;
+        cb.parentElement.classList.remove("is-checked");
+      });
+      updateSim();
+    }
+
     function checkEth() {
       const cnt = document.querySelectorAll(".chk-item input:checked").length;
       const box = document.getElementById("ethRes");
-      if (cnt === 4) { box.style.background = "#ecfdf5"; box.style.color = "#065f46"; box.textContent = "✅ 4基準すべてクリア！誠実で信頼されるマーケティングデザインです！"; }
-      else { box.style.background = "#e2e8f0"; box.style.color = "#1e293b"; box.textContent = `現在 ${cnt} / 4 項目クリア：残りの基準も確認してダークパターンをゼロにしよう！`; }
+      if (cnt === 4) {
+        box.style.background = "#ecfdf5";
+        box.style.color = "#065f46";
+        box.textContent = "✅ 4基準＋法規チェックすべてクリア！誠実で信頼されるマーケティングデザインです！";
+      } else {
+        box.style.background = "#e2e8f0";
+        box.style.color = "#1e293b";
+        box.textContent = "現在 " + cnt + " / 4 項目クリア：残りの基準も確認してダークパターンをゼロにしよう！";
+      }
     }
   </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

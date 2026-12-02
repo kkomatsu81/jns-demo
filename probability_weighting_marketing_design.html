@@ -36,6 +36,7 @@
     .quad-table td { background: #ffffff; color: #1e293b; }
     @media (max-width: 760px) { .sim-grid, .choice-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
   <div class="wrap">
@@ -131,7 +132,51 @@
     </div>
   </div>
 
-  <script>
+  
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第4回 横断マップ：応用現象 × PESO KPI（バルセロナ原則4.0）</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：確率加重関数・確実性効果</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 ゼロ価格効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ②：PESO KPI 4段階・バルセロナ原則4.0</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">新サービスのお試しキャンペーン。より多くの人がクリックしやすい案内はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：『抽選で5名様に10,000円相当のギフトが当たる！』</strong>
+          <span>低確率の高額賞品（可能性効果）</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『初回利用は完全0円（送料・手数料も無料）！』</strong>
+          <span>確実に得するゼロ価格（確実性効果×ゼロ価格効果）</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 可能性効果の働き：</b>1%未満の確率でも大きく感じさせるのが可能性効果ですが、登録の確実なハードルを越えられない人も多くなります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>「初回0円」のゼロ価格効果を入口に使い、有料移行日・解約方法を同画面に明記してPESOの成果（CV・継続率）を正しく追う。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「無料」と大きく書きながら裏で送料・事務手数料を請求する隠れコスト（ドリッププライシング）はNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、確実性効果＋ゼロ価格効果＋PESO KPI 4段階（認知→行動→成果）の組み合わせが強力！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（ゼロ価格効果 × 確実性効果）：</b>「0円・無料」は単なる割引以上に心を動かす<b>ゼロ価格効果</b>と100%の確実性が同時に働きます。PESOのKPI設計でも、単なる露出数（インプレッション）ではなく、こうした行動変容（アウトカム）を測るのがバルセロナ原則4.0の基本です。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>「初回0円」のゼロ価格効果を入口に使い、有料移行日・解約方法を同画面に明記してPESOの成果（CV・継続率）を正しく追う。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「無料」と大きく書きながら裏で送料・事務手数料を請求する隠れコスト（ドリッププライシング）はNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、確実性効果＋ゼロ価格効果＋PESO KPI 4段階（認知→行動→成果）の組み合わせが強力！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
     const gamma = 0.61;
     function weight(p) {
       if (p <= 0) return 0;
@@ -193,5 +238,6 @@
         : "<b>📊 経済学的に合理的な判断！</b> ただし実際の消費者は万が一の3万円を強く恐れるため、誠実で分かりやすい安心補償UIは高い満足度を生みます。";
     }
   </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

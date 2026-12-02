@@ -41,6 +41,7 @@
   th { background: #f1f5f9; color: var(--teal); }
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div class="container">
@@ -117,6 +118,50 @@
   <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・演習 第9回</footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第9回 横断マップ：応用現象 × AIマーケティング</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：フレーミング効果（コピー設計）</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 ゼロ価格効果</span><span class="jns-ext-tag is-phenomenon">🔥 カリギュラ効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ⑤：AIマーケ基本構造・10領域・広告/SEO事例</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">生成AIで広告コピー案を複数作ってA/Bテストするとき、最も効果検証しやすい切り口はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：1パターンの文章だけを作って全員に配信する</strong>
+          <span>どのフレームが刺さったか検証できない</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『手間ゼロ（ゼロ価格）』系と『上級者以外見ないで（カリギュラ）』系を比較</strong>
+          <span>AIで多様案を出しフレーミング効果を測定</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 単一配信の限界：</b>同じ事実でも切り口（フレーム）が1つだと、ターゲット層ごとの反応差が見えません。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>AIでコピーの切り口（ポジティブ／ネガティブ・ゼロ負担等）を複数出し、必ず人間が事実性と景表法をチェックしたうえでA/Bテストする。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>AIが生成した「100%絶対に痩せる」等の誇張表現や、他社商標の無断利用をそのまま配信するのはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、フレーミング効果＋ゼロ価格／カリギュラ効果＋AIマーケティング（広告・SEO最適化）が最新！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（フレーミング × AIマーケ10領域）：</b>生成AIは広告コピーやSEO見出しの複数フレームを高速生成するのが得意です。「初期設定0分（ゼロ価格）」「本気の人限定（カリギュラ）」など事実の範囲で比較検証できます。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>AIでコピーの切り口（ポジティブ／ネガティブ・ゼロ負担等）を複数出し、必ず人間が事実性と景表法をチェックしたうえでA/Bテストする。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>AIが生成した「100%絶対に痩せる」等の誇張表現や、他社商標の無断利用をそのまま配信するのはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、フレーミング効果＋ゼロ価格／カリギュラ効果＋AIマーケティング（広告・SEO最適化）が最新！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function setAttr(mode){
   document.getElementById('a1').classList.toggle('active', mode==='pos');
@@ -156,5 +201,6 @@ function setPrice(mode){
   }
 }
 </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

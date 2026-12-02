@@ -25,6 +25,7 @@
     .note { background: #fff1f2; border-left: 4px solid #e11d48; padding: 10px 12px; border-radius: 6px; font-size: 13.5px; color: #9f1239; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
   <div class="wrap">
@@ -53,7 +54,51 @@
       </div>
     </div>
   </div>
-  <script>
+  
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第7回 横断マップ：応用現象 × マーケティングDX</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：ピーク・エンドの法則（CX設計）</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 カリギュラ効果</span><span class="jns-ext-tag is-phenomenon">🔥 サンクコスト効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ③：マーケティングDXの本質と国内先進事例</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">人気テーマパークや飲食店。デジタル技術（DX）で最も満足度が上がる使い方はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：館内の広告モニターを増やしておすすめ商品を流し続ける</strong>
+          <span>情報量は増えるが体験の痛みは減らない</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：スマホで待ち時間・順番通知＆事前決済（モバイルオーダー）</strong>
+          <span>最大のマイナス・ピーク（行列ストレス）をDXで消す</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 表面的なデジタル化：</b>ツールを入れるだけではCX（顧客体験）の記憶は良くなりません。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>モバイルオーダーやQR順番待ちでマイナス・ピークを消し、退店・解約画面（エンド）まで誠実に設計する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>アプリ会員にだけ解約ボタンを極端に隠すなど、最後に嫌な記憶（マイナス・エンド）を残す設計はLTVを破壊するためNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、ピーク・エンドの法則＋カリギュラ／サンクコスト＋マーケティングDXがそのまま企画の核になる！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（ピーク・エンド × マーケDX）：</b>マーケティングDXの本質は「顧客の最も苦痛なピーク（待ち時間・会計列）をデジタルで解消し、最後の退店（エンド）まで気持ちよくすること」です。限定ルート等のちょっとした禁止・秘密案内（カリギュラ効果）もプラスのピークになります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>モバイルオーダーやQR順番待ちでマイナス・ピークを消し、退店・解約画面（エンド）まで誠実に設計する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>アプリ会員にだけ解約ボタンを極端に隠すなど、最後に嫌な記憶（マイナス・エンド）を残す設計はLTVを破壊するためNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、ピーク・エンドの法則＋カリギュラ／サンクコスト＋マーケティングDXがそのまま企画の核になる！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
     const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
     const ids = ["s0", "s1", "s2", "s3"];
     const labels = ["入店", "待ち/決済", "商品/開封", "見送り/終了"];
@@ -104,5 +149,6 @@
     ids.forEach(id => document.getElementById(id).addEventListener("input", update));
     update();
   </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

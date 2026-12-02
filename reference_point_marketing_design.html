@@ -35,6 +35,7 @@
   .info li { font-size: 0.92rem; color: #334155; margin-bottom: 6px; }
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div class="container">
@@ -119,6 +120,50 @@
   <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・体験デモ 第2回</footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第2回 横断マップ：応用現象 × PESOモデル</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：参照点依存性（基準点の設定）</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 おとり効果</span><span class="jns-ext-tag is-phenomenon">🔥 ウィンザー効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ②：POEM→PESOモデル基礎・配分</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">オンライン動画講座の申し込み前、最後にあなたの背中を押す情報はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：公式LPの『満足度98%！講師が徹底サポート』</strong>
+          <span>企業自身の公式アピール（Owned Media）</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：SNSや比較サイトの『受講生によるリアルな体験談・レビュー』</strong>
+          <span>第三者の評価・口コミ（Earned / Shared Media）</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 公式発信の限界：</b>企業が自ら「最高です」と語るほど、消費者は「売り込みでは？」と警戒しやすくなります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PESOの4メディアをバランスよく配分し、比較表では実在する3プランでおとり効果（納得できる比較軸）と検証済みレビューを組み合わせる。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>報酬を隠したステマ投稿（ウィンザー効果の悪用）や、存在しないおとりプラン・架空の通常価格は景表法違反でNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、参照点依存性＋おとり効果／ウィンザー効果＋PESO配分（広告と口コミの連携）が効果的！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（ウィンザー効果 × PESO）：</b>利害関係のない第三者の声のほうが圧倒的に信頼される現象が<b>ウィンザー効果</b>です。PESOモデルでもPaid（広告）だけでなくEarned/Shared（口コミ）で参照点を作ることが重要です。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PESOの4メディアをバランスよく配分し、比較表では実在する3プランでおとり効果（納得できる比較軸）と検証済みレビューを組み合わせる。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>報酬を隠したステマ投稿（ウィンザー効果の悪用）や、存在しないおとりプラン・架空の通常価格は景表法違反でNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、参照点依存性＋おとり効果／ウィンザー効果＋PESO配分（広告と口コミの連携）が効果的！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function setExp(mode){
   document.getElementById('e1').classList.toggle('active', mode==='hype');
@@ -149,5 +194,6 @@ function setDecoy(mode){
   }
 }
 </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

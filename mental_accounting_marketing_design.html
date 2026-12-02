@@ -26,6 +26,7 @@
     .big-price { font-size: 36px; font-weight: 800; color: #0f766e; margin: 6px 0; }
     @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
   <div class="wrap">
@@ -84,7 +85,51 @@
       <div class="res" id="r2"></div>
     </div>
   </div>
-  <script>
+  
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第5回 横断マップ：応用現象 × オムニチャネル</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：メンタル・アカウンティング・保有効果</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 イケア効果</span><span class="jns-ext-tag is-phenomenon">🔥 サンクコスト効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ③：Web vs デジマ・3大チャネル・オムニチャネル</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">カスタムオーダーできる雑貨ショップ。購入後も長く愛用したくなる体験はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：完成品から1つ選ぶだけの通常通販</strong>
+          <span>手間はゼロだが既製品と同じ感覚</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：スマホで色と名入れを選び、店頭で受け取る体験</strong>
+          <span>自分でデザインに参加＋オムニチャネル受取</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 既製品の心理：</b>選ぶ手間がない反面、他の店と「価格（お財布）」だけで比較されやすくなります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>オンラインのカスタム体験（イケア効果）と実店舗受取（オムニチャネル）を連携させ、「自分だけの特別な買い物」という心の財布で満足度を高める。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「ここまで設定したのに今やめると無駄」と解約・キャンセル画面で過度な引き止め（サンクコストの悪用）をするのはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、保有効果／メンタル・アカウンティング＋イケア効果＋オムニチャネル（アプリ×店舗）が好相性！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（イケア効果 × サンクコスト効果）：</b>自分で手間をかけてカスタマイズしたものに高い価値を感じるのが<b>イケア効果</b>です。さらに「アプリで設計→店頭で受取（BOPIS）」のようにオムニチャネルをつなぐと、移動や工夫の時間（サンクコスト）が愛着へ変わります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>オンラインのカスタム体験（イケア効果）と実店舗受取（オムニチャネル）を連携させ、「自分だけの特別な買い物」という心の財布で満足度を高める。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「ここまで設定したのに今やめると無駄」と解約・キャンセル画面で過度な引き止め（サンクコストの悪用）をするのはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、保有効果／メンタル・アカウンティング＋イケア効果＋オムニチャネル（アプリ×店舗）が好相性！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
     function show(id, c) {
       const el = document.getElementById(id); el.style.display = "block";
       if (id === "r1") {
@@ -106,5 +151,6 @@
       if (m === "day") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:16px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
     }
   </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

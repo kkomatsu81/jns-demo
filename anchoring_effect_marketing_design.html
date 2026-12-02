@@ -277,6 +277,7 @@
       .card { break-inside: avoid; }
     }
   </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
@@ -436,7 +437,51 @@
     マーケティングデザイン学科 講義・演習用資料｜アンカリング効果（2026-11-22）
   </footer>
 
-  <script>
+  
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第10回 横断マップ：応用現象 × AI動的価格・GA4</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：アンカリング効果（価格・UI設計）</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 おとり効果</span><span class="jns-ext-tag is-phenomenon">🔥 コントラスト効果</span><span class="jns-ext-tag is-phenomenon">🔥 ゼロ価格効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ⑤：AI動的価格・SNS/仮想ペルソナ・GA4計測</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">価格ページで「真ん中のプラン（月額1,980円）」を納得して選んでもらう並び順はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：安い順（980円 → 1,980円 → 4,980円）に並べる</strong>
+          <span>最初の980円がアンカーになり1,980円が高く感じる</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：高い順（4,980円 → 1,980円 → 980円）に並べる</strong>
+          <span>最初の4,980円とのコントラストで1,980円が妥当に見える</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 低価格アンカーの影響：</b>980円を最初に見ると、1,980円が「2倍もする」という参照点になってしまいます。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>松竹梅の3プラン＋「初期費用0円（ゼロ価格）」の比較表をGA4で計測し、誰向けかを明記して納得して選んでもらう。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>販売実績のない架空の元値を並べる二重価格（景表法・有利誤認）や、人によって理由なく価格を釣り上げる不透明な動的価格はNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、アンカリング＋おとり／コントラスト／ゼロ価格＋GA4計測（または動的価格の透明性）が鉄板！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（アンカリング × コントラスト × おとり × GA4）：</b>上位価格を先に示すと<b>アンカリング</b>と<b>コントラスト効果</b>で本命プランが割安に見えます。AI動的価格や価格ページ改善の成果はGA4（クリック・CV率）で計測するのが実務の基本です。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>松竹梅の3プラン＋「初期費用0円（ゼロ価格）」の比較表をGA4で計測し、誰向けかを明記して納得して選んでもらう。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>販売実績のない架空の元値を並べる二重価格（景表法・有利誤認）や、人によって理由なく価格を釣り上げる不透明な動的価格はNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、アンカリング＋おとり／コントラスト／ゼロ価格＋GA4計測（または動的価格の透明性）が鉄板！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
     function showDemo(mode, btn) {
       document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -461,5 +506,6 @@
       }
     }
   </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

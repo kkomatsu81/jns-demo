@@ -35,6 +35,7 @@
   .info li { font-size: 0.92rem; color: #334155; margin-bottom: 6px; }
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; }
 </style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
 <body>
 <div class="container">
@@ -113,6 +114,50 @@
   <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・体験デモ 第3回</footer>
 </div>
 
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第3回 横断マップ：応用現象 × 接客施策（LPO・EFO）</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 主要理論：感応度逓減性・快楽編集</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 ツァイガルニク効果</span><span class="jns-ext-tag is-phenomenon">🔥 コントラスト効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ①：接客施策（LPO・EFO・UX）・ペルソナ・CJM</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒直感で選んでからタップ！</span>
+      </div>
+      <p class="jns-ext-prompt">ECサイトの会員登録フォーム。途中で離脱せず最後まで入力しやすいのはどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：1画面に12項目がズラッと並んだ入力フォーム</strong>
+          <span>終わりが見えず全体量に圧倒される</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：『あと1ステップで完了！（進捗75%）』と出るステップ式</strong>
+          <span>途中経過が見えてゴールが近い</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>💡 離脱の心理（感応度逓減＋EFO）：</b>入力項目が塊で大きく見えると面倒さが跳ね上がり、EFO（入力フォーム最適化）の最大の敵になります。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>CJM（カスタマージャーニーマップ）の申込局面でEFOを実施し、進捗表示（ツァイガルニク）と料金のBefore/After対比（コントラスト効果）で迷いを解消する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1分で終了」と偽って長大なアンケートや有料オプション画面を次々差し込むUIはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、快楽編集＋ツァイガルニク効果／コントラスト効果＋LPO・EFO改善がそのまま書ける！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（ツァイガルニク効果）：</b>「やりかけの作業は完了させたくなる」心理が<b>ツァイガルニク効果</b>です。進捗バーでゴールを近づけると、快楽編集と同様にストレスを小さくできます。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>CJM（カスタマージャーニーマップ）の申込局面でEFOを実施し、進捗表示（ツァイガルニク）と料金のBefore/After対比（コントラスト効果）で迷いを解消する。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1分で終了」と偽って長大なアンケートや有料オプション画面を次々差し込むUIはNG。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、快楽編集＋ツァイガルニク効果／コントラスト効果＋LPO・EFO改善がそのまま書ける！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <script>
 function setWalk(mode){
   document.getElementById('w1').classList.toggle('active', mode==='earphone');
@@ -143,5 +188,6 @@ function setHedonic(mode){
   }
 }
 </script>
+  <script src="jns-demo-common.js" defer></script>
 </body>
 </html>
