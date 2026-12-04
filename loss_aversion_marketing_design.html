@@ -78,7 +78,7 @@
         </div>
       </div>
       <p id="coinNote" style="font-size:0.85rem; color:#475569; margin-top:12px;">
-        期待値は +2,500円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、約7〜8割の人が断ります！
+        期待値は +2,500円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、多くの人が断る傾向があります（損失回避係数 λ≒2.25：出典 Tversky &amp; Kahneman, 1992, <em>Journal of Risk and Uncertainty</em>）。
       </p>
     </div>
   </section>
@@ -100,7 +100,7 @@
       </div>
       <div class="stat" style="padding:18px;">
         <div class="stat-val" id="mugPrice" style="color:var(--indigo); font-size:2.4rem;">約 450円</div>
-        <div class="stat-lbl" id="mugSub">実験での中央値（約$2.87）</div>
+        <div class="stat-lbl" id="mugSub">原典実験の中央値：買い手 WTP 約$2.87（出典：Kahneman, Knetsch, &amp; Thaler, 1990, <em>Journal of Political Economy</em>）</div>
         <p id="mugDesc" style="font-size:0.82rem; color:#475569; margin-top:8px;">
           まだ自分の物ではないため、冷静に「妥当な価格」で見積もります。
         </p>
@@ -152,11 +152,11 @@
         </button>
       </div>
       <div class="jns-ext-result" data-for="A">
-        <div class="jns-ext-result-lead"><b>💡 直感メモ（メリット訴求）：</b>ポジティブ訴求は好感を持たれやすい一方、Web集客8施策（SNS広告・SEO・リスティング等）では「今すぐ始める理由」が弱いと素通りされがちです。</div>
+        <div class="jns-ext-result-lead"><b>💡 直感メモ（メリット訴求）：</b>ポジティブ訴求は好感を持たれやすい一方、Web集客8施策（SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）広告・SEO（Search Engine Optimization：検索エンジン最適化）・リスティング等）では「今すぐ始める理由」が弱いと素通りされがちです。</div>
         <div class="jns-ext-meta-grid">
-          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>Web集客のLPでは「14日間全額返金保証」「無料トライアル」で金銭的損失の不安を消しつつ、学習ログの可視化で誠実な継続支援につなげる。</div>
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI（User Interface：ユーザーインターフェース／操作画面）活用</b>Web集客のLP（Landing Page：ランディングページ／着地ページ）では「14日間全額返金保証」「無料トライアル」で金銭的損失の不安を消しつつ、学習ログの可視化で誠実な継続支援につなげる。</div>
           <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1時間で値上げ」と毎回リセットされる偽カウントダウンや、根拠なく危機感を煽る恐怖訴求は景表法・ダークパターンでNG。</div>
-          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、損失回避＋FOMO／サンクコスト効果＋Web集客・LPOの組み合わせが鉄板！</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、損失回避＋FOMO／サンクコスト効果＋Web集客・LPO（Landing Page Optimization：ランディングページ最適化）の組み合わせが鉄板！</div>
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
@@ -199,13 +199,13 @@ function setMug(mode){
     document.getElementById('mugRole').innerText = '🛒 購入者への質問';
     document.getElementById('mugPrompt').innerText = '「この大学ロゴ入りマグカップを、あなたは最大いくらまでなら買いますか？（支払意思額：WTP）」';
     document.getElementById('mugPrice').innerText = '約 450円'; document.getElementById('mugPrice').style.color = '#4f46e5';
-    document.getElementById('mugSub').innerText = '実験での中央値（約$2.87）';
+    document.getElementById('mugSub').innerText = '原典実験の中央値：買い手 WTP 約$2.87（Kahneman, Knetsch, & Thaler, 1990, Journal of Political Economy）';
     document.getElementById('mugDesc').innerText = 'まだ自分の物ではないため、冷静に「妥当な価格」で見積もります。';
   } else {
     document.getElementById('mugRole').innerText = '☕ 所有者への質問（保有効果）';
     document.getElementById('mugPrompt').innerText = '「今あなたに差し上げたこのマグカップを、最低いくらなら手放して売ってもいいですか？（受入意思額：WTA）」';
     document.getElementById('mugPrice').innerText = '約 1,100円'; document.getElementById('mugPrice').style.color = '#e11d48';
-    document.getElementById('mugSub').innerText = '実験での中央値（約$7.12＝約2.5倍！）';
+    document.getElementById('mugSub').innerText = '原典実験の中央値：売り手 WTA 約$7.12＝約2.5倍（Kahneman, Knetsch, & Thaler, 1990, Journal of Political Economy）';
     document.getElementById('mugDesc').innerText = '一度「自分の物」になった瞬間、手放すことが「損失」に変わり、同じマグの価値が2倍以上に跳ね上がります。';
   }
 }

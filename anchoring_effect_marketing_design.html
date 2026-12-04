@@ -289,15 +289,59 @@
 
   <main>
     <section>
-      <h2>1. アンカリング効果（Anchoring Effect）とは？</h2>
-      <div class="intro-box">
-        <strong>アンカリング効果</strong>とは、人間が判断や見積もりを行う際に、<strong>最初に目にした数字や情報（アンカー＝船のいかり）が基準点となり、その後の判断が基準に強く引きずられる心理現象</strong>です。<br />
-        消費者は「絶対的な適正価格」を常に知っているわけではないため、売り手や画面（UI）が最初に提示する数字を手がかりに「安い／高い」「お得／損」を判断します。
+      <h2>1. 体験デモ①：無関係な数字で価格感覚がズレる「イヤホン見積もり」実験</h2>
+      <div class="demo-box" style="margin-bottom:24px;">
+        <p style="margin:0 0 12px; font-size:14px; color:#334155;">
+          まずは2つのグループを切り替えて、直前に見た「商品と無関係な数字」が価格見積もり（WTP（Willingness to Pay：支払意思額））をどう引っ張るか体験しましょう（出典：Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）。
+        </p>
+        <div class="demo-tabs">
+          <button type="button" class="demo-btn active" id="ancGrpA" onclick="setAnchorGroup('A')">グループA：数字「15」を意識</button>
+          <button type="button" class="demo-btn" id="ancGrpB" onclick="setAnchorGroup('B')">グループB：数字「85」を意識</button>
+        </div>
+        <div class="demo-stage" style="display:block;">
+          <div id="ancStepPrompt" style="font-weight:700; color:#0f2544; margin-bottom:10px;">
+            ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#2563eb; font-size:18px;">15</span>」だと想像してください（1,500円と関連付けて考えてみる）。
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:12px;">
+            <label for="ancSlider" style="font-size:14px; font-weight:700;">ステップ2：このワイヤレスイヤホンのWTP（支払意思額）は？</label>
+            <input type="range" id="ancSlider" min="1000" max="15000" step="500" value="4000" oninput="updateAnchorVal(this.value)" style="flex:1; min-width:180px;" />
+            <span id="ancValDisp" style="font-size:20px; font-weight:800; color:#2563eb; min-width:85px;">4,000円</span>
+            <button type="button" class="demo-btn active" onclick="judgeAnchor()">見積もりを確定</button>
+          </div>
+          <div id="ancResult" style="background:#f8fafc; border-left:4px solid #2563eb; padding:12px 14px; border-radius:8px; font-size:14px; color:#1e293b;">
+            スライダーで金額を選んで「見積もりを確定」を押すと、原典実験（Ariely et al., 2003）との比較が表示されます。
+          </div>
+        </div>
+      </div>
+
+      <h2>2. 体験デモ②：二重価格・松竹梅アンカーの見え方比較</h2>
+      <div class="demo-box">
+        <div class="demo-tabs">
+          <button type="button" class="demo-btn active" onclick="showDemo('plain', this)">アンカーなし（単独表示）</button>
+          <button type="button" class="demo-btn" onclick="showDemo('anchor', this)">アンカーあり（二重価格）</button>
+          <button type="button" class="demo-btn" onclick="showDemo('tier', this)">松竹梅3プラン（高い順）</button>
+        </div>
+        <div class="demo-stage" id="demo-stage">
+          <div>
+            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
+          </div>
+          <div class="demo-note">
+            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>2. アンカリング効果の5つの具体例</h2>
+      <h2>3. アンカリング効果（Anchoring Effect）とは？</h2>
+      <div class="intro-box">
+        <strong>アンカリング効果</strong>とは、人間が判断や見積もりを行う際に、<strong>最初に目にした数字や情報（アンカー＝船のいかり）が基準点となり、その後の判断が基準に強く引きずられる心理現象</strong>です。<br />
+        消費者は「絶対的な適正価格」を常に知っているわけではないため、売り手や画面（UI（User Interface：ユーザーインターフェース／操作画面））が最初に提示する数字を手がかりに「安い／高い」「お得／損」を判断します。
+      </div>
+    </section>
+
+    <section>
+      <h2>4. アンカリング効果の5つの具体例</h2>
       <table class="summary-table">
         <thead>
           <tr>
@@ -343,7 +387,7 @@
     </section>
 
     <section>
-      <h2>3. 5つの具体例とデザインへの応用</h2>
+      <h2>5. 5つの具体例とデザインへの応用</h2>
       <div class="cards">
         <article class="card c1">
           <div class="card-tag">事例 ①｜価格のアンカー</div>
@@ -352,15 +396,15 @@
             <span class="strike">通常 10,000円</span> → <span class="accent">今だけ 5,980円</span>
           </div>
           <p>最初に見た「10,000円」が基準になり、5,980円を見た瞬間に「約4,000円もお得！」と安く感じます。</p>
-          <div class="apply"><strong>デザイン応用：</strong>ECサイトの元値取り消し線、レストランのメニュー最上部に高額コースを置く配置。</div>
+          <div class="apply"><strong>デザイン応用：</strong>EC（Electronic Commerce：ネット通販）サイトの元値取り消し線、レストランのメニュー最上部に高額コースを置く配置。</div>
         </article>
 
         <article class="card c2">
           <div class="card-tag">事例 ②｜数量のアンカー</div>
           <h3>スーパーの「お一人様 12缶まで！」</h3>
           <div class="visual-chip">制限なし：平均 3.3缶 → 「12缶まで」：平均 <span class="accent">7.0缶</span></div>
-          <p>キャンベル・スープの店頭実験（1998年）。買い占め防止の表示が「12」という基準を作り、購入数が約2倍に増えました。</p>
-          <div class="apply"><strong>デザイン応用：</strong>「3点まとめ買いで送料無料」「6本セット人気No.1」など目標数量の基準をPOPやUIで提示。</div>
+          <p>キャンベル・スープの店頭実験（出典：Wansink, Kent, &amp; Hoch, 1998, <em>Journal of Marketing Research</em>）。買い占め防止の表示が「12」という基準を作り、購入数が約2倍に増えました。</p>
+          <div class="apply"><strong>デザイン応用：</strong>「3点まとめ買いで送料無料」「6本セット人気No.1」など目標数量の基準をPOP（Point of Purchase：店頭販促物）やUIで提示。</div>
         </article>
 
         <article class="card c3">
@@ -375,7 +419,7 @@
           <div class="card-tag">事例 ④｜無関係な数字のアンカー</div>
           <h3>社会保障番号の下2桁とワイン入札実験</h3>
           <div class="visual-chip">下2桁 80〜99 の人 ＝ 下2桁 00〜19 の人の <span class="accent">2〜3倍</span></div>
-          <p>ダン・アリエリー（2003年）の有名実験。商品と無関係な数字でも、直前に書いた数字の大小に入札額が強く引っ張られました。</p>
+          <p>ダン・アリエリーらの有名実験（出典：Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）。商品と無関係な数字でも、直前に書いた数字の大小に入札額が強く引っ張られました。</p>
           <div class="apply"><strong>デザイン応用：</strong>価格を見せる直前に「累計100万人」「5年開発」など価値の大きさを連想させる数字を配置。</div>
         </article>
 
@@ -384,31 +428,13 @@
           <h3>フリマアプリの「高め出品 → 値下げ」</h3>
           <div class="visual-chip">3,800円で出品 → 交渉で <span class="accent">3,000円</span> に値下げ</div>
           <p>最初に提示した「3,800円」が交渉の基準になるため、本来の希望額3,000円でも「800円得した！」と即決されやすくなります。</p>
-          <div class="apply"><strong>デザイン応用：</strong>BtoB見積書でのフルスペック案の先行提示、定価を示した上での初回限定クーポン導線。</div>
+          <div class="apply"><strong>デザイン応用：</strong>BtoB（Business to Business：法人向け取引）見積書でのフルスペック案の先行提示、定価を示した上での初回限定クーポン導線。</div>
         </article>
       </div>
     </section>
 
     <section>
-      <h2>4. 体験ミニデモ：見え方の違いを比べよう</h2>
-      <div class="demo-box">
-        <div class="demo-tabs">
-          <button class="demo-btn active" onclick="showDemo('plain', this)">アンカーなし（単独表示）</button>
-          <button class="demo-btn" onclick="showDemo('anchor', this)">アンカーあり（二重価格）</button>
-        </div>
-        <div class="demo-stage" id="demo-stage">
-          <div>
-            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
-          </div>
-          <div class="demo-note">
-            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>5. デザイナーの倫理と法律（景品表示法）</h2>
+      <h2>6. デザイナーの倫理と法律（景品表示法）</h2>
       <div class="ethics-grid">
         <div class="ethics-card ethics-good">
           <h3>✅ 誠実なアンカリング（良いデザイン）</h3>
@@ -422,7 +448,7 @@
     </section>
 
     <section>
-      <h2>6. 実務ケース3選（Before→After＆ダークパターン解説）</h2>
+      <h2>7. 実務ケース3選（Before→After＆ダークパターン解説）</h2>
       <div class="work-list">
         <ol>
           <li><strong>大学近くのカフェの新作ランチ（980円）</strong>：メニュー表やPOPで「お得！」と感じさせる誠実なアンカー設計</li>
@@ -436,11 +462,11 @@
   
   <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
-    <h2 class="jns-ext-title">第10回 横断マップ：応用現象 × AI動的価格・GA4</h2>
+    <h2 class="jns-ext-title">第10回 横断マップ：応用現象 × AI（Artificial Intelligence：人工知能）動的価格・GA4（Google Analytics 4：グーグル・アナリティクス4／アクセス解析ツール）</h2>
     <div class="jns-ext-tags">
       <span class="jns-ext-tag is-theory">📘 主要理論：アンカリング効果（価格・UI設計）</span>
       <span class="jns-ext-tag is-phenomenon">🔥 おとり効果</span><span class="jns-ext-tag is-phenomenon">🔥 コントラスト効果</span><span class="jns-ext-tag is-phenomenon">🔥 ゼロ価格効果</span>
-      <span class="jns-ext-tag is-digima">💻 デジマ⑤：AI動的価格・SNS/仮想ペルソナ・GA4計測</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ⑤：AI動的価格・SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）/仮想ペルソナ・GA4計測</span>
     </div>
     <div class="jns-ext-quiz">
       <div class="jns-ext-quiz-head">
@@ -467,7 +493,7 @@
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
-        <div class="jns-ext-result-lead"><b>🔥 現象発動（アンカリング × コントラスト × おとり × GA4）：</b>上位価格を先に示すと<b>アンカリング</b>と<b>コントラスト効果</b>で本命プランが割安に見えます。AI動的価格や価格ページ改善の成果はGA4（クリック・CV率）で計測するのが実務の基本です。</div>
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（アンカリング × コントラスト × おとり × GA4）：</b>上位価格を先に示すと<b>アンカリング</b>と<b>コントラスト効果</b>で本命プランが割安に見えます。AI動的価格や価格ページ改善の成果はGA4（クリック・CV（Conversion：コンバージョン／成果到達）率）で計測するのが実務の基本です。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>松竹梅の3プラン＋「初期費用0円（ゼロ価格）」の比較表をGA4で計測し、誰向けかを明記して納得して選んでもらう。</div>
           <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>販売実績のない架空の元値を並べる二重価格（景表法・有利誤認）や、人によって理由なく価格を釣り上げる不透明な動的価格はNG。</div>
@@ -478,12 +504,39 @@
   </section>
 
   <footer>
-    マーケティングデザイン学科 講義・演習用資料｜アンカリング効果（2026-11-22）
+    マーケティングデザイン学科 講義・演習用資料｜アンカリング効果（2026-12-04）
   </footer>
 
 <script>
+    let ancGroup = 'A';
+    function setAnchorGroup(grp) {
+      ancGroup = grp;
+      document.getElementById('ancGrpA').classList.toggle('active', grp === 'A');
+      document.getElementById('ancGrpB').classList.toggle('active', grp === 'B');
+      const prompt = document.getElementById('ancStepPrompt');
+      if (grp === 'A') {
+        prompt.innerHTML = 'ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#2563eb; font-size:18px;">15</span>」だと想像してください（1,500円と関連付けて考えてみる）。';
+      } else {
+        prompt.innerHTML = 'ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#e11d48; font-size:18px;">85</span>」だと想像してください（8,500円と関連付けて考えてみる）。';
+      }
+      document.getElementById('ancResult').innerHTML = 'スライダーで金額を選んで「見積もりを確定」を押すと、原典実験（Ariely et al., 2003）との比較が表示されます。';
+    }
+    function updateAnchorVal(val) {
+      document.getElementById('ancValDisp').textContent = Number(val).toLocaleString() + '円';
+    }
+    function judgeAnchor() {
+      const val = Number(document.getElementById('ancSlider').value);
+      const box = document.getElementById('ancResult');
+      if (ancGroup === 'A') {
+        box.innerHTML = '<strong>グループA（アンカー15）でのあなたの見積もり：' + val.toLocaleString() + '円</strong><br>' +
+          '原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が小さい群（00〜19）の平均入札額は、大きい群（80〜99）の<strong>約3分の1〜2分の1</strong>にとどまりました。無関係な数字でも最初のアンカーが判断の基準点になります。';
+      } else {
+        box.innerHTML = '<strong>グループB（アンカー85）でのあなたの見積もり：' + val.toLocaleString() + '円</strong><br>' +
+          '原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が大きい群（80〜99）の入札額は、小さい群（00〜19）の<strong>約2〜3倍</strong>になりました。「8,500円」という高い基準が先に頭に入ると、同じ商品でも高く見積もりやすくなります。';
+      }
+    }
     function showDemo(mode, btn) {
-      document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+      btn.parentElement.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const stage = document.getElementById('demo-stage');
       if (mode === 'plain') {
@@ -494,7 +547,7 @@
           <div class="demo-note">
             <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
           </div>`;
-      } else {
+      } else if (mode === 'anchor') {
         stage.innerHTML = `
           <div>
             <span class="price-old">通常価格 10,000円 (税込)</span>
@@ -502,6 +555,25 @@
           </div>
           <div class="demo-note">
             <strong>アンカーあり：</strong>支払う金額は同じ5,980円なのに、「10,000円」が基準（アンカー）になることで一気にお得感が高まります！
+          </div>`;
+      } else {
+        stage.innerHTML = `
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;">
+              <div style="font-size:12px; color:#64748b; font-weight:700;">松プラン</div>
+              <div style="font-size:18px; font-weight:800; color:#0f2544;">12,800円</div>
+            </div>
+            <div style="border:2px solid #2563eb; background:#eff6ff; border-radius:8px; padding:10px 12px; min-width:120px;">
+              <div style="font-size:12px; color:#2563eb; font-weight:800;">竹（本命・人気）</div>
+              <div style="font-size:18px; font-weight:800; color:#1d4ed8;">5,980円</div>
+            </div>
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;">
+              <div style="font-size:12px; color:#64748b; font-weight:700;">梅プラン</div>
+              <div style="font-size:18px; font-weight:800; color:#0f2544;">3,980円</div>
+            </div>
+          </div>
+          <div class="demo-note">
+            <strong>松竹梅アンカー：</strong>最初に「12,800円（松）」を見せることで、同じ5,980円（竹）が「半額以下でちょうど良い！」と感じられます（コントラスト効果）。
           </div>`;
       }
     }

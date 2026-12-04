@@ -62,7 +62,7 @@
       <div class="stat">
         <div class="big-val" id="walkRate" style="color:var(--emerald);">68% が歩く</div>
         <p id="walkNote" style="font-size:0.82rem; color:#475569; margin-top:6px;">
-          ベース金額が小さい（1万円）と5,000円の差が非常に大きく感じられ、約7割が15分歩きます。
+          ベース金額が小さいと5,000円の差が非常に大きく感じられます（出典：Tversky &amp; Kahneman, 1981, <em>Science</em>／原典は$15→$10の計算機で68%、$125→$120の上着で29%）。
         </p>
       </div>
     </div>
@@ -116,15 +116,15 @@
     <h2 class="jns-ext-title">第3回 横断マップ：応用現象 × 接客施策（LPO・EFO）</h2>
     <div class="jns-ext-tags">
       <span class="jns-ext-tag is-theory">📘 主要理論：感応度逓減性・快楽編集</span>
-      <span class="jns-ext-tag is-phenomenon">🔥 ツァイガルニク効果</span><span class="jns-ext-tag is-phenomenon">🔥 コントラスト効果</span>
-      <span class="jns-ext-tag is-digima">💻 デジマ①：接客施策（LPO・EFO・UX）・ペルソナ・CJM</span>
+      <span class="jns-ext-tag is-phenomenon">🔥 ツァイガルニク効果【原典再現性に議論あり】</span><span class="jns-ext-tag is-phenomenon">🔥 コントラスト効果</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ①：接客施策（LPO（Landing Page Optimization：ランディングページ最適化）・EFO（Entry Form Optimization：入力フォーム最適化）・UX（User Experience：ユーザー体験））・ペルソナ・CJM</span>
     </div>
     <div class="jns-ext-quiz">
       <div class="jns-ext-quiz-head">
         <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
         <span class="jns-ext-silent-note">※手は挙げず、頭の中で10秒選んでからタップ！</span>
       </div>
-      <p class="jns-ext-prompt">ECサイトの会員登録フォーム。途中で離脱せず最後まで入力しやすいのはどっち？</p>
+      <p class="jns-ext-prompt">EC（Electronic Commerce：ネット通販）サイトの会員登録フォーム。途中で離脱せず最後まで入力しやすいのはどっち？</p>
       <div class="jns-ext-choices">
         <button type="button" class="jns-ext-choice" data-choice="A">
           <strong>A：1画面に12項目がズラッと並んだ入力フォーム</strong>
@@ -138,9 +138,9 @@
       <div class="jns-ext-result" data-for="A">
         <div class="jns-ext-result-lead"><b>💡 離脱の心理（感応度逓減＋EFO）：</b>入力項目が塊で大きく見えると面倒さが跳ね上がり、EFO（入力フォーム最適化）の最大の敵になります。</div>
         <div class="jns-ext-meta-grid">
-          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>CJM（カスタマージャーニーマップ）の申込局面でEFOを実施し、進捗表示（ツァイガルニク）と料金のBefore/After対比（コントラスト効果）で迷いを解消する。</div>
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI（User Interface：ユーザーインターフェース／操作画面）活用</b>CJM（カスタマージャーニーマップ）の申込局面でEFOを実施し、進捗表示（ツァイガルニク）と料金のBefore/After対比（コントラスト効果）で迷いを解消する。</div>
           <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>「あと1分で終了」と偽って長大なアンケートや有料オプション画面を次々差し込むUIはNG。</div>
-          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、快楽編集＋ツァイガルニク効果／コントラスト効果＋LPO・EFO改善がそのまま書ける！</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回企画書での活かし方</b>企画書「枠②」では、快楽編集＋ツァイガルニク効果／コントラスト効果＋LPO（Landing Page Optimization：ランディングページ最適化）・EFO改善がそのまま書ける！</div>
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
@@ -165,12 +165,12 @@ function setWalk(mode){
     document.getElementById('walkTitle').innerText = '🎧 10,000円のイヤホン購入時';
     document.getElementById('walkText').innerHTML = '目の前の店では10,000円。歩いて15分の支店なら<b>5,000円（5,000円引き）</b>で買えます。歩きますか？';
     document.getElementById('walkRate').innerText = '68% が歩く'; document.getElementById('walkRate').style.color = '#059669';
-    document.getElementById('walkNote').innerText = 'ベース金額が小さい（1万円）と5,000円の差が非常に大きく感じられ、約7割が15分歩きます。';
+    document.getElementById('walkNote').innerText = 'ベース金額が小さいと5,000円の差が非常に大きく感じられます（出典：Tversky & Kahneman, 1981, Science／原典は$15→$10の計算機で68%、$125→$120の上着で29%）。';
   } else {
     document.getElementById('walkTitle').innerText = '💻 200,000円のMacBook購入時';
     document.getElementById('walkText').innerHTML = '目の前の店では200,000円。歩いて15分の支店なら<b>195,000円（5,000円引き）</b>で買えます。歩きますか？';
     document.getElementById('walkRate').innerText = '29% しか歩かない'; document.getElementById('walkRate').style.color = '#e11d48';
-    document.getElementById('walkNote').innerText = '同じ5,000円引きなのに、20万円という大きな金額の端では感応度が逓減して「誤差」に感じられます！';
+    document.getElementById('walkNote').innerText = '同じ5,000円引きでも、20万円という大きな金額の端では感応度が逓減して「誤差」に感じられます（出典：Tversky & Kahneman, 1981, Science）。';
   }
 }
 function setHedonic(mode){
