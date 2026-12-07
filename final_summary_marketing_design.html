@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>第13回 体験デモ｜12理論×10大現象×デジマ5領域 逆引き＆企画書シミュレーター</title>
+  <title>第13回 体験デモ｜12理論×10大現象×デジマ6領域 逆引き＆企画書シミュレーター</title>
   <link rel="stylesheet" href="jns-demo-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,7 +59,21 @@
     .chk-item input { margin-top: 4px; transform: scale(1.25); accent-color: #059669; }
     .eth-res { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 14.5px; }
 
-    @media (max-width: 760px) { .btn-grid, .chk-list { grid-template-columns: 1fr; } }
+    /* Memo Copy & 3-Case Hints */
+    .memo-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .copy-btn { border: 1px solid #0284c7; background: #eff6ff; color: #0369a1; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .copy-btn:hover { background: #e0f2fe; }
+    .copy-btn.is-copied { background: #ecfdf5; border-color: #059669; color: #065f46; }
+    .case-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .case-tab { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; text-align: left; cursor: pointer; font-family: inherit; color: #1e293b; transition: 0.15s; }
+    .case-tab:hover { border-color: #0284c7; background: #eff6ff; }
+    .case-tab.active { background: #0f2547; border-color: #0f2547; color: #ffffff; }
+    .case-tab b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .case-tab span { font-size: 12px; opacity: 0.85; }
+    .hint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+    .hint-box b { display: block; color: #0f2547; margin-bottom: 4px; font-size: 13.5px; }
+    @media (max-width: 760px) { .btn-grid, .chk-list, .case-tabs, .hint-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -68,14 +82,14 @@
 
     <div class="hero">
       <div class="tag">第13回 総まとめ・実務＆企画書シミュレーター</div>
-      <h1>12理論 × 10大マーケ現象 × デジマ5領域 逆引き診断</h1>
+      <h1>12理論 × 10大マーケ現象 × デジマ6領域 逆引き診断</h1>
       <p>最終評価（手書き1枚UI（User Interface：ユーザーインターフェース／操作画面）改善企画書）に向けて、「どこで顧客が止まるか」の逆引きと、枠②の組み合わせチェックをここで完成させよう！</p>
     </div>
 
     <!-- 1. 場面別逆引き -->
     <div class="card">
       <h2>1. 顧客が止まっている場面から逆引き（3軸マッチング）</h2>
-      <p class="sub-lead">課題の場面を選ぶと、相性のよい「主要12理論 × 10大現象 × デジマ5領域」と Before→After 案・法規NG例が表示されます。</p>
+      <p class="sub-lead">課題の場面を選ぶと、相性のよい「主要12理論 × 10大現象 × デジマ6領域」と Before→After 案・法規NG例が表示されます。</p>
       <div class="btn-grid">
         <button type="button" class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
         <button type="button" class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
@@ -90,10 +104,10 @@
     <!-- 2. 第13回 企画書「枠②」組み合わせシミュレーター -->
     <div class="card">
       <h2>2. 第13回 手書き1枚企画書「枠②」組み合わせシミュレーター</h2>
-      <p class="sub-lead">企画書の枠②条件（<strong>主要12理論＋10大現象から計2つ以上</strong> ＋ <strong>デジタルマーケ5領域の実装視点</strong>）を満たしているか試せます。</p>
+      <p class="sub-lead">企画書の枠②条件（<strong>必須：主要12理論＋10大現象から計2つ以上</strong> ／ <strong>推奨・加点：デジタルマーケ6領域の実装視点</strong>）を満たしているか試せます。</p>
 
       <div class="sim-status" id="simStatus">
-        <span id="simStatusText">理論・現象をあと2つ、デジマ領域をあと1つ選んでみましょう</span>
+        <span id="simStatusText">理論・現象をあと2つ選んでみましょう（デジマ6領域は推奨・加点）</span>
         <button type="button" class="reset-btn" onclick="resetSim()">選択をリセット</button>
       </div>
 
@@ -108,7 +122,7 @@
       </div>
 
       <div class="sim-group">
-        <div class="sim-group-title">💻 デジタルマーケティング5領域</div>
+        <div class="sim-group-title">💻 デジタルマーケティング6領域（推奨・加点）</div>
         <div class="chip-wrap" id="dgChips"></div>
       </div>
 
@@ -118,9 +132,21 @@
       </div>
     </div>
 
-    <!-- 3. 倫理4基準＋法規チェッカー -->
+    <!-- 3. 共通3ケース 着眼点ヒント -->
     <div class="card">
-      <h2>3. 授業整理・倫理4基準（OECD報告書2022参考）＋ 法規セルフチェッカー</h2>
+      <h2>3. 本番・共通3ケース「考える着眼点ヒント」（答えではなく問い）</h2>
+      <p class="sub-lead">第13回の手書き1枚企画書は下の共通3ケースから1つ選びます。答えを暗記するのではなく、各枠で「何に気づけばよいか」の問いで整理しましょう。</p>
+      <div class="case-tabs">
+        <button type="button" class="case-tab active" onclick="pickCase(0, this)"><b>ケース①：大学学食アプリ</b><span>昼休み20分待ち・メニュー多すぎ離脱</span></button>
+        <button type="button" class="case-tab" onclick="pickCase(1, this)"><b>ケース②：アパレルEC決済</b><span>サイズ不安・送料サプライズによるカゴ落ち</span></button>
+        <button type="button" class="case-tab" onclick="pickCase(2, this)"><b>ケース③：学習サブスクLP</b><span>登録面倒・継続不安・解約不信</span></button>
+      </div>
+      <div id="caseHintBox"></div>
+    </div>
+
+    <!-- 4. 倫理4基準＋法規チェッカー -->
+    <div class="card">
+      <h2>4. 授業整理・倫理4基準（OECD報告書2022参考）＋ 法規セルフチェッカー</h2>
       <p class="sub-lead">※OECD（Organisation for Economic Co-operation and Development：経済協力開発機構）のダークパターン報告書（2022）を参考に、本授業で4項目に整理した基準です。企画書の「枠④（倫理配慮）」で減点されないため、4項目すべてを満たしているか点検しましょう。</p>
       <div class="chk-list">
         <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性（景表法・ステマ規制）</b><br><span style="font-size:12.5px; color:#475569;">在庫・期限・実績・比較価格はすべて事実に基づき、PR（Public Relations：広報・広告表記）表記も明記</span></div></label>
@@ -137,7 +163,7 @@
       {
         theories: "利用可能性ヒューリスティクス（第7回） × フレーミング効果（第9回） × 社会的証明（第12回）",
         phenomena: "ウィンザー効果・バンドワゴン効果・カリギュラ効果",
-        digima: "① Web集客8施策・LPO ／ ② PESO（Earned/Paid）",
+        digima: "① Web集客8施策 ／ ② LPO ／ ③ PESO（Earned/Paid）",
         ideas: [
           "抽象スペックをやめ、ターゲットに近い利用シーンをファーストビュー1枚で具体化する（LPO）",
           "「脂肪分25%」→「赤身75%」のように事実ベースでポジティブに言い換える",
@@ -148,7 +174,7 @@
       {
         theories: "選択過多対策（第7回） × アンカリング効果（第10回） × 参照点依存性（第2回）",
         phenomena: "おとり効果・コントラスト効果",
-        digima: "① 接客施策（LPO/UX） ／ ⑤ AI動的価格・GA4計測",
+        digima: "② LPO/UX ／ ⑥ AI動的価格・GA4計測",
         ideas: [
           "12プラン羅列をやめ「誰向けか」を明記した松竹梅3プランに整理し、選択過多を防ぐ",
           "上位プラン（松）のあとに本命（竹）を並べてコントラスト効果と納得感をつくる",
@@ -159,7 +185,7 @@
       {
         theories: "現在バイアス（第6回） × 損失回避（第1回） × 確実性効果（第4回）",
         phenomena: "ツァイガルニク効果・ゼロ価格効果",
-        digima: "① EFO（入力フォーム最適化） ／ ④ リードナーチャリング",
+        digima: "② EFO（入力フォーム最適化） ／ ⑤ リードナーチャリング",
         ideas: [
           "登録前に「30秒・1問体験」を先に出して開始摩擦を下げ、進捗バー（ツァイガルニク効果）で離脱を防ぐ",
           "「14日間全額返金保証（Web1分で解約可）」で最後の1%の失敗不安を取り除く",
@@ -170,7 +196,7 @@
       {
         theories: "保有効果（第5回） × メンタル・アカウンティング（第5回） × 誠実なデフォルト（第11回）",
         phenomena: "イケア効果・サンクコスト効果",
-        digima: "③ オムニチャネル・DX ／ ④ MA・CRM（継続率改善）",
+        digima: "④ オムニチャネル・DX ／ ⑤ MA・CRM（継続率改善）",
         ideas: [
           "終了3日前に「自分のカスタマイズ履歴・積み上げ実績」を通知し、イケア効果＋保有効果を誠実に伝える",
           "年額を「1日約33円（年額12,000円税込）」と総額併記で日常財布へ移し替える",
@@ -181,7 +207,7 @@
       {
         theories: "ピーク・エンドの法則（第8回） × 参照点依存性（第2回） × 快楽編集（第3回）",
         phenomena: "コントラスト効果・カリギュラ効果",
-        digima: "③ マーケティングDX（店舗×アプリ連携） ／ ② PESO KPI",
+        digima: "④ マーケティングDX（店舗×アプリ連携） ／ ③ PESO KPI",
         ideas: [
           "最優先でマイナス・ピーク（見通しのない待ち時間）をスマホ順番通知DXで解消する",
           "開封時のメッセージカードや30秒ガイドでプラスのピークを1つ設計する",
@@ -192,7 +218,7 @@
       {
         theories: "確率加重関数（第4回） × 希少性（第12回） × 社会的証明（第12回）",
         phenomena: "FOMO・バンドワゴン効果・ウィンザー効果",
-        digima: "② PESO（Shared/Earned連携） ／ ⑤ SNS・ステマ規制遵守",
+        digima: "③ PESO（Shared/Earned連携） ／ ⑥ SNS・ステマ規制遵守",
         ideas: [
           "「応募者全員に50円OFF（確実性）」＋「抽選5名に1万円（可能性）」のハイブリッド設計にする",
           "締切は「本日中」ではなく具体的な日時（例：10/14 23:59まで）を明記し、誠実なFOMOを設計",
@@ -231,11 +257,12 @@
     ];
 
     const DIGIMA = [
-      { name: "① Web集客・LPO/EFO", url: "diminishing_sensitivity_marketing_design.html", desc: "集客8施策・LP（Landing Page：ランディングページ）のファーストビュー最適化（LPO：Landing Page Optimization）・入力フォーム最適化（EFO：Entry Form Optimization）（KPI：CTR［Click Through Rate：クリック率］・CVR［Conversion Rate：コンバージョン率／成約率］）。" },
-      { name: "② PESO＆KPI", url: "probability_weighting_marketing_design.html", desc: "PESO（Paid・Earned・Shared・Owned：有料・獲得・共有・自社メディアの4分類）の統合配分と4段階KPI（バルセロナ原則4.0準拠）。" },
-      { name: "③ オムニチャネル・DX", url: "peak_end_marketing_design.html", desc: "Webと実店舗・アプリのシームレス連携、順番待ち通知や受取体験のDX（Digital Transformation：デジタル変革）（KPI：LTV［Life Time Value：顧客生涯価値］・NPS［Net Promoter Score：顧客推奨度］）。" },
-      { name: "④ ナーチャリング・MA/SFA/CRM", url: "heuristics_choice_marketing_design.html", desc: "見込み客の段階的育成（MA：Marketing Automation／マーケティング自動化）と営業支援システム（SFA：Sales Force Automation）連携（SLA：Service Level Agreement／部門間合意基準）、顧客関係管理（CRM：Customer Relationship Management）（KPI：継続率・MQL［Marketing Qualified Lead：有望見込み客］）。" },
-      { name: "⑤ AIマーケ・法規制", url: "social_scarcity_marketing_design.html", desc: "生成AI活用・AIO（AI Optimization：AI検索最適化）/GEO（Generative Engine Optimization：生成AI検索最適化）・GA4（Google Analytics 4：アクセス解析ツール）計測に加え、景表法・ステマ規制・AI著作権管理を徹底。" }
+      { name: "① Web集客", url: "loss_aversion_marketing_design.html", desc: "集客8施策（SEO・リスティング・SNS・ディスプレイ・リタゲ・アフィリエイト・ウェビナー・メール）と実行5ステップ（KPI：CTR［Click Through Rate：クリック率］・CPA［Cost Per Acquisition：顧客獲得単価］）。" },
+      { name: "② LPO・EFO", url: "diminishing_sensitivity_marketing_design.html", desc: "LP（Landing Page：ランディングページ）のファーストビュー最適化（LPO：Landing Page Optimization）と入力フォーム最適化（EFO：Entry Form Optimization）（KPI：直帰率・CVR［Conversion Rate：コンバージョン率／成約率］）。" },
+      { name: "③ PESO＆KPI", url: "probability_weighting_marketing_design.html", desc: "PESO（Paid・Earned・Shared・Owned：有料・獲得・共有・自社メディアの4分類）の統合配分と4段階KPI（バルセロナ原則4.0準拠）。" },
+      { name: "④ オムニチャネル・DX", url: "peak_end_marketing_design.html", desc: "Webと実店舗・アプリのシームレス連携、順番待ち通知や受取体験のDX（Digital Transformation：デジタル変革）（KPI：LTV［Life Time Value：顧客生涯価値］・NPS［Net Promoter Score：顧客推奨度］）。" },
+      { name: "⑤ MA・SFA・CRM", url: "heuristics_choice_marketing_design.html", desc: "見込み客の段階的育成（MA：Marketing Automation／マーケティング自動化）と営業支援システム（SFA：Sales Force Automation）連携（SLA：Service Level Agreement／部門間合意基準）、顧客関係管理（CRM：Customer Relationship Management）（KPI：継続率・MQL［Marketing Qualified Lead：有望見込み客］）。" },
+      { name: "⑥ AI活用・法規制", url: "social_scarcity_marketing_design.html", desc: "生成AI活用・AIO（AI Optimization：AI検索最適化）/GEO（Generative Engine Optimization：生成AI検索最適化）・GA4（Google Analytics 4：アクセス解析ツール）計測に加え、景表法・ステマ規制・AI著作権管理を徹底。" }
     ];
 
     function pick(idx, btn) {
@@ -295,31 +322,100 @@
 
       const statusBox = document.getElementById("simStatus");
       const statusText = document.getElementById("simStatusText");
-      const ready = thPhCount >= 2 && dgCount >= 1;
+      const ready = thPhCount >= 2;
       statusBox.classList.toggle("is-ready", ready);
 
-      if (ready) {
-        statusText.textContent = "✅ 枠②の準備OK！（理論・現象 " + thPhCount + "個 ＋ デジマ領域 " + dgCount + "個を選択中）";
+      if (ready && dgCount >= 1) {
+        statusText.textContent = "🌟 枠②の準備バッチリ！（必須の理論・現象 " + thPhCount + "個 ＋ 推奨・加点のデジマ " + dgCount + "個を選択中）";
+      } else if (ready) {
+        statusText.textContent = "✅ 必須条件クリア！（理論・現象 " + thPhCount + "個を選択中。さらにデジマ6領域を1つ以上選ぶと加点視点も揃います）";
       } else {
         const needTp = Math.max(0, 2 - thPhCount);
-        const needDg = Math.max(0, 1 - dgCount);
-        const msgs = [];
-        if (needTp > 0) msgs.push("理論・現象をあと" + needTp + "つ");
-        if (needDg > 0) msgs.push("デジマ領域をあと" + needDg + "つ");
-        statusText.textContent = "選択中（理論・現象 " + thPhCount + " / 2以上、デジマ " + dgCount + " / 1以上）→ " + msgs.join("、") + "選ぼう";
+        statusText.textContent = "選択中（理論・現象 " + thPhCount + " / 2以上）→ 理論・現象をあと" + needTp + "つ選ぼう（デジマ6領域は推奨・加点）";
       }
 
       const memoBox = document.getElementById("simMemo");
       if (items.length === 0) {
         memoBox.innerHTML = '<strong>📝 企画書ドラフト整理メモ：</strong><p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに企画書へそのまま書ける「定義・狙い・KPI視点・復習リンク」がまとまります。</p>';
       } else {
-        memoBox.innerHTML = '<strong>📝 企画書ドラフト整理メモ（選択中の ' + items.length + ' 要素）：</strong><ul class="memo-list">' +
+        memoBox.innerHTML = '<div class="memo-head"><strong>📝 企画書ドラフト整理メモ（選択中の ' + items.length + ' 要素）：</strong><button type="button" class="copy-btn" id="copyMemoBtn" onclick="copyMemo()">📋 自習メモをコピー</button></div><ul class="memo-list">' +
           items.map(function (x) {
             return '<li class="memo-item"><b>[' + x.badge + '] ' + x.item.name + '</b>：' + x.item.desc + '<a href="' + x.item.url + '">体験デモで確認 →</a></li>';
           }).join("") +
           "</ul>";
       }
+      window._jnsCurrentMemoItems = items;
     }
+
+    function copyMemo() {
+      const items = window._jnsCurrentMemoItems || [];
+      if (!items.length) return;
+      const text = "【JNS 第13回企画書 枠②自習メモ】\n" + items.map(function (x) {
+        return "- [" + x.badge + "] " + x.item.name + "：" + x.item.desc;
+      }).join("\n");
+      const btn = document.getElementById("copyMemoBtn");
+      function markCopied() {
+        if (!btn) return;
+        btn.classList.add("is-copied");
+        btn.textContent = "✅ コピーしました";
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.textContent = "📋 自習メモをコピー";
+        }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () { fallbackCopy(text, markCopied); });
+      } else {
+        fallbackCopy(text, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    const CASE_HINTS = [
+      {
+        q1: "昼休みのどの瞬間（注文前・並んでいる最中・受取時）で学生は最もストレスや離脱を感じているか？",
+        q2: "「メニューが多すぎて決められない」「見通しのない待ち時間が最悪の記憶になる」は、どの理論・現象と結びつくか？",
+        q3: "Beforeの羅列メニュー／行列放置に対し、Afterでは「絞り込みUI」「待ち時間・順番通知」「受取の終わり方」をどう描けるか？",
+        q4: "混雑予測や待ち時間表示で「実際より短く見せる誇張」や「有料優先パスの不透明な表示」を避けるには？"
+      },
+      {
+        q1: "カートに入れてから「決済確定ボタンを押す直前」に、どんな2つの不安（金銭的・失敗リスク）が同時に襲ってくるか？",
+        q2: "「決済画面で突然800円の送料が出る」「サイズが合わなかったら損をする」は、どの理論（参照点・損失回避など）で説明できるか？",
+        q3: "Beforeの隠れた送料・返品不可に対し、Afterでは「商品ページからの総額・送料無料ゲージ」「返金・交換保証」をどう配置するか？",
+        q4: "「送料無料」の条件隠しや、メルマガ・有料保証の初期チェックON（スニーキング）をどう防ぐか？"
+      },
+      {
+        q1: "「始めたい気持ちはあるのに、登録フォームの前や無料期間終了前に止まる」原因は、面倒さと不信のどちらが大きいか？",
+        q2: "「入力10項目が面倒で先延ばし」「解約しづらそうで怖い」は、どの理論・現象（現在バイアス・ツァイガルニク・デフォルトなど）で解けるか？",
+        q3: "Beforeの長文フォーム・電話解約に対し、Afterでは「1問体験＋進捗バー」「Web1分完結の解約導線」をどう図示するか？",
+        q4: "無料トライアル終了前の事前通知なし課金や、解約引き止め（ローチモーテル）をどうゼロにするか？"
+      }
+    ];
+
+    function pickCase(idx, btn) {
+      document.querySelectorAll(".case-tab").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      const h = CASE_HINTS[idx];
+      document.getElementById("caseHintBox").innerHTML =
+        '<div class="hint-grid">' +
+          '<div class="hint-box"><b>🔍 枠① ボトルネックを掘る問い</b>' + h.q1 + '</div>' +
+          '<div class="hint-box"><b>🧠 枠② 理論・現象を結びつける視点</b>' + h.q2 + '</div>' +
+          '<div class="hint-box"><b>🎨 枠③ Before→After UIで描く要素</b>' + h.q3 + '</div>' +
+          '<div class="hint-box"><b>🛡️ 枠④ 倫理4基準で見落としやすい罠</b>' + h.q4 + '</div>' +
+        '</div>';
+    }
+    pickCase(0, document.querySelector(".case-tab.active"));
 
     function resetSim() {
       document.querySelectorAll('#thChips input, #phChips input, #dgChips input').forEach(function (cb) {

@@ -1,7 +1,11 @@
 /* JNS 体験デモ共通スタイル（既存ページのCSSと干渉しない jns-ext- 名前空間） */
+html, body {
+  overflow-x: clip;
+}
+
 @media (min-width: 769px) {
   body.jns-projector-mode {
-    zoom: 1.24;
+    zoom: 1.16;
   }
 }
 
@@ -317,6 +321,61 @@ body.jns-projector-mode .jns-ext-proj-btn {
   color: #065f46;
 }
 
+/* 画面リセットボタン */
+.jns-ext-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Meiryo UI", "Meiryo", "Yu Gothic", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jns-ext-reset-btn:hover {
+  border-color: #0284c7;
+  background: #eff6ff;
+  color: #0f2547;
+}
+
+.jns-ext-timer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jns-ext-timer-modes {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.jns-ext-timer-mode {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  cursor: pointer;
+  min-height: 30px;
+}
+
+.jns-ext-timer-mode.is-active {
+  background: #0f2547;
+  color: #ffffff;
+}
+
 /* 10秒シンキングタイマー */
 .jns-ext-timer-wrap {
   margin: 0 0 14px;
@@ -618,6 +677,16 @@ body.jns-projector-mode .jns-ext-proj-btn {
   img {
     max-width: 100%;
     height: auto;
+  }
+
+  canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+  }
+
+  .jns-ext-topbar {
+    gap: 8px;
   }
 
   button,

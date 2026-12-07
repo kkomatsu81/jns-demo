@@ -208,12 +208,21 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    @media (max-width: 720px) {
+      header { padding: 18px 14px 16px; }
+      header p { font-size: 0.82rem; }
+      .container { padding: 12px 12px 36px; }
+      .tip-box { padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; line-height: 1.5; }
+      .filter-panel { padding: 10px 12px; margin-bottom: 12px; }
+      .filter-header { margin-bottom: 0; }
+      .jns-ext-progress { padding: 10px 12px; margin-bottom: 12px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>情報ネットワーク社会<br>行動経済学 × マーケティングデザイン 体験デモ集</h1>
-    <p>主要12理論 × 10大マーケティング現象 × デジタルマーケティング5領域（全13回インタラクティブ教材）</p>
+    <p>主要12理論 × 10大マーケティング現象 × デジタルマーケティング6領域（全13回インタラクティブ教材）</p>
   </header>
 
   <main class="container">
@@ -221,11 +230,11 @@
       <strong>復習と第13回企画書への活用：</strong>各回のデモを自分で動かしながら、<strong>「①どの心理・現象が働くか」「②デジタルマーケのどの領域・KPI（Key Performance Indicator：重要業績評価指標）に効くか」「③顧客を騙さない誠実なUI（User Interface：ユーザーインターフェース／操作画面）はどう設計するか」</strong>をメモしておくと、第13回の授業内テストと手書き1枚企画書にそのまま活かせます。
     </div>
 
-    <section class="filter-panel" aria-label="カリキュラム横断フィルタ">
-      <div class="filter-header">
-        <span class="filter-title">🔍 10大マーケティング現象・デジマ5領域で絞り込む</span>
+    <details class="filter-panel" id="filterPanel" aria-label="カリキュラム横断フィルタ">
+      <summary class="filter-header" style="cursor:pointer; list-style:none;">
+        <span class="filter-title">🔍 10大マーケティング現象・デジマ6領域で絞り込む（タップで開閉）</span>
         <span class="filter-count" id="filterCount">表示中：13 / 13 件</span>
-      </div>
+      </summary>
       <div class="filter-group">
         <button type="button" class="filter-btn is-active" data-filter-type="all" data-filter-value="all">すべて表示（13回）</button>
       </div>
@@ -243,17 +252,18 @@
         <button type="button" class="filter-btn is-phenomenon" data-filter-type="phenomenon" data-filter-value="バンドワゴン効果">バンドワゴン効果</button>
       </div>
       <div class="filter-group">
-        <span class="filter-group-label">デジマ5領域：</span>
-        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="Web集客・LPO/EFO">① Web集客・LPO（Landing Page Optimization：ランディングページ最適化）/EFO（Entry Form Optimization：入力フォーム最適化）</button>
-        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="PESO＆KPI">② PESO（Paid・Earned・Shared・Owned：有料・獲得・共有・自社メディアの4分類）＆KPI</button>
-        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="オムニチャネル・DX">③ オムニチャネル・DX（Digital Transformation：デジタル変革）</button>
-        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="ナーチャリング・MA/SFA/CRM">④ ナーチャリング・MA（Marketing Automation：マーケティング自動化）/SFA（Sales Force Automation：営業支援システム）/CRM（Customer Relationship Management：顧客関係管理）</button>
-        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="AIマーケ・法規制">⑤ AI（Artificial Intelligence：人工知能）マーケ・法規制</button>
+        <span class="filter-group-label">デジマ6領域：</span>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="Web集客">① Web集客（集客8施策・実行5ステップ）</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="LPO・EFO">② LPO（Landing Page Optimization：ランディングページ最適化）・EFO（Entry Form Optimization：入力フォーム最適化）</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="PESO＆KPI">③ PESO（Paid・Earned・Shared・Owned：有料・獲得・共有・自社メディアの4分類）＆KPI</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="オムニチャネル・DX">④ オムニチャネル・DX（Digital Transformation：デジタル変革）</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="MA・SFA・CRM">⑤ ナーチャリング・MA（Marketing Automation：マーケティング自動化）/SFA（Sales Force Automation：営業支援システム）/CRM（Customer Relationship Management：顧客関係管理）</button>
+        <button type="button" class="filter-btn is-digima" data-filter-type="digima" data-filter-value="AI活用・法規制">⑥ AI（Artificial Intelligence：人工知能）活用・法規制</button>
       </div>
-    </section>
+    </details>
 
     <div class="grid" id="demoGrid">
-      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="サンクコスト効果,FOMO" data-digima="Web集客・LPO/EFO">
+      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="サンクコスト効果,FOMO" data-digima="Web集客">
         <span class="badge">第1回</span>
         <h2>損失回避とプロスペクト理論①</h2>
         <p>コイン投げ実験・マグカップ保有効果を通じて「失う痛みは約2倍」を体感する。</p>
@@ -272,19 +282,19 @@
         <div class="card-tags">
           <span class="mini-tag ph">おとり効果</span>
           <span class="mini-tag ph">ウィンザー効果【実務俗称】</span>
-          <span class="mini-tag dg">② POEM（Paid・Owned・Earned Media：トリプルメディア）→PESO</span>
+          <span class="mini-tag dg">③ POEM（Paid・Owned・Earned Media：トリプルメディア）→PESO</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="diminishing_sensitivity_marketing_design.html" data-phenomena="ツァイガルニク効果,コントラスト効果" data-digima="Web集客・LPO/EFO">
+      <a class="card" href="diminishing_sensitivity_marketing_design.html" data-phenomena="ツァイガルニク効果,コントラスト効果" data-digima="LPO・EFO">
         <span class="badge">第3回</span>
         <h2>感応度逓減性と快楽編集</h2>
         <p>価値関数のS字カーブと「得は分け・損はまとめる」快楽編集の4原則を操作する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">ツァイガルニク効果※</span>
           <span class="mini-tag ph">コントラスト効果</span>
-          <span class="mini-tag dg">① LPO・EFO・CJM（Customer Journey Map：カスタマージャーニーマップ／顧客体験図）</span>
+          <span class="mini-tag dg">② LPO・EFO・CJM（Customer Journey Map：カスタマージャーニーマップ／顧客体験図）</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -295,7 +305,7 @@
         <p>1%の過大評価と99%→100%の安心感など、確率の感じ方の歪みをシミュレートする。</p>
         <div class="card-tags">
           <span class="mini-tag ph">ゼロ価格効果</span>
-          <span class="mini-tag dg">② PESO KPI 4段階</span>
+          <span class="mini-tag dg">③ PESO KPI 4段階</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -307,31 +317,31 @@
         <div class="card-tags">
           <span class="mini-tag ph">イケア効果</span>
           <span class="mini-tag ph">サンクコスト効果</span>
-          <span class="mini-tag dg">③ オムニチャネル</span>
+          <span class="mini-tag dg">④ オムニチャネル</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="present_bias_marketing_design.html" data-phenomena="ツァイガルニク効果,FOMO" data-digima="ナーチャリング・MA/SFA/CRM">
+      <a class="card" href="present_bias_marketing_design.html" data-phenomena="ツァイガルニク効果,FOMO" data-digima="MA・SFA・CRM">
         <span class="badge">第6回</span>
         <h2>現在バイアスと双曲割引</h2>
         <p>「今日 vs 明日」と「1年後 vs 1年1日後」の選好逆転と習慣化UIを体感する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">ツァイガルニク効果※</span>
           <span class="mini-tag ph">FOMO</span>
-          <span class="mini-tag dg">④ ナーチャリング・SLA（Service Level Agreement：サービス品質保証／部門間合意基準）</span>
+          <span class="mini-tag dg">⑤ ナーチャリング・SLA（Service Level Agreement：サービス品質保証／部門間合意基準）</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="heuristics_choice_marketing_design.html" data-phenomena="バンドワゴン効果,おとり効果" data-digima="ナーチャリング・MA/SFA/CRM">
+      <a class="card" href="heuristics_choice_marketing_design.html" data-phenomena="バンドワゴン効果,おとり効果" data-digima="MA・SFA・CRM">
         <span class="badge">第7回</span>
         <h2>System 1/2・ヒューリスティクスと選択過多</h2>
         <p>直感のワナとジャムの法則（選択肢が多すぎると買えない現象）を体感する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">バンドワゴン効果</span>
           <span class="mini-tag ph">おとり効果</span>
-          <span class="mini-tag dg">④ MA・SFA・CRM</span>
+          <span class="mini-tag dg">⑤ MA・SFA・CRM</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -343,24 +353,24 @@
         <div class="card-tags">
           <span class="mini-tag ph">カリギュラ効果【実務俗称】</span>
           <span class="mini-tag ph">サンクコスト効果</span>
-          <span class="mini-tag dg">③ マーケDX事例</span>
+          <span class="mini-tag dg">④ マーケDX事例</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="framing_effect_marketing_design.html" data-phenomena="ゼロ価格効果,カリギュラ効果" data-digima="AIマーケ・法規制">
+      <a class="card" href="framing_effect_marketing_design.html" data-phenomena="ゼロ価格効果,カリギュラ効果" data-digima="AI活用・法規制">
         <span class="badge">第9回</span>
         <h2>フレーミング効果とコピー設計</h2>
         <p>同じ事実でも「90%成功」と「10%失敗」で印象が激変するコピー設計を体験する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">ゼロ価格効果</span>
           <span class="mini-tag ph">カリギュラ効果【実務俗称】</span>
-          <span class="mini-tag dg">⑤ AIマーケ10領域</span>
+          <span class="mini-tag dg">⑥ AIマーケ10領域</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="anchoring_effect_marketing_design.html" data-phenomena="おとり効果,コントラスト効果,ゼロ価格効果" data-digima="AIマーケ・法規制">
+      <a class="card" href="anchoring_effect_marketing_design.html" data-phenomena="おとり効果,コントラスト効果,ゼロ価格効果" data-digima="AI活用・法規制">
         <span class="badge">第10回</span>
         <h2>アンカリング効果と価格・UI設計</h2>
         <p>最初の数字が基準になるアンカリングと、松竹梅の3段階価格・二重価格の境界線を体験する。</p>
@@ -368,12 +378,12 @@
           <span class="mini-tag ph">おとり効果</span>
           <span class="mini-tag ph">コントラスト効果</span>
           <span class="mini-tag ph">ゼロ価格効果</span>
-          <span class="mini-tag dg">⑤ AI動的価格・GA4（Google Analytics 4：グーグル・アナリティクス4／アクセス解析ツール）</span>
+          <span class="mini-tag dg">⑥ AI動的価格・GA4（Google Analytics 4：グーグル・アナリティクス4／アクセス解析ツール）</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="default_effect_marketing_design.html" data-phenomena="ツァイガルニク効果,バンドワゴン効果,イケア効果" data-digima="AIマーケ・法規制">
+      <a class="card" href="default_effect_marketing_design.html" data-phenomena="ツァイガルニク効果,バンドワゴン効果,イケア効果" data-digima="AI活用・法規制">
         <span class="badge">第11回</span>
         <h2>デフォルト効果とナッジ設計</h2>
         <p>初期設定（オプトイン／オプトアウト）の威力と、誠実なナッジ vs ダークパターンを体験する。</p>
@@ -381,29 +391,29 @@
           <span class="mini-tag ph">ツァイガルニク効果※</span>
           <span class="mini-tag ph">バンドワゴン効果</span>
           <span class="mini-tag ph">イケア効果</span>
-          <span class="mini-tag dg">⑤ AIO（AI Optimization：AI検索最適化）/GEO（Generative Engine Optimization：生成AI検索最適化）・一次情報</span>
+          <span class="mini-tag dg">⑥ AIO（AI Optimization：AI検索最適化）/GEO（Generative Engine Optimization：生成AI検索最適化）・一次情報</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="social_scarcity_marketing_design.html" data-phenomena="FOMO,カリギュラ効果,バンドワゴン効果,ウィンザー効果" data-digima="AIマーケ・法規制">
+      <a class="card" href="social_scarcity_marketing_design.html" data-phenomena="FOMO,カリギュラ効果,バンドワゴン効果,ウィンザー効果" data-digima="AI活用・法規制">
         <span class="badge">第12回</span>
         <h2>社会的証明・希少性と倫理</h2>
         <p>口コミ・ランキング・限定表示の心理と、偽カウントダウン等の見抜き方を体験する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">FOMO・カリギュラ【俗称】・バンドワゴン・ウィンザー【俗称】</span>
-          <span class="mini-tag dg">⑤ ステマ規制・AI著作権</span>
+          <span class="mini-tag dg">⑥ ステマ規制・AI著作権</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="final_summary_marketing_design.html" data-phenomena="FOMO,サンクコスト効果,おとり効果,ウィンザー効果,ツァイガルニク効果,コントラスト効果,ゼロ価格効果,イケア効果,カリギュラ効果,バンドワゴン効果" data-digima="Web集客・LPO/EFO,PESO＆KPI,オムニチャネル・DX,ナーチャリング・MA/SFA/CRM,AIマーケ・法規制">
+      <a class="card" href="final_summary_marketing_design.html" data-phenomena="FOMO,サンクコスト効果,おとり効果,ウィンザー効果,ツァイガルニク効果,コントラスト効果,ゼロ価格効果,イケア効果,カリギュラ効果,バンドワゴン効果" data-digima="Web集客,LPO・EFO,PESO＆KPI,オムニチャネル・DX,MA・SFA・CRM,AI活用・法規制">
         <span class="badge final">第13回 総まとめ</span>
-        <h2>12理論×10大現象×デジマ5領域 逆引き＆企画書ツール</h2>
-        <p>場面別の逆引き診断、第13回手書き1枚企画書「枠②」組み合わせシミュレーター、倫理4基準チェッカー。</p>
+        <h2>12理論×10大現象×デジマ6領域 逆引き＆企画書ツール</h2>
+        <p>場面別の逆引き診断、第13回手書き1枚企画書「枠②」組み合わせシミュレーター、共通3ケース着眼点ヒント、倫理4基準チェッカー。</p>
         <div class="card-tags">
           <span class="mini-tag ph">10大現象 全横断</span>
-          <span class="mini-tag dg">デジマ5領域 全横断</span>
+          <span class="mini-tag dg">デジマ6領域 全横断</span>
         </div>
         <span class="cta">総まとめツールを開く →</span>
       </a>
@@ -416,6 +426,10 @@
 
   <script>
     (function () {
+      const panel = document.getElementById("filterPanel");
+      if (panel && window.innerWidth > 720) {
+        panel.setAttribute("open", "");
+      }
       const buttons = document.querySelectorAll(".filter-btn");
       const cards = document.querySelectorAll("#demoGrid .card");
       const countEl = document.getElementById("filterCount");

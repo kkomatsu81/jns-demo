@@ -10,8 +10,8 @@
     { file: "probability_weighting_marketing_design.html", label: "第4回：確率加重関数と確実性効果" },
     { file: "mental_accounting_marketing_design.html", label: "第5回：メンタル・アカウンティング" },
     { file: "present_bias_marketing_design.html", label: "第6回：現在バイアスと双曲割引" },
-    { file: "peak_end_marketing_design.html", label: "第7回：ピーク・エンドの法則" },
-    { file: "heuristics_choice_marketing_design.html", label: "第8回：System 1/2・ヒューリスティクス" },
+    { file: "heuristics_choice_marketing_design.html", label: "第7回：System 1/2・ヒューリスティクス" },
+    { file: "peak_end_marketing_design.html", label: "第8回：ピーク・エンドの法則" },
     { file: "framing_effect_marketing_design.html", label: "第9回：フレーミング効果とコピー設計" },
     { file: "anchoring_effect_marketing_design.html", label: "第10回：アンカリング効果と価格・UI" },
     { file: "default_effect_marketing_design.html", label: "第11回：デフォルト効果とナッジ設計" },
@@ -123,6 +123,18 @@
     });
     actions.appendChild(projBtn);
 
+    if (lessonIdx !== -1) {
+      var resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "jns-ext-reset-btn";
+      resetBtn.title = "体験デモを初期状態に戻す";
+      resetBtn.textContent = "🔄 画面リセット";
+      resetBtn.addEventListener("click", function () {
+        window.location.reload();
+      });
+      actions.appendChild(resetBtn);
+    }
+
     var backLink = document.querySelector('a[href="index.html"]');
     if (backLink && backLink.parentElement) {
       var bar = backLink.parentElement;
@@ -157,8 +169,14 @@
         timerWrap.className = "jns-ext-timer-wrap";
         timerWrap.innerHTML =
           '<div class="jns-ext-timer-row">' +
-            '<button type="button" class="jns-ext-timer-btn">⏱️ 10秒タイマー開始</button>' +
-            '<span class="jns-ext-timer-readout">残り 10.0秒</span>' +
+            '<div class="jns-ext-timer-left">' +
+              '<button type="button" class="jns-ext-timer-btn">⏱️ 3秒タイマー開始</button>' +
+              '<div class="jns-ext-timer-modes" role="group" aria-label="タイマー秒数切替">' +
+                '<button type="button" class="jns-ext-timer-mode is-active" data-sec="3">3秒</button>' +
+                '<button type="button" class="jns-ext-timer-mode" data-sec="10">10秒</button>' +
+              '</div>' +
+            '</div>' +
+            '<span class="jns-ext-timer-readout">残り 3.0秒</span>' +
           '</div>' +
           '<div class="jns-ext-timer-bar"><div class="jns-ext-timer-fill"></div></div>';
         prompt.insertAdjacentElement("afterend", timerWrap);
@@ -166,18 +184,20 @@
         var tBtn = timerWrap.querySelector(".jns-ext-timer-btn");
         var tReadout = timerWrap.querySelector(".jns-ext-timer-readout");
         var tFill = timerWrap.querySelector(".jns-ext-timer-fill");
+        var modeBtns = timerWrap.querySelectorAll(".jns-ext-timer-mode");
 
-        var TOTAL_MS = 10000;
+        var totalMs = 3000;
         var intervalId = null;
-        var remainingMs = TOTAL_MS;
+        var remainingMs = totalMs;
         var lastTick = 0;
 
         function renderTimer(ms, running, done) {
           var secText = (Math.max(0, ms) / 1000).toFixed(1);
-          var pct = Math.max(0, Math.min(100, (ms / TOTAL_MS) * 100));
+          var baseSec = Math.round(totalMs / 1000);
+          var pct = Math.max(0, Math.min(100, (ms / totalMs) * 100));
           tFill.style.width = pct + "%";
 
-          var isWarn = !done && ms <= 3000 && ms > 0;
+          var isWarn = !done && ms <= Math.min(3000, totalMs * 0.4) && ms > 0;
           tFill.classList.toggle("is-warn", isWarn);
           tFill.classList.toggle("is-done", done);
           tReadout.classList.toggle("is-warn", isWarn);
@@ -192,12 +212,12 @@
           } else if (running) {
             tReadout.textContent = "残り " + secText + "秒";
             tBtn.textContent = "⏸️ 一時停止";
-          } else if (ms < TOTAL_MS) {
+          } else if (ms < totalMs) {
             tReadout.textContent = "残り " + secText + "秒（停止中）";
             tBtn.textContent = "▶️ 再開する";
           } else {
-            tReadout.textContent = "残り 10.0秒";
-            tBtn.textContent = "⏱️ 10秒タイマー開始";
+            tReadout.textContent = "残り " + baseSec + ".0秒";
+            tBtn.textContent = "⏱️ " + baseSec + "秒タイマー開始";
           }
         }
 
@@ -206,10 +226,26 @@
             clearInterval(intervalId);
             intervalId = null;
           }
-          if (remainingMs > 0 && remainingMs < TOTAL_MS) {
+          if (remainingMs > 0 && remainingMs < totalMs) {
             renderTimer(remainingMs, false, false);
           }
         };
+
+        modeBtns.forEach(function (mb) {
+          mb.addEventListener("click", function () {
+            var sec = parseInt(mb.getAttribute("data-sec"), 10) || 3;
+            if (intervalId !== null) {
+              clearInterval(intervalId);
+              intervalId = null;
+            }
+            totalMs = sec * 1000;
+            remainingMs = totalMs;
+            modeBtns.forEach(function (b) {
+              b.classList.toggle("is-active", b === mb);
+            });
+            renderTimer(remainingMs, false, false);
+          });
+        });
 
         tBtn.addEventListener("click", function () {
           if (intervalId !== null) {
@@ -217,7 +253,7 @@
             return;
           }
           if (remainingMs <= 0) {
-            remainingMs = TOTAL_MS;
+            remainingMs = totalMs;
           }
           lastTick = Date.now();
           renderTimer(remainingMs, true, false);
