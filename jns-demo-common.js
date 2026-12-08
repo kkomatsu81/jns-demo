@@ -11,7 +11,7 @@
     { file: "mental_accounting_marketing_design.html", label: "第5回：メンタル・アカウンティング" },
     { file: "present_bias_marketing_design.html", label: "第6回：現在バイアスと双曲割引" },
     { file: "heuristics_choice_marketing_design.html", label: "第7回：System 1/2・ヒューリスティクス" },
-    { file: "peak_end_marketing_design.html", label: "第8回：ピーク・エンドの法則" },
+    { file: "peak_end_marketing_design.html", label: "第8回：ピークエンドの法則" },
     { file: "framing_effect_marketing_design.html", label: "第9回：フレーミング効果とコピー設計" },
     { file: "anchoring_effect_marketing_design.html", label: "第10回：アンカリング効果と価格・UI" },
     { file: "default_effect_marketing_design.html", label: "第11回：デフォルト効果とナッジ設計" },
