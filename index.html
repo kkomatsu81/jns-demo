@@ -201,7 +201,17 @@
       font-size: 0.85rem;
       font-weight: bold;
       color: var(--blue);
+      text-decoration: none;
     }
+    .cta-sub {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+    }
+    .cta-sub:hover { text-decoration: underline; }
     footer {
       text-align: center;
       padding: 18px 14px 30px;
@@ -227,16 +237,16 @@
 
   <main class="container">
     <div class="tip-box">
-      <strong>復習と第13回企画書への活用：</strong>各回のデモを自分で動かしながら、<strong>「①どの心理・現象が働くか」「②デジタルマーケのどの領域・KPI（Key Performance Indicator：重要業績評価指標）に効くか」「③顧客を騙さない誠実なUI（User Interface：ユーザーインターフェース／操作画面）はどう設計するか」</strong>をメモしておくと、第13回の授業内テストと手書き1枚企画書にそのまま活かせます。
+      <strong>復習と第13回テストへの活用：</strong>各回のデモを自分で動かしながら、<strong>「①どの心理・現象が働くか」「②デジタルマーケのどの領域・KPI（Key Performance Indicator：重要業績評価指標）に効くか」「③顧客を騙さない誠実なUI（User Interface：ユーザーインターフェース／操作画面）はどう設計するか」</strong>をメモしておくと、第13回の授業内テスト（150問バンクから50問を出題・90分）や実務UI設計にそのまま活かせます。
     </div>
 
     <details class="filter-panel" id="filterPanel" aria-label="カリキュラム横断フィルタ">
       <summary class="filter-header" style="cursor:pointer; list-style:none;">
         <span class="filter-title">🔍 10大マーケティング現象・デジマ6領域で絞り込む（タップで開閉）</span>
-        <span class="filter-count" id="filterCount">表示中：13 / 13 件</span>
+        <span class="filter-count" id="filterCount">表示中：14 / 14 件</span>
       </summary>
       <div class="filter-group">
-        <button type="button" class="filter-btn is-active" data-filter-type="all" data-filter-value="all">すべて表示（13回）</button>
+        <button type="button" class="filter-btn is-active" data-filter-type="all" data-filter-value="all">すべて表示（14件）</button>
       </div>
       <div class="filter-group">
         <span class="filter-group-label">10大現象：</span>
@@ -263,36 +273,43 @@
     </details>
 
     <div class="grid" id="demoGrid">
-      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="サンクコスト効果,FOMO" data-digima="Web集客">
+      <a class="card" href="network_society_marketing_design.html" data-phenomena="" data-digima="Web集客">
         <span class="badge">第1回</span>
-        <h2>損失回避とプロスペクト理論①</h2>
-        <p>コイン投げ実験・マグカップ保有効果を通じて「失う痛みは約2倍」を体感する。</p>
+        <h2>情報ネットワーク社会の構造</h2>
+        <p>ネットワーク効果・アテンションエコノミー・フリーミアム／サブスク（解約迷路回避）を体感する。</p>
         <div class="card-tags">
-          <span class="mini-tag ph">サンクコスト効果</span>
-          <span class="mini-tag ph">FOMO</span>
-          <span class="mini-tag dg">① Web集客8施策</span>
+          <span class="mini-tag dg">① Web集客8施策・実行5ステップ</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="reference_point_marketing_design.html" data-phenomena="おとり効果,ウィンザー効果" data-digima="PESO＆KPI">
-        <span class="badge">第2回</span>
-        <h2>参照点依存性とプロスペクト理論②</h2>
+      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="FOMO" data-digima="PESO＆KPI">
+        <span class="badge">第2回①</span>
+        <h2>損失回避とプロスペクト理論①</h2>
+        <p>コイン投げ実験を通じて「失う痛みは約2倍」を体感する（※マグカップ実験は第5回で使用）。</p>
+        <div class="card-tags">
+          <span class="mini-tag ph">FOMO</span>
+          <span class="mini-tag dg">③ POEM→PESOモデル</span>
+        </div>
+        <span class="cta">体験デモを開く →</span>
+      </a>
+
+      <a class="card" href="reference_point_marketing_design.html" data-phenomena="おとり効果" data-digima="PESO＆KPI">
+        <span class="badge">第2回②</span>
+        <h2>参照点依存性とプロスペクト理論①</h2>
         <p>基準点（参照点）のズレによる損得感の変化と、おとり効果（デコイ価格）を体験する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">おとり効果</span>
-          <span class="mini-tag ph">ウィンザー効果【実務俗称】</span>
-          <span class="mini-tag dg">③ POEM（Paid・Owned・Earned Media：トリプルメディア）→PESO</span>
+          <span class="mini-tag dg">③ POEM→PESOモデル</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="diminishing_sensitivity_marketing_design.html" data-phenomena="ツァイガルニク効果,コントラスト効果" data-digima="LPO・EFO">
+      <a class="card" href="diminishing_sensitivity_marketing_design.html" data-phenomena="コントラスト効果" data-digima="LPO・EFO">
         <span class="badge">第3回</span>
-        <h2>感応度逓減性と快楽編集</h2>
+        <h2>感応度逓減性と快楽編集（プロスペクト理論②）</h2>
         <p>価値関数のS字カーブと「得は分け・損はまとめる」快楽編集の4原則を操作する。</p>
         <div class="card-tags">
-          <span class="mini-tag ph">ツァイガルニク効果※</span>
           <span class="mini-tag ph">コントラスト効果</span>
           <span class="mini-tag dg">② LPO・EFO・CJM（Customer Journey Map：カスタマージャーニーマップ／顧客体験図）</span>
         </div>
@@ -301,7 +318,7 @@
 
       <a class="card" href="probability_weighting_marketing_design.html" data-phenomena="ゼロ価格効果" data-digima="PESO＆KPI">
         <span class="badge">第4回</span>
-        <h2>確率加重関数と確実性効果</h2>
+        <h2>確率加重関数と確率表示の倫理（プロスペクト理論③）</h2>
         <p>1%の過大評価と99%→100%の安心感など、確率の感じ方の歪みをシミュレートする。</p>
         <div class="card-tags">
           <span class="mini-tag ph">ゼロ価格効果</span>
@@ -310,17 +327,18 @@
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="mental_accounting_marketing_design.html" data-phenomena="イケア効果,サンクコスト効果" data-digima="オムニチャネル・DX">
+      <div class="card" data-phenomena="イケア効果,サンクコスト効果" data-digima="オムニチャネル・DX">
         <span class="badge">第5回</span>
-        <h2>メンタルアカウンティング</h2>
-        <p>心の財布・支払いの痛み・1日あたり換算表示による購買心理の違いを体験する。</p>
+        <h2>メンタルアカウンティングと保有効果</h2>
+        <p>心の財布・支払いの痛み・1日あたり換算表示と、保有効果（マグカップ実験）を体験する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">イケア効果</span>
           <span class="mini-tag ph">サンクコスト効果</span>
           <span class="mini-tag dg">④ オムニチャネル</span>
         </div>
-        <span class="cta">体験デモを開く →</span>
-      </a>
+        <a class="cta" href="mental_accounting_marketing_design.html">体験デモを開く →</a>
+        <a class="cta-sub" href="loss_aversion_marketing_design.html#mug">☕ マグカップ実験（保有効果）を開く →</a>
+      </div>
 
       <a class="card" href="present_bias_marketing_design.html" data-phenomena="ツァイガルニク効果,FOMO" data-digima="MA・SFA・CRM">
         <span class="badge">第6回</span>
@@ -409,8 +427,8 @@
 
       <a class="card" href="final_summary_marketing_design.html" data-phenomena="FOMO,サンクコスト効果,おとり効果,ウィンザー効果,ツァイガルニク効果,コントラスト効果,ゼロ価格効果,イケア効果,カリギュラ効果,バンドワゴン効果" data-digima="Web集客,LPO・EFO,PESO＆KPI,オムニチャネル・DX,MA・SFA・CRM,AI活用・法規制">
         <span class="badge final">第13回 総まとめ</span>
-        <h2>12理論×10大現象×デジマ6領域 逆引き＆企画書ツール</h2>
-        <p>場面別の逆引き診断、第13回手書き1枚企画書「枠②」組み合わせシミュレーター、共通3ケース着眼点ヒント、倫理4基準チェッカー。</p>
+        <h2>12理論×10大現象×デジマ6領域 逆引き＆演習ツール</h2>
+        <p>場面別の逆引き診断、理論・現象の組み合わせシミュレーター、練習3ケース着眼点ヒント、倫理4基準チェッカー。</p>
         <div class="card-tags">
           <span class="mini-tag ph">10大現象 全横断</span>
           <span class="mini-tag dg">デジマ6領域 全横断</span>

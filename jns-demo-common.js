@@ -4,10 +4,11 @@
   var DONE_KEY = "jns_demo_completed_v1";
 
   var LESSONS = [
-    { file: "loss_aversion_marketing_design.html", label: "第1回：損失回避とプロスペクト理論①" },
-    { file: "reference_point_marketing_design.html", label: "第2回：参照点依存性とプロスペクト理論②" },
+    { file: "network_society_marketing_design.html", label: "第1回：情報ネットワーク社会の構造" },
+    { file: "loss_aversion_marketing_design.html", label: "第2回①：損失回避とプロスペクト理論①" },
+    { file: "reference_point_marketing_design.html", label: "第2回②：参照点依存性とプロスペクト理論①" },
     { file: "diminishing_sensitivity_marketing_design.html", label: "第3回：感応度逓減性と快楽編集" },
-    { file: "probability_weighting_marketing_design.html", label: "第4回：確率加重関数と確実性効果" },
+    { file: "probability_weighting_marketing_design.html", label: "第4回：確率加重関数と確率表示の倫理" },
     { file: "mental_accounting_marketing_design.html", label: "第5回：メンタル・アカウンティング" },
     { file: "present_bias_marketing_design.html", label: "第6回：現在バイアスと双曲割引" },
     { file: "heuristics_choice_marketing_design.html", label: "第7回：System 1/2・ヒューリスティクス" },
@@ -16,7 +17,7 @@
     { file: "anchoring_effect_marketing_design.html", label: "第10回：アンカリング効果と価格・UI" },
     { file: "default_effect_marketing_design.html", label: "第11回：デフォルト効果とナッジ設計" },
     { file: "social_scarcity_marketing_design.html", label: "第12回：社会的証明・希少性と倫理" },
-    { file: "final_summary_marketing_design.html", label: "第13回：総まとめ 逆引き＆企画書ツール" }
+    { file: "final_summary_marketing_design.html", label: "第13回：総まとめ 逆引き＆演習ツール" }
   ];
 
   function getCurrentFile() {

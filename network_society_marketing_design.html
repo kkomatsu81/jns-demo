@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1回：情報ネットワーク社会の構造｜行動経済学 × マーケティングデザイン</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --navy: #0f2547; --blue: #1d4ed8;
+    --teal: #0f766e; --rose: #e11d48; --text: #1e293b; --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Meiryo", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; padding: 26px 12px 20px; border-bottom: 1px solid #cbd5e1; margin-bottom: 24px; }
+  .tag { display: inline-block; background: #e0f2fe; color: var(--navy); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; border: 1px solid #0284c7; margin-bottom: 10px; }
+  h1 { font-size: clamp(1.45rem, 4vw, 2.05rem); font-weight: 800; margin-bottom: 6px; color: var(--navy); }
+  .lead { color: var(--muted); font-size: 1rem; }
+
+  .demo-sec { background: var(--card); border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+  .badge { color: var(--blue); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
+  .sim-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; color: var(--navy); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #e2e8f0; color: #1e293b; font-family: inherit; }
+  .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+  .tab-panel { display: none; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+  .tab-panel.active { display: block; }
+
+  .range-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+  input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .stat { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 1.55rem; font-weight: 900; margin-bottom: 4px; color: var(--navy); }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .ui-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 16px; }
+  .ui-box.is-ng { border-color: #fda4af; background: #fff1f2; }
+  .ui-box.is-good { border-color: #6ee7b7; background: #ecfdf5; }
+  .ui-box h3 { font-size: 1rem; margin-bottom: 8px; }
+  .ui-box ul { padding-left: 18px; font-size: 0.9rem; }
+  .ui-box li { margin-bottom: 5px; }
+
+  .action-btn { margin-top: 10px; padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  .action-btn.ng { background: var(--rose); color: #fff; }
+  .action-btn.ok { background: var(--teal); color: #fff; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; font-size: 0.88rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; margin-top: 24px; }
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+    .demo-sec { padding: 16px; }
+    .result-grid, .compare-grid { grid-template-columns: 1fr; }
+  }
+</style>
+  <link rel="stylesheet" href="jns-demo-common.css" />
+</head>
+<body>
+<div class="container">
+  <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
+
+  <header>
+    <div class="tag">JNS 行動経済学 講義・体験デモ 第1回</div>
+    <h1>情報ネットワーク社会の構造</h1>
+    <div class="lead">①ネットワーク効果 ②アテンションエコノミー ③フリーミアム／サブスクリプションを体感しよう</div>
+  </header>
+
+  <section class="demo-sec">
+    <div class="badge">Interactive Demo｜ネット社会3大構造シミュレーター（3タブ切替）</div>
+    <div class="sim-title">第2〜12回の行動経済学が動く「舞台の仕組み」を操作して確かめよう</div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">① ネットワーク効果</button>
+      <button type="button" class="tab-btn" id="tabBtn2" onclick="switchTab(2)">② アテンションUI比較</button>
+      <button type="button" class="tab-btn" id="tabBtn3" onclick="switchTab(3)">③ 解約迷路 vs 誠実解約</button>
+    </div>
+
+    <!-- Tab 1: Network Effect -->
+    <div class="tab-panel active" id="tabPanel1">
+      <div style="font-weight:700; font-size:0.95rem;">SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）の利用者数を動かして、つながりの増え方（n(n-1)/2）を確認しよう：</div>
+      <div class="range-row">
+        <span style="font-size:0.85rem;">2人</span>
+        <input type="range" id="netUsers" min="2" max="100" step="1" value="10" oninput="updateNetwork()">
+        <span style="font-size:0.85rem;">100人</span>
+      </div>
+      <div class="result-grid">
+        <div class="stat">
+          <div class="stat-val" id="netN">10人</div>
+          <div class="stat-lbl">利用者数（n）</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="netLinks" style="color:var(--blue);">45通り</div>
+          <div class="stat-lbl">直接つながれる組合せ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="netType" style="color:var(--teal);">雪だるま式に増加</div>
+          <div class="stat-lbl">直接ネットワーク効果</div>
+        </div>
+      </div>
+      <p id="netNote" style="font-size:0.88rem; color:#334155; margin-top:12px;">
+        利用者が10人から100人（10倍）になると、つながりの組合せは45通りから4,950通り（110倍）へ急増します。EC（Electronic Commerce：電子商取引）マーケットプレイスでは「買い手×売り手」が互いに増え合う間接ネットワーク効果も働きます。
+      </p>
+    </div>
+
+    <!-- Tab 2: Attention Economy -->
+    <div class="tab-panel" id="tabPanel2">
+      <div style="font-weight:700; font-size:0.95rem;">有限な「注意・関心（時間）」を巡るUI（User Interface：ユーザーインターフェース／操作画面）の違い：</div>
+      <div class="compare-grid">
+        <div class="ui-box is-ng">
+          <h3 style="color:var(--rose);">❌ NG：注意を奪い続ける設計</h3>
+          <ul>
+            <li>中身のない「偽の未読バッジ」で何度もアプリを開かせる</li>
+            <li>終わりのない無限スクロールで滞在時間を奪う</li>
+            <li>なぜ表示されたか不明なレコメンドを並べ続ける</li>
+          </ul>
+        </div>
+        <div class="ui-box is-good">
+          <h3 style="color:var(--teal);">✅ 誠実：利用者の時間を守る設計</h3>
+          <ul>
+            <li>通知の種類・頻度を設定画面で細かく選べる</li>
+            <li>「閲覧履歴に基づくおすすめ」と理由を分かりやすく表示</li>
+            <li>任意の休憩リマインダーや「いいね数」非表示を選択可</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Subscription Roach Motel vs Honest Cancel -->
+    <div class="tab-panel" id="tabPanel3">
+      <div style="font-weight:700; font-size:0.95rem;">フリーミアム／サブスクリプションの解約導線をタップして体験しよう：</div>
+      <div class="compare-grid">
+        <div class="ui-box is-ng">
+          <h3 style="color:var(--rose);">❌ NG：ローチモーテル（解約迷路）</h3>
+          <p style="font-size:0.88rem;">入会は1タップなのに、解約しようとすると…</p>
+          <button type="button" class="action-btn ng" onclick="stepRoach()">解約する（タップして体験）</button>
+          <div class="feedback" id="roachOut">現在の状態：無料体験中（あと3日で自動課金）</div>
+        </div>
+        <div class="ui-box is-good">
+          <h3 style="color:var(--teal);">✅ 誠実：退出可能性を守る設計</h3>
+          <p style="font-size:0.88rem;">申込と同じ階層で「一時休止・解約」が1タップで完結。</p>
+          <button type="button" class="action-btn ok" onclick="honestCancel()">1タップで解約・休止する</button>
+          <div class="feedback" id="honestOut">現在の状態：無料体験中（終了3日前に事前通知あり）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
+    <div class="jns-ext-badge">📌 最新カリキュラム連動：ネット社会構造 × デジタルマーケティング実務</div>
+    <h2 class="jns-ext-title">第1回 横断マップ：ネット社会3大構造 × Webマーケ集客</h2>
+    <div class="jns-ext-tags">
+      <span class="jns-ext-tag is-theory">📘 舞台構造：ネットワーク効果・アテンション・サブスク</span>
+      <span class="jns-ext-tag is-digima">💻 デジマ①：Web集客8施策・接客施策・実行5ステップ</span>
+    </div>
+    <div class="jns-ext-quiz">
+      <div class="jns-ext-quiz-head">
+        <span class="jns-ext-quiz-label">🎯 サイレント・チョイス 2択ミニ体験</span>
+        <span class="jns-ext-silent-note">※手は挙げず、頭の中で3秒選んでからタップ！（じっくり考えるときは10秒に切替）</span>
+      </div>
+      <p class="jns-ext-prompt">動画・音楽サブスクの無料体験終了前。長期的にブランドが信頼される通知設計はどっち？</p>
+      <div class="jns-ext-choices">
+        <button type="button" class="jns-ext-choice" data-choice="A">
+          <strong>A：通知なしで自動課金し、解約は平日昼の電話のみにする</strong>
+          <span>短期の解約数は減るが、退出可能性に違反</span>
+        </button>
+        <button type="button" class="jns-ext-choice" data-choice="B">
+          <strong>B：終了3日前に事前通知し、設定画面で1タップ解約・休止できる</strong>
+          <span>透明性と退出可能性を満たす誠実設計</span>
+        </button>
+      </div>
+      <div class="jns-ext-result" data-for="A">
+        <div class="jns-ext-result-lead"><b>⚠️ ローチモーテル（解約迷路）の罠：</b>短期の売上は残っても、SNSでの悪評・解約苦情・規制リスクが急増し、長期的には顧客を失います。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>Web集客8施策で人を集めても、接客UI（解約・休止の分かりやすさ）が悪いと「穴の空いたバケツ」になります。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ（事実性違反）や、解約妨害（退出可能性違反）は国内外で規制対象です。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第1回は「ネット社会の舞台（3大構造）× 倫理4基準（事実性・透明性・退出可能性・顧客利益）」の土台として押さえよう！</div>
+        </div>
+      </div>
+      <div class="jns-ext-result" data-for="B">
+        <div class="jns-ext-result-lead"><b>✅ 誠実なフリーミアム／サブスク設計：</b>終了3日前の事前通知（透明性）と申込同階層の解約導線（退出可能性）により、納得して継続・再登録する顧客が増えます。</div>
+        <div class="jns-ext-meta-grid">
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>集客施策（SEO・SNS・広告）と接客施策（LPO・EFO・UI改善）を掛け算し、KGI/KPIをGA4で計測してPDCAを回します。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ（事実性違反）や、解約妨害（退出可能性違反）は国内外で規制対象です。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第1回は「ネット社会の舞台（3大構造）× 倫理4基準（事実性・透明性・退出可能性・顧客利益）」の土台として押さえよう！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>マーケティングデザイン学科｜情報ネットワーク社会（JNS）講義・体験デモ 第1回</footer>
+</div>
+
+<script>
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+  }
+}
+function updateNetwork() {
+  var n = parseInt(document.getElementById("netUsers").value, 10);
+  var links = Math.floor(n * (n - 1) / 2);
+  document.getElementById("netN").textContent = n + "人";
+  document.getElementById("netLinks").textContent = links.toLocaleString() + "通り";
+  document.getElementById("netType").textContent = n >= 50 ? "臨界点突破・急拡大" : "雪だるま式に増加";
+}
+var roachStep = 0;
+function stepRoach() {
+  roachStep = (roachStep % 4) + 1;
+  var msgs = [
+    "① アンケート5問に回答してください…（まだ解約できません）",
+    "② 本当に解約しますか？「解約しない（青ボタン）」が大きく表示されます…",
+    "③ 最終確認：手続きは平日10:00〜16:00の電話窓口のみです。",
+    "④ 電話が混雑しています。しばらくお待ちください…（ローチモーテル）"
+  ];
+  document.getElementById("roachOut").textContent = msgs[roachStep - 1];
+}
+function honestCancel() {
+  document.getElementById("honestOut").textContent = "✅ 1タップで解約・一時休止が完了しました。いつでも再開できます！";
+}
+</script>
+  <script src="jns-demo-common.js" defer></script>
+</body>
+</html>
