@@ -15,26 +15,19 @@
     .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
     .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
     .sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
-    canvas { width: 100%; max-width: 460px; height: auto; background: #ffffff; border-radius: 12px; border: 1px solid #cbd5e1; }
-    .slider-box { background: #f1f5f9; border-radius: 12px; padding: 18px; border: 1px solid #cbd5e1; }
+    .slider-box { background: #ffffff; border-radius: 12px; padding: 18px; border: 1px solid #cbd5e1; }
     input[type=range] { width: 100%; accent-color: #1d4ed8; margin: 12px 0; cursor: pointer; }
     .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .metric { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; }
+    .metric { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; }
     .metric .label { font-size: 12px; color: #475569; }
-    .metric .val { font-size: 28px; font-weight: 800; color: #0284c7; }
+    .metric .val { font-size: 26px; font-weight: 800; color: #0284c7; }
     .metric .val.sub { color: #e11d48; }
     .explain { margin-top: 14px; background: #eff6ff; border-left: 4px solid #0284c7; padding: 12px 14px; border-radius: 8px; font-size: 14px; color: #1e293b; }
-    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .choice-btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; transition: 0.15s; font-family: inherit; }
-    .choice-btn:hover { border-color: #1d4ed8; background: #eff6ff; }
-    .choice-btn h3 { font-size: 17px; margin-bottom: 6px; color: #1d4ed8; }
-    .choice-btn p { font-size: 14px; color: #475569; }
-    .result-box { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
     .quad-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
     .quad-table th, .quad-table td { border: 1px solid #cbd5e1; padding: 12px; vertical-align: top; }
     .quad-table th { background: #f1f5f9; color: #0f2547; }
     .quad-table td { background: #ffffff; color: #1e293b; }
-    @media (max-width: 760px) { .sim-grid, .choice-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
@@ -48,70 +41,125 @@
     </div>
 
     <div class="card">
-      <h2>1. 確率加重カーブ・シミュレーター（逆S字カーブ）</h2>
-      <div class="sim-grid">
-        <canvas id="chart" width="460" height="360"></canvas>
-        <div class="slider-box">
-          <div style="font-weight:700; font-size:15px;">客観的な確率（p）を動かしてみよう：</div>
-          <input type="range" id="pSlider" min="0" max="100" value="5" step="1" />
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#475569;">
-            <span>0%（絶対なし）</span><span>35%（交差点）</span><span>100%（確実）</span>
+      <h2>確率加重・3大実験・誠実確率表示（3タブ切替）</h2>
+      <div class="jns-demo-tabs" role="tablist">
+        <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 逆S字カーブ（SVG）</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 3大実験（サイレント選択）</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG確率隠しガチャ vs 誠実UI</button>
+      </div>
+
+      <!-- Tab 1: Inverse S-curve SVG -->
+      <div class="jns-demo-panel active" id="tabPanel1">
+        <div class="jns-demo-mode-row" style="margin-top:0;">
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(1)">1% 抽選</button>
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(3)">3% スマホ破損</button>
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(35)">35% 交差点</button>
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(80)">80% 中確率</button>
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(99)">99% の壁</button>
+          <button type="button" class="jns-demo-mode-btn" onclick="setProbPreset(100)">100% 確実</button>
+        </div>
+        <div class="sim-grid" style="margin-top:10px;">
+          <div class="jns-demo-svg-wrap" style="margin:0;">
+            <svg id="probSvg" viewBox="0 0 420 320" aria-label="確率加重関数 逆S字カーブ"></svg>
           </div>
-          <div class="metric-row">
-            <div class="metric"><div class="label">客観的な確率 p</div><div class="val" id="objVal">5%</div></div>
-            <div class="metric"><div class="label">脳の体感確率 π(p)</div><div class="val sub" id="subVal">13.2%</div></div>
+          <div class="slider-box">
+            <div style="font-weight:700; font-size:15px;">客観的な確率（p）を動かしてみよう：</div>
+            <input type="range" id="pSlider" min="0" max="100" value="5" step="1" />
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#475569;">
+              <span>0%（絶対なし）</span><span>35%（交差点）</span><span>100%（確実）</span>
+            </div>
+            <div class="metric-row">
+              <div class="metric"><div class="label">客観的な確率 p</div><div class="val" id="objVal">5%</div></div>
+              <div class="metric"><div class="label">脳の体感確率 π(p)</div><div class="val sub" id="subVal">13.2%</div></div>
+            </div>
+            <div class="explain" id="expText"></div>
           </div>
-          <div class="explain" id="expText"></div>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>2. 体験実験A：確実性効果（アレのパラドックス）</h2>
-      <p style="font-size:14px; color:#475569;">どちらか1つだけもらえるとしたら、あなたはどちらを選びますか？</p>
-      <div class="choice-grid">
-        <button class="choice-btn" onclick="showRes('resA', 'A')">
-          <h3>選択肢 A：確実に 30,000円</h3>
-          <p>確率 100% で今すぐ 30,000円 がもらえる（期待値：30,000円）</p>
-        </button>
-        <button class="choice-btn" onclick="showRes('resA', 'B')">
-          <h3>選択肢 B：80% で 40,000円</h3>
-          <p>80% で 40,000円、20% で 0円（期待値：32,000円）</p>
-        </button>
-      </div>
-      <div class="result-box" id="resA"></div>
-    </div>
+      <!-- Tab 2: 3 Experiments (Silent Choice) -->
+      <div class="jns-demo-panel" id="tabPanel2">
+        <div style="font-weight:700; font-size:0.95rem;">実験を切り替えて、まずは直感で選ぼう（選ぶまで解説は隠れます）：</div>
+        <div class="jns-demo-mode-row">
+          <button type="button" class="jns-demo-mode-btn active" id="expBtnA" onclick="setExpTab('A')">実験A：確実性効果</button>
+          <button type="button" class="jns-demo-mode-btn" id="expBtnB" onclick="setExpTab('B')">実験B：SNSキャンペーン</button>
+          <button type="button" class="jns-demo-mode-btn" id="expBtnC" onclick="setExpTab('C')">実験C：スマホ画面割れ補償</button>
+        </div>
 
-    <div class="card">
-      <h2>3. 体験実験B：SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）キャンペーン設計（可能性効果 vs 確実性効果）</h2>
-      <p style="font-size:14px; color:#475569;">予算総額はどちらも <strong>10万円（参加者1,000人想定）</strong>。フォロー＆リポストしたくなるのは？</p>
-      <div class="choice-grid">
-        <button class="choice-btn" onclick="showRes('resB', 'A')">
-          <h3>案1：抽選で10名に 10,000円</h3>
-          <p>当選確率 1%（期待値 100円）。99%はハズレ。</p>
-        </button>
-        <button class="choice-btn" onclick="showRes('resB', 'B')">
-          <h3>案2：全員必ず 50円OFF ＋ 抽選5名に 10,000円</h3>
-          <p>100%確実な報酬＋0.5%の夢のハイブリッド設計（総予算10万円）。</p>
-        </button>
-      </div>
-      <div class="result-box" id="resB"></div>
-    </div>
+        <div id="expPanelA" style="margin-top:10px;">
+          <p style="font-size:0.92rem; color:#1e293b; font-weight:700;">どちらか1つだけもらえるとしたら、あなたはどちらを選びますか？</p>
+          <div class="jns-demo-choice-grid">
+            <button type="button" class="jns-demo-choice" onclick="showRes('resA', 'A', this)">
+              <strong>選択肢 A：確実に 30,000円</strong>
+              <span>確率 100% で今すぐ 30,000円 がもらえる（期待値：30,000円）</span>
+            </button>
+            <button type="button" class="jns-demo-choice" onclick="showRes('resA', 'B', this)">
+              <strong>選択肢 B：80% で 40,000円</strong>
+              <span>80% で 40,000円、20% で 0円（期待値：32,000円）</span>
+            </button>
+          </div>
+          <div class="jns-demo-reveal" id="resA"></div>
+        </div>
 
-    <div class="card">
-      <h2>4. 体験実験C：スマホ画面割れ補償（低確率×損失の過大評価）</h2>
-      <p style="font-size:14px; color:#475569;">新品12万円のスマホを購入。1年以内に画面を割る確率は <strong>3%</strong>（修理費30,000円 → 期待損失 <strong>900円</strong>）。月額200円（年2,400円）の安心補償に入りますか？</p>
-      <div class="choice-grid">
-        <button class="choice-btn" onclick="showRes('resC', 'A')">
-          <h3>補償に入る（年 2,400円で安心）</h3>
-          <p>万が一 30,000円 払うショックをゼロにしたい！</p>
-        </button>
-        <button class="choice-btn" onclick="showRes('resC', 'B')">
-          <h3>補償に入らない（期待値で判断）</h3>
-          <p>期待損失は900円なので、年2,400円は割高と考える。</p>
-        </button>
+        <div id="expPanelB" style="display:none; margin-top:10px;">
+          <p style="font-size:0.92rem; color:#1e293b; font-weight:700;">予算総額はどちらも 10万円（参加者1,000人想定）。フォロー＆リポストしたくなるのは？</p>
+          <div class="jns-demo-choice-grid">
+            <button type="button" class="jns-demo-choice" onclick="showRes('resB', 'A', this)">
+              <strong>案1：抽選で10名に 10,000円</strong>
+              <span>当選確率 1%（期待値 100円）。99%はハズレ。</span>
+            </button>
+            <button type="button" class="jns-demo-choice" onclick="showRes('resB', 'B', this)">
+              <strong>案2：全員必ず 50円OFF ＋ 抽選5名に 10,000円</strong>
+              <span>100%確実な報酬＋0.5%の夢のハイブリッド設計（総予算10万円）。</span>
+            </button>
+          </div>
+          <div class="jns-demo-reveal" id="resB"></div>
+        </div>
+
+        <div id="expPanelC" style="display:none; margin-top:10px;">
+          <p style="font-size:0.92rem; color:#1e293b; font-weight:700;">新品12万円のスマホを購入。1年以内に画面を割る確率は 3%（修理費30,000円 → 期待損失 900円）。月額200円（年2,400円）の安心補償に入りますか？</p>
+          <div class="jns-demo-choice-grid">
+            <button type="button" class="jns-demo-choice" onclick="showRes('resC', 'A', this)">
+              <strong>補償に入る（年 2,400円で安心）</strong>
+              <span>万が一 30,000円 払うショックをゼロにしたい！</span>
+            </button>
+            <button type="button" class="jns-demo-choice" onclick="showRes('resC', 'B', this)">
+              <strong>補償に入らない（期待値で判断）</strong>
+              <span>期待損失は900円なので、年2,400円は割高と考える。</span>
+            </button>
+          </div>
+          <div class="jns-demo-reveal" id="resC"></div>
+        </div>
       </div>
-      <div class="result-box" id="resC"></div>
+
+      <!-- Tab 3: Hidden Odds Gacha vs Honest Disclosure -->
+      <div class="jns-demo-panel" id="tabPanel3">
+        <div style="font-weight:700; font-size:0.95rem;">「確率を隠した煽りガチャ（NG）」と「確率・天井・全員特典明記（誠実）」を体験して比較しよう：</div>
+        <div class="jns-demo-compare">
+          <div class="jns-demo-uibox is-ng">
+            <h3><span>❌ NG：確率非表示「超高確率UP！」</span><span class="jns-demo-pill" id="gachaSpent">累計 0円</span></h3>
+            <div style="font-size:0.84rem; color:#881337;">ユーザー不信度：<strong id="gachaTrust">10%</strong>（挑戦：<span id="gachaPulls">0</span>回）</div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="gachaMeter" style="width:10%;"></div></div>
+            <div class="jns-demo-feedback" id="gachaLog">「今だけ限定SSR超絶UP！」と書いてありますが、正確な確率（%）は非表示です。</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ng" onclick="pullNgGacha()">🎰 1回引く（300円）</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetNgGacha()">リセット</button>
+            </div>
+          </div>
+
+          <div class="jns-demo-uibox is-good">
+            <h3><span>✅ 誠実：確率・天井・全員特典明記</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+            <div style="font-size:0.86rem; color:#0f2547; margin-bottom:6px;">
+              ・SSR提供割合：<b>1.0%</b>（個別確率を明記）<br>
+              ・天井保証：<b>30回で必ず1枚確定</b><br>
+              ・参加特典：<b>全員に50円OFFクーポン（確実性効果）</b>
+            </div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestGachaMeter" style="width:85%;"></div></div>
+            <div class="jns-demo-feedback" id="honestGachaLog">低い確率を過大評価させず、上限と確実な特典を示すことで納得して楽しめます。</div>
+            <button type="button" class="jns-demo-btn is-ok" onclick="pullHonestGacha()">✅ 条件に納得して参加する</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -132,7 +180,6 @@
     </div>
   </div>
 
-  
   <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
     <h2 class="jns-ext-title">第4回 横断マップ：応用現象 × PESO（Paid・Earned・Shared・Owned：有料・獲得・共有・自社メディアの4分類） KPI（バルセロナ原則4.0）</h2>
@@ -177,67 +224,120 @@
   </section>
 
 <script>
-    const gamma = 0.61;
-    function weight(p) {
-      if (p <= 0) return 0;
-      if (p >= 1) return 1;
-      const pg = Math.pow(p, gamma), qg = Math.pow(1 - p, gamma);
-      return pg / Math.pow(pg + qg, 1 / gamma);
-    }
-    const canvas = document.getElementById("chart"), ctx = canvas.getContext("2d"), slider = document.getElementById("pSlider");
-    function draw(pPct) {
-      const p = pPct / 100, w = weight(p);
-      document.getElementById("objVal").textContent = pPct + "%";
-      document.getElementById("subVal").textContent = (w * 100).toFixed(1) + "%";
-      const exp = document.getElementById("expText");
-      if (pPct === 0) exp.innerHTML = "<b>0%（絶対なし）</b>：ここから1%になるだけで脳の重みは一気に跳ね上がります。";
-      else if (pPct <= 15) exp.innerHTML = `<b>🔥 可能性効果（低確率の過大評価）</b>：実際の <b>約${(w/p).toFixed(1)}倍</b> に感じています！抽選・ガチャ・スマホ補償が動く理由です。`;
-      else if (pPct <= 38) exp.innerHTML = "<b>↗ 交差点ゾーン</b>：客観確率と体感確率がほぼ一致する領域（約35%付近）。";
-      else if (pPct < 90) exp.innerHTML = "<b>↘ 中〜高確率の過小評価</b>：実際より低く感じやすく、『80%成功』でも不安が残ります。";
-      else if (pPct < 100) exp.innerHTML = "<b>⚠️ 99%の壁</b>：残り1〜5%の失敗不安が大きく、100%との間に巨大な壁があります。";
-      else exp.innerHTML = "<b>✅ 100%（確実性効果）</b>：不安ゼロ！『100%全額返金保証』『全員プレゼント』が圧倒的に効きます。";
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+  }
+}
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const pad = 48, W = canvas.width - pad * 2, H = canvas.height - pad * 2;
-      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
-      for (let i = 0; i <= 5; i++) {
-        const x = pad + (W * i) / 5, y = pad + (H * i) / 5;
-        ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, pad + H); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + W, y); ctx.stroke();
-      }
-      ctx.strokeStyle = "#64748b"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(pad, pad + H); ctx.lineTo(pad + W, pad); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      for (let i = 0; i <= 100; i++) {
-        const px = pad + (i / 100) * W, py = pad + H - weight(i / 100) * H;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-      const cx = pad + p * W, cy = pad + H - w * H;
-      ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#0f2547"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#1e293b"; ctx.font = "12px Meiryo";
-      ctx.fillText("客観確率 p →", pad + W / 2 - 35, canvas.height - 12);
-      ctx.fillText("体感重み π(p)", 8, 22);
-      ctx.fillStyle = "#475569"; ctx.fillText("45度線（合理的）", pad + W - 110, pad + 26);
-    }
-    slider.addEventListener("input", e => draw(Number(e.target.value)));
-    draw(5);
-    function showRes(id, choice) {
-      const box = document.getElementById(id); box.style.display = "block";
-      if (id === "resA") box.innerHTML = choice === "A"
-        ? "<b>✅ 多数派（約80%）の選択！</b> 期待値はB（32,000円）が上なのに、100%の確実性が圧倒的に好まれます（<b>確実性効果</b>）。"
-        : "<b>💡 期待値重視の合理的な選択！</b> ただ実務では約8割が確実性を選ぶため、『100%返金保証』が非常に強力になります。";
-      else if (id === "resB") box.innerHTML = choice === "A"
-        ? "<b>🔥 可能性効果（1%の過大評価）！</b> 1%でも脳は約5〜6%当たりそうに感じ、拡散力が出ます。"
-        : "<b>🎯 王道のハイブリッド設計！</b> 全員50円（確実性効果）で離脱を防ぎつつ、Wチャンス（可能性効果）でバズも両立できます。";
-      else box.innerHTML = choice === "A"
-        ? "<b>🛡️ 低確率×損失の過大評価（リスク回避）！</b> 客観確率3%でも脳は約10%近く感じ、さらに損失回避（2倍の痛み）が重なるため、保険・補償が売れるのです。"
-        : "<b>📊 経済学的に合理的な判断！</b> ただし実際の消費者は万が一の3万円を強く恐れるため、誠実で分かりやすい安心補償UIは高い満足度を生みます。";
-    }
-  </script>
+var gamma = 0.61;
+function weight(p) {
+  if (p <= 0) return 0;
+  if (p >= 1) return 1;
+  var pg = Math.pow(p, gamma), qg = Math.pow(1 - p, gamma);
+  return pg / Math.pow(pg + qg, 1 / gamma);
+}
+
+var slider = document.getElementById("pSlider");
+function setProbPreset(val) {
+  slider.value = val;
+  draw(val);
+}
+
+function draw(pPct) {
+  var p = pPct / 100, w = weight(p);
+  document.getElementById("objVal").textContent = pPct + "%";
+  document.getElementById("subVal").textContent = (w * 100).toFixed(1) + "%";
+  var exp = document.getElementById("expText");
+  if (pPct === 0) exp.innerHTML = "<b>0%（絶対なし）</b>：ここから1%になるだけで脳の重みは一気に跳ね上がります。";
+  else if (pPct <= 15) exp.innerHTML = "<b>🔥 可能性効果（低確率の過大評価）</b>：実際の <b>約" + (w / p).toFixed(1) + "倍</b> に感じています！抽選・ガチャ・スマホ補償が動く理由です。";
+  else if (pPct <= 38) exp.innerHTML = "<b>↗ 交差点ゾーン</b>：客観確率と体感確率がほぼ一致する領域（約35%付近）。";
+  else if (pPct < 90) exp.innerHTML = "<b>↘ 中〜高確率の過小評価</b>：実際より低く感じやすく、『80%成功』でも不安が残ります。";
+  else if (pPct < 100) exp.innerHTML = "<b>⚠️ 99%の壁</b>：残り1〜5%の失敗不安が大きく、100%との間に巨大な壁があります。";
+  else exp.innerHTML = "<b>✅ 100%（確実性効果）</b>：不安ゼロ！『100%全額返金保証』『全員プレゼント』が圧倒的に効きます。";
+
+  var pad = 44, W = 332, H = 232;
+  var grid = "";
+  for (var i = 0; i <= 5; i++) {
+    var gx = pad + (W * i) / 5;
+    var gy = pad + (H * i) / 5;
+    grid += '<line x1="' + gx + '" y1="' + pad + '" x2="' + gx + '" y2="' + (pad + H) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    grid += '<line x1="' + pad + '" y1="' + gy + '" x2="' + (pad + W) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
+  }
+  var curve = "";
+  for (var j = 0; j <= 100; j += 2) {
+    var px = pad + (j / 100) * W;
+    var py = pad + H - weight(j / 100) * H;
+    curve += (j === 0 ? "M" : "L") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+  }
+  var cx = pad + p * W, cy = pad + H - w * H;
+  var crossX = pad + 0.35 * W, crossY = pad + H - weight(0.35) * H;
+
+  document.getElementById("probSvg").innerHTML =
+    grid +
+    '<line x1="' + pad + '" y1="' + (pad + H) + '" x2="' + (pad + W) + '" y2="' + pad + '" stroke="#64748b" stroke-dasharray="5 5" stroke-width="1.5"/>' +
+    '<path d="' + curve + '" fill="none" stroke="#e11d48" stroke-width="3.5"/>' +
+    '<circle cx="' + crossX.toFixed(1) + '" cy="' + crossY.toFixed(1) + '" r="4" fill="#64748b"/>' +
+    '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8" fill="#0284c7" stroke="#0f2547" stroke-width="2"/>' +
+    '<text x="' + (pad + W / 2) + '" y="302" font-size="12" fill="#1e293b" text-anchor="middle">客観確率 p →</text>' +
+    '<text x="14" y="24" font-size="12" fill="#1e293b">体感重み π(p)</text>' +
+    '<text x="' + (pad + W - 4) + '" y="' + (pad + 18) + '" font-size="11" fill="#475569" text-anchor="end">45度線（合理的）</text>';
+}
+slider.addEventListener("input", function (e) { draw(Number(e.target.value)); });
+draw(5);
+
+function setExpTab(which) {
+  ["A", "B", "C"].forEach(function (k) {
+    document.getElementById("expBtn" + k).classList.toggle("active", k === which);
+    document.getElementById("expPanel" + k).style.display = (k === which) ? "block" : "none";
+  });
+}
+
+function showRes(id, choice, btn) {
+  if (btn && btn.parentNode) {
+    btn.parentNode.querySelectorAll(".jns-demo-choice").forEach(function (b) { b.classList.remove("is-selected"); });
+    btn.classList.add("is-selected");
+  }
+  var box = document.getElementById(id);
+  box.classList.add("is-open");
+  if (id === "resA") box.innerHTML = choice === "A"
+    ? "<b>✅ 多数派（約80%）の選択！</b> 期待値はB（32,000円）が上なのに、100%の確実性が圧倒的に好まれます（<b>確実性効果</b>）。"
+    : "<b>💡 期待値重視の合理的な選択！</b> ただ実務では約8割が確実性を選ぶため、『100%返金保証』が非常に強力になります。";
+  else if (id === "resB") box.innerHTML = choice === "A"
+    ? "<b>🔥 可能性効果（1%の過大評価）！</b> 1%でも脳は約5〜6%当たりそうに感じ、拡散力が出ます。"
+    : "<b>🎯 王道のハイブリッド設計！</b> 全員50円（確実性効果）で離脱を防ぎつつ、Wチャンス（可能性効果）でバズも両立できます。";
+  else box.innerHTML = choice === "A"
+    ? "<b>🛡️ 低確率×損失の過大評価（リスク回避）！</b> 客観確率3%でも脳は約10%近く感じ、さらに損失回避（2倍の痛み）が重なるため、保険・補償が売れるのです。"
+    : "<b>📊 経済学的に合理的な判断！</b> ただし実際の消費者は万が一の3万円を強く恐れるため、誠実で分かりやすい安心補償UIは高い満足度を生みます。";
+}
+
+var gachaPulls = 0;
+function pullNgGacha() {
+  gachaPulls++;
+  var spent = gachaPulls * 300;
+  document.getElementById("gachaSpent").textContent = "累計 " + spent.toLocaleString() + "円";
+  document.getElementById("gachaPulls").textContent = gachaPulls;
+  var trust = Math.min(100, 10 + gachaPulls * 18);
+  document.getElementById("gachaTrust").textContent = trust + "%";
+  document.getElementById("gachaMeter").style.width = trust + "%";
+  document.getElementById("gachaLog").textContent = gachaPulls < 4
+    ? "ハズレ…（実際の確率は1%以下ですが、確率表記がないため『次は当たるかも』と錯覚します）"
+    : "累計" + spent.toLocaleString() + "円消費しても当たらず…「超絶UP！」の根拠がない表記は景表法・信頼低下のリスク大です。";
+}
+function resetNgGacha() {
+  gachaPulls = 0;
+  document.getElementById("gachaSpent").textContent = "累計 0円";
+  document.getElementById("gachaPulls").textContent = "0";
+  document.getElementById("gachaTrust").textContent = "10%";
+  document.getElementById("gachaMeter").style.width = "10%";
+  document.getElementById("gachaLog").textContent = "「今だけ限定SSR超絶UP！」と書いてありますが、正確な確率（%）は非表示です。";
+}
+function pullHonestGacha() {
+  document.getElementById("honestGachaMeter").style.width = "100%";
+  document.getElementById("honestGachaLog").textContent = "✅ 1%の確率と天井30回を理解した上で参加！さらに全員50円OFF（確実性効果）も獲得できました。";
+}
+</script>
   <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

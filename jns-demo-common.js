@@ -9,7 +9,7 @@
     { file: "reference_point_marketing_design.html", label: "第2回②：参照点依存性とプロスペクト理論①" },
     { file: "diminishing_sensitivity_marketing_design.html", label: "第3回：感応度逓減性と快楽編集" },
     { file: "probability_weighting_marketing_design.html", label: "第4回：確率加重関数と確率表示の倫理" },
-    { file: "mental_accounting_marketing_design.html", label: "第5回：メンタル・アカウンティング" },
+    { file: "mental_accounting_marketing_design.html", label: "第5回：メンタルアカウンティング" },
     { file: "present_bias_marketing_design.html", label: "第6回：現在バイアスと双曲割引" },
     { file: "heuristics_choice_marketing_design.html", label: "第7回：System 1/2・ヒューリスティクス" },
     { file: "peak_end_marketing_design.html", label: "第8回：ピークエンドの法則" },
