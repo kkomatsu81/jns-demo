@@ -26,6 +26,12 @@
   .tab-panel { display: none; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
   .tab-panel.active { display: block; }
 
+  .mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mode-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid #94a3b8; background: #ffffff; color: #1e293b; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .mode-btn.active { background: #0f2547; border-color: #0f2547; color: #ffffff; }
+  .svg-wrap { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; margin: 10px 0; text-align: center; }
+  .svg-wrap svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+
   .range-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
   input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
   .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
@@ -37,14 +43,25 @@
   .ui-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 16px; }
   .ui-box.is-ng { border-color: #fda4af; background: #fff1f2; }
   .ui-box.is-good { border-color: #6ee7b7; background: #ecfdf5; }
-  .ui-box h3 { font-size: 1rem; margin-bottom: 8px; }
-  .ui-box ul { padding-left: 18px; font-size: 0.9rem; }
-  .ui-box li { margin-bottom: 5px; }
+  .ui-box h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-  .action-btn { margin-top: 10px; padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  .badge-pill { display: inline-flex; align-items: center; gap: 4px; background: #e11d48; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+  .badge-pill.is-ok { background: #0f766e; }
+  .meter-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; transition: width 0.25s ease; }
+  .meter-fill.ng { background: #e11d48; }
+  .meter-fill.ok { background: #0f766e; }
+  .feed-log { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; min-height: 54px; margin-top: 8px; }
+  .check-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; font-size: 0.86rem; }
+  .check-list label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  .action-btn { margin-top: 8px; padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.86rem; }
   .action-btn.ng { background: var(--rose); color: #fff; }
   .action-btn.ok { background: var(--teal); color: #fff; }
-  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; font-size: 0.88rem; }
+  .action-btn.keep { background: var(--blue); color: #fff; width: 100%; padding: 11px 14px; font-size: 0.92rem; }
+  .action-btn.ghost { background: transparent; color: #64748b; border: none; font-size: 0.74rem; text-decoration: underline; padding: 4px 2px; margin-top: 6px; }
+  .action-btn.reset { background: #e2e8f0; color: #334155; font-size: 0.78rem; padding: 5px 10px; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; font-size: 0.86rem; }
 
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid #cbd5e1; margin-top: 24px; }
   @media (max-width: 720px) {
@@ -77,11 +94,18 @@
 
     <!-- Tab 1: Network Effect -->
     <div class="tab-panel active" id="tabPanel1">
-      <div style="font-weight:700; font-size:0.95rem;">SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）の利用者数を動かして、つながりの増え方（n(n-1)/2）を確認しよう：</div>
+      <div style="font-weight:700; font-size:0.95rem;">利用者数を動かして、つながりの爆発的増加をリアルタイムで視覚確認しよう：</div>
+      <div class="mode-row">
+        <button type="button" class="mode-btn active" id="netModeDirect" onclick="setNetMode('direct')">直接（SNS：利用者同士）</button>
+        <button type="button" class="mode-btn" id="netModeIndirect" onclick="setNetMode('indirect')">間接（ECモール：買い手×売り手）</button>
+      </div>
       <div class="range-row">
         <span style="font-size:0.85rem;">2人</span>
         <input type="range" id="netUsers" min="2" max="100" step="1" value="10" oninput="updateNetwork()">
         <span style="font-size:0.85rem;">100人</span>
+      </div>
+      <div class="svg-wrap">
+        <svg id="netSvg" viewBox="0 0 360 180" aria-label="ネットワーク効果のつながり図"></svg>
       </div>
       <div class="result-grid">
         <div class="stat">
@@ -90,11 +114,11 @@
         </div>
         <div class="stat">
           <div class="stat-val" id="netLinks" style="color:var(--blue);">45通り</div>
-          <div class="stat-lbl">直接つながれる組合せ</div>
+          <div class="stat-lbl">つながれる組合せ</div>
         </div>
         <div class="stat">
           <div class="stat-val" id="netType" style="color:var(--teal);">雪だるま式に増加</div>
-          <div class="stat-lbl">直接ネットワーク効果</div>
+          <div class="stat-lbl" id="netModeLbl">直接ネットワーク効果</div>
         </div>
       </div>
       <p id="netNote" style="font-size:0.88rem; color:#334155; margin-top:12px;">
@@ -104,41 +128,56 @@
 
     <!-- Tab 2: Attention Economy -->
     <div class="tab-panel" id="tabPanel2">
-      <div style="font-weight:700; font-size:0.95rem;">有限な「注意・関心（時間）」を巡るUI（User Interface：ユーザーインターフェース／操作画面）の違い：</div>
+      <div style="font-weight:700; font-size:0.95rem;">有限な「注意・関心（時間）」を奪うUIと守るUIを触って比較しよう：</div>
       <div class="compare-grid">
         <div class="ui-box is-ng">
-          <h3 style="color:var(--rose);">❌ NG：注意を奪い続ける設計</h3>
-          <ul>
-            <li>中身のない「偽の未読バッジ」で何度もアプリを開かせる</li>
-            <li>終わりのない無限スクロールで滞在時間を奪う</li>
-            <li>なぜ表示されたか不明なレコメンドを並べ続ける</li>
-          </ul>
+          <h3><span>❌ NG：注意を奪う設計</span><span class="badge-pill" id="ngBadge">未読 3</span></h3>
+          <div style="font-size:0.84rem; color:#881337;">奪われた時間：<strong id="ngMinutes">0分</strong></div>
+          <div class="meter-bar"><div class="meter-fill ng" id="ngMeter" style="width:10%;"></div></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="action-btn ng" onclick="tapAttentionNg('badge')">通知をチェック</button>
+            <button type="button" class="action-btn ng" onclick="tapAttentionNg('scroll')">あと1本だけ見る</button>
+            <button type="button" class="action-btn reset" onclick="resetAttentionNg()">リセット</button>
+          </div>
+          <div class="feed-log" id="ngLog">赤いバッジが気になり、ついアプリを開いてしまった…</div>
         </div>
+
         <div class="ui-box is-good">
-          <h3 style="color:var(--teal);">✅ 誠実：利用者の時間を守る設計</h3>
-          <ul>
-            <li>通知の種類・頻度を設定画面で細かく選べる</li>
-            <li>「閲覧履歴に基づくおすすめ」と理由を分かりやすく表示</li>
-            <li>任意の休憩リマインダーや「いいね数」非表示を選択可</li>
-          </ul>
+          <h3><span>✅ 誠実：時間を守る設計</span><span class="badge-pill is-ok" id="okBadge">必要のみ</span></h3>
+          <div style="font-size:0.84rem; color:#115e59;">自分の集中時間：<strong id="okFocus">100% キープ</strong></div>
+          <div class="meter-bar"><div class="meter-fill ok" id="okMeter" style="width:100%;"></div></div>
+          <div class="check-list">
+            <label><input type="checkbox" id="optImportant" checked> 重要な連絡のみ通知を受け取る</label>
+            <label><input type="checkbox" id="optBreak" checked> 15分ごとに休憩リマインダーを出す</label>
+            <label><input type="checkbox" id="optHideLike" checked> 他人の「いいね数」を非表示にする</label>
+          </div>
+          <button type="button" class="action-btn ok" onclick="tapAttentionOk()">通知をまとめて確認する</button>
+          <div class="feed-log" id="okLog">設定した重要通知だけを受け取り、自分の時間を守れます。</div>
         </div>
       </div>
     </div>
 
     <!-- Tab 3: Subscription Roach Motel vs Honest Cancel -->
     <div class="tab-panel" id="tabPanel3">
-      <div style="font-weight:700; font-size:0.95rem;">フリーミアム／サブスクリプションの解約導線をタップして体験しよう：</div>
+      <div style="font-weight:700; font-size:0.95rem;">フリーミアム／サブスクリプションの解約導線を実際に操作して体験しよう：</div>
       <div class="compare-grid">
         <div class="ui-box is-ng">
-          <h3 style="color:var(--rose);">❌ NG：ローチモーテル（解約迷路）</h3>
-          <p style="font-size:0.88rem;">入会は1タップなのに、解約しようとすると…</p>
-          <button type="button" class="action-btn ng" onclick="stepRoach()">解約する（タップして体験）</button>
-          <div class="feedback" id="roachOut">現在の状態：無料体験中（あと3日で自動課金）</div>
+          <h3><span>❌ NG：ローチモーテル（解約迷路）</span><span class="badge-pill" id="roachCount">0回タップ</span></h3>
+          <div class="feedback" id="roachBox">
+            <div id="roachText" style="font-weight:700; margin-bottom:8px;">無料体験中（あと3日で自動課金）</div>
+            <button type="button" class="action-btn keep" id="roachKeepBtn" onclick="trapKeep()">🎁 特典をキープして継続する（おすすめ）</button>
+            <button type="button" class="action-btn ghost" id="roachNextBtn" onclick="stepRoach()">それでも全特典と履歴を失って解約へ進む</button>
+          </div>
+          <button type="button" class="action-btn reset" onclick="resetRoach()">最初からやり直す</button>
         </div>
+
         <div class="ui-box is-good">
-          <h3 style="color:var(--teal);">✅ 誠実：退出可能性を守る設計</h3>
-          <p style="font-size:0.88rem;">申込と同じ階層で「一時休止・解約」が1タップで完結。</p>
-          <button type="button" class="action-btn ok" onclick="honestCancel()">1タップで解約・休止する</button>
+          <h3><span>✅ 誠実：退出可能性を守る設計</span><span class="badge-pill is-ok">1タップ完了</span></h3>
+          <p style="font-size:0.86rem; margin-bottom:6px;">申込と同じ階層に「一時休止」と「解約」を対等に配置。</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="action-btn ok" onclick="honestAction('pause')">⏸ 1か月一時休止</button>
+            <button type="button" class="action-btn ok" onclick="honestAction('cancel')">✅ 1タップで解約</button>
+          </div>
           <div class="feedback" id="honestOut">現在の状態：無料体験中（終了3日前に事前通知あり）</div>
         </div>
       </div>
@@ -197,27 +236,135 @@ function switchTab(n) {
     document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
   }
 }
+
+var netMode = "direct";
+function setNetMode(mode) {
+  netMode = mode;
+  document.getElementById("netModeDirect").classList.toggle("active", mode === "direct");
+  document.getElementById("netModeIndirect").classList.toggle("active", mode === "indirect");
+  updateNetwork();
+}
+
 function updateNetwork() {
   var n = parseInt(document.getElementById("netUsers").value, 10);
-  var links = Math.floor(n * (n - 1) / 2);
-  document.getElementById("netN").textContent = n + "人";
-  document.getElementById("netLinks").textContent = links.toLocaleString() + "通り";
-  document.getElementById("netType").textContent = n >= 50 ? "臨界点突破・急拡大" : "雪だるま式に増加";
+  var svg = document.getElementById("netSvg");
+  var html = "";
+
+  if (netMode === "direct") {
+    var links = Math.floor(n * (n - 1) / 2);
+    document.getElementById("netN").textContent = n + "人";
+    document.getElementById("netLinks").textContent = links.toLocaleString() + "通り";
+    document.getElementById("netType").textContent = n >= 50 ? "臨界点突破・急拡大" : "雪だるま式に増加";
+    document.getElementById("netModeLbl").textContent = "直接ネットワーク効果";
+    document.getElementById("netNote").textContent = "同じSNSを使う利用者が" + n + "人になると、つながりの組合せは" + links.toLocaleString() + "通りへ急増し、他社へ移りにくいロックインが働きます。";
+
+    var vis = Math.min(n, 16);
+    var cx = 180, cy = 90, r = 68;
+    var pts = [];
+    for (var i = 0; i < vis; i++) {
+      var ang = (2 * Math.PI * i / vis) - Math.PI / 2;
+      pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+    }
+    for (var a = 0; a < vis; a++) {
+      for (var b = a + 1; b < vis; b++) {
+        html += '<line x1="' + pts[a][0].toFixed(1) + '" y1="' + pts[a][1].toFixed(1) + '" x2="' + pts[b][0].toFixed(1) + '" y2="' + pts[b][1].toFixed(1) + '" stroke="#93c5fd" stroke-width="1.2" opacity="0.7" />';
+      }
+    }
+    for (var k = 0; k < vis; k++) {
+      html += '<circle cx="' + pts[k][0].toFixed(1) + '" cy="' + pts[k][1].toFixed(1) + '" r="6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />';
+    }
+  } else {
+    var buyers = Math.ceil(n / 2);
+    var sellers = Math.floor(n / 2);
+    var cross = buyers * sellers;
+    document.getElementById("netN").textContent = buyers + "買 × " + sellers + "売";
+    document.getElementById("netLinks").textContent = cross.toLocaleString() + "通り";
+    document.getElementById("netType").textContent = n >= 50 ? "双方向ループ加速" : "品揃え×集客が拡大";
+    document.getElementById("netModeLbl").textContent = "間接ネットワーク効果";
+    document.getElementById("netNote").textContent = "買い手（" + buyers + "人）が増えると売り手（" + sellers + "店）が集まり、取引組合せは" + cross.toLocaleString() + "通りへ広がります。";
+
+    var visB = Math.min(buyers, 8), visS = Math.min(sellers, 8);
+    var bPts = [], sPts = [];
+    for (var i = 0; i < visB; i++) {
+      bPts.push([75, 22 + (136 * (i + 0.5) / visB)]);
+    }
+    for (var j = 0; j < visS; j++) {
+      sPts.push([285, 22 + (136 * (j + 0.5) / visS)]);
+    }
+    for (var i = 0; i < visB; i++) {
+      for (var j = 0; j < visS; j++) {
+        html += '<line x1="' + bPts[i][0] + '" y1="' + bPts[i][1].toFixed(1) + '" x2="' + sPts[j][0] + '" y2="' + sPts[j][1].toFixed(1) + '" stroke="#5eead4" stroke-width="1.2" opacity="0.75" />';
+      }
+    }
+    for (var i = 0; i < visB; i++) html += '<circle cx="' + bPts[i][0] + '" cy="' + bPts[i][1].toFixed(1) + '" r="6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />';
+    for (var j = 0; j < visS; j++) html += '<circle cx="' + sPts[j][0] + '" cy="' + sPts[j][1].toFixed(1) + '" r="6" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />';
+  }
+  svg.innerHTML = html;
 }
-var roachStep = 0;
+
+var ngUnread = 3, ngMins = 0;
+function tapAttentionNg(kind) {
+  ngUnread += (kind === "badge") ? 4 : 9;
+  ngMins += (kind === "badge") ? 3 : 12;
+  document.getElementById("ngBadge").textContent = "未読 " + (ngUnread > 99 ? "99+" : ngUnread);
+  document.getElementById("ngMinutes").textContent = ngMins + "分";
+  document.getElementById("ngMeter").style.width = Math.min(100, 10 + ngMins * 2) + "%";
+  document.getElementById("ngLog").textContent = (kind === "badge")
+    ? "「おすすめ投稿」の偽未読だったのに、さらに通知が4件増えました…"
+    : "無限スクロールで次々再生され、気づけば累計" + ngMins + "分が消えました！";
+}
+function resetAttentionNg() {
+  ngUnread = 3; ngMins = 0;
+  document.getElementById("ngBadge").textContent = "未読 3";
+  document.getElementById("ngMinutes").textContent = "0分";
+  document.getElementById("ngMeter").style.width = "10%";
+  document.getElementById("ngLog").textContent = "赤いバッジが気になり、ついアプリを開いてしまった…";
+}
+function tapAttentionOk() {
+  var cnt = (document.getElementById("optImportant").checked ? 1 : 0) +
+            (document.getElementById("optBreak").checked ? 1 : 0) +
+            (document.getElementById("optHideLike").checked ? 1 : 0);
+  document.getElementById("okFocus").textContent = (70 + cnt * 10) + "% キープ";
+  document.getElementById("okMeter").style.width = (70 + cnt * 10) + "%";
+  document.getElementById("okLog").textContent = "✅ 必要な連絡だけ確認完了（" + cnt + "/3項目ONで自分の時間を防衛中）。";
+}
+
+var roachTaps = 0, roachStage = 0;
+function trapKeep() {
+  roachTaps++;
+  roachStage = 0;
+  document.getElementById("roachCount").textContent = roachTaps + "回タップ";
+  document.getElementById("roachText").textContent = "「継続ありがとうございます！」と最初の画面に引き戻されました…";
+  document.getElementById("roachNextBtn").textContent = "それでも全特典と履歴を失って解約へ進む";
+}
 function stepRoach() {
-  roachStep = (roachStep % 4) + 1;
-  var msgs = [
-    "① アンケート5問に回答してください…（まだ解約できません）",
-    "② 本当に解約しますか？「解約しない（青ボタン）」が大きく表示されます…",
-    "③ 最終確認：手続きは平日10:00〜16:00の電話窓口のみです。",
-    "④ 電話が混雑しています。しばらくお待ちください…（ローチモーテル）"
-  ];
-  document.getElementById("roachOut").textContent = msgs[roachStep - 1];
+  roachTaps++;
+  roachStage = (roachStage % 3) + 1;
+  document.getElementById("roachCount").textContent = roachTaps + "回タップ";
+  if (roachStage === 1) {
+    document.getElementById("roachText").textContent = "① 確認シェイミング：解約すると全履歴と特典が即消去されます。本当によいですか？";
+    document.getElementById("roachNextBtn").textContent = "損をしてでも次へ進む";
+  } else if (roachStage === 2) {
+    document.getElementById("roachText").textContent = "② 解約理由アンケート（全5問）の入力が必須です…";
+    document.getElementById("roachNextBtn").textContent = "回答したふりをして次へ";
+  } else {
+    document.getElementById("roachText").textContent = "③ 受付は平日10:00〜16:00の電話のみ。ただいま大変混み合っております（" + roachTaps + "回タップしても解約不可！）";
+    document.getElementById("roachNextBtn").textContent = "もう一度最初から迷路に入る";
+  }
 }
-function honestCancel() {
-  document.getElementById("honestOut").textContent = "✅ 1タップで解約・一時休止が完了しました。いつでも再開できます！";
+function resetRoach() {
+  roachTaps = 0; roachStage = 0;
+  document.getElementById("roachCount").textContent = "0回タップ";
+  document.getElementById("roachText").textContent = "無料体験中（あと3日で自動課金）";
+  document.getElementById("roachNextBtn").textContent = "それでも全特典と履歴を失って解約へ進む";
 }
+function honestAction(kind) {
+  document.getElementById("honestOut").textContent = (kind === "pause")
+    ? "✅ 1タップで「1か月一時休止」が完了しました。データは保持されます！"
+    : "✅ 1タップで解約が完了しました（データは30日間保持・いつでも再開可能）。";
+}
+
+updateNetwork();
 </script>
   <script src="jns-demo-common.js" defer></script>
 </body>
