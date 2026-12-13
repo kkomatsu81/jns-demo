@@ -289,44 +289,85 @@
 
   <main>
     <section>
-      <h2>1. 体験デモ①：無関係な数字で価格感覚がズレる「イヤホン見積もり」実験</h2>
-      <div class="demo-box" style="margin-bottom:24px;">
-        <p style="margin:0 0 12px; font-size:14px; color:#334155;">
-          まずは2つのグループを切り替えて、直前に見た「商品と無関係な数字」が価格見積もり（WTP（Willingness to Pay：支払意思額））をどう引っ張るか体験しましょう（出典：Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）。
-        </p>
-        <div class="demo-tabs">
-          <button type="button" class="demo-btn active" id="ancGrpA" onclick="setAnchorGroup('A')">グループA：数字「15」を意識</button>
-          <button type="button" class="demo-btn" id="ancGrpB" onclick="setAnchorGroup('B')">グループB：数字「85」を意識</button>
-        </div>
-        <div class="demo-stage" style="display:block;">
-          <div id="ancStepPrompt" style="font-weight:700; color:#0f2544; margin-bottom:10px;">
-            ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#2563eb; font-size:18px;">15</span>」だと想像してください（1,500円と関連付けて考えてみる）。
-          </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:12px;">
-            <label for="ancSlider" style="font-size:14px; font-weight:700;">ステップ2：このワイヤレスイヤホンのWTP（支払意思額）は？</label>
-            <input type="range" id="ancSlider" min="1000" max="15000" step="500" value="4000" oninput="updateAnchorVal(this.value)" style="flex:1; min-width:180px;" />
-            <span id="ancValDisp" style="font-size:20px; font-weight:800; color:#2563eb; min-width:85px;">4,000円</span>
-            <button type="button" class="demo-btn active" onclick="judgeAnchor()">見積もりを確定</button>
-          </div>
-          <div id="ancResult" style="background:#f8fafc; border-left:4px solid #2563eb; padding:12px 14px; border-radius:8px; font-size:14px; color:#1e293b;">
-            スライダーで金額を選んで「見積もりを確定」を押すと、原典実験（Ariely et al., 2003）との比較が表示されます。
-          </div>
-        </div>
-      </div>
-
-      <h2>2. 体験デモ②：二重価格・松竹梅アンカーの見え方比較</h2>
+      <h2>1. 体験デモ｜アンカリング・松竹梅・誠実UI（3タブ切替）</h2>
       <div class="demo-box">
-        <div class="demo-tabs">
-          <button type="button" class="demo-btn active" onclick="showDemo('plain', this)">アンカーなし（単独表示）</button>
-          <button type="button" class="demo-btn" onclick="showDemo('anchor', this)">アンカーあり（二重価格）</button>
-          <button type="button" class="demo-btn" onclick="showDemo('tier', this)">松竹梅3プラン（高い順）</button>
+        <div class="jns-demo-tabs" role="tablist">
+          <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① イヤホン見積もり（SVG比較）</button>
+          <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 二重価格＆松竹梅アンカー</button>
+          <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG架空希望価格 vs 誠実UI</button>
         </div>
-        <div class="demo-stage" id="demo-stage">
-          <div>
-            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
+
+        <!-- Tab 1: Ariely Earphone Experiment + SVG -->
+        <div class="jns-demo-panel active" id="tabPanel1">
+          <p style="margin:0 0 10px; font-size:14px; color:#334155;">
+            直前に見た「商品と無関係な数字」が価格見積もり（WTP（Willingness to Pay：支払意思額））をどう引っ張るか体験しましょう（出典：Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）。
+          </p>
+          <div class="jns-demo-mode-row" style="margin-top:0;">
+            <button type="button" class="jns-demo-mode-btn active" id="ancGrpA" onclick="setAnchorGroup('A')">グループA：数字「15」を意識</button>
+            <button type="button" class="jns-demo-mode-btn" id="ancGrpB" onclick="setAnchorGroup('B')">グループB：数字「85」を意識</button>
           </div>
-          <div class="demo-note">
-            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
+          <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px; margin-top:8px;">
+            <div id="ancStepPrompt" style="font-weight:700; color:#0f2544; margin-bottom:10px;">
+              ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#2563eb; font-size:18px;">15</span>」だと想像してください（1,500円と関連付けて考えてみる）。
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:10px;">
+              <label for="ancSlider" style="font-size:14px; font-weight:700;">ステップ2：このワイヤレスイヤホンのWTP（支払意思額）は？</label>
+              <input type="range" id="ancSlider" min="1000" max="15000" step="500" value="4000" oninput="updateAnchorVal(this.value)" style="flex:1; min-width:180px;" />
+              <span id="ancValDisp" style="font-size:20px; font-weight:800; color:#2563eb; min-width:85px;">4,000円</span>
+              <button type="button" class="jns-demo-btn is-primary" style="margin-top:0;" onclick="judgeAnchor()">見積もりを確定</button>
+            </div>
+            <div class="jns-demo-reveal" id="ancReveal">
+              <div id="ancResult" style="margin-bottom:8px;"></div>
+              <div class="jns-demo-svg-wrap" style="margin:0;">
+                <svg id="ancSvg" viewBox="0 0 420 115" aria-label="アンカー群別の見積もり比較"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Dual Price & Tiered Anchors -->
+        <div class="jns-demo-panel" id="tabPanel2">
+          <div class="jns-demo-mode-row" style="margin-top:0;">
+            <button type="button" class="jns-demo-mode-btn active" id="demoBtnPlain" onclick="showDemo('plain', this)">アンカーなし（単独表示）</button>
+            <button type="button" class="jns-demo-mode-btn" id="demoBtnAnchor" onclick="showDemo('anchor', this)">アンカーあり（二重価格）</button>
+            <button type="button" class="jns-demo-mode-btn" id="demoBtnTierHigh" onclick="showDemo('tier', this)">松竹梅（高い順）</button>
+            <button type="button" class="jns-demo-mode-btn" id="demoBtnTierLow" onclick="showDemo('tierLow', this)">松竹梅（安い順）</button>
+          </div>
+          <div class="demo-stage" id="demo-stage" style="margin-top:10px;">
+            <div>
+              <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
+            </div>
+            <div class="demo-note">
+              <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
+            </div>
+          </div>
+          <div class="jns-demo-svg-wrap">
+            <svg id="tierSvg" viewBox="0 0 420 85" aria-label="アンカーによるお得感メーター"></svg>
+          </div>
+        </div>
+
+        <!-- Tab 3: NG Fake MSRP vs Honest Anchor -->
+        <div class="jns-demo-panel" id="tabPanel3">
+          <div style="font-weight:700; font-size:0.95rem;">「架空の希望小売価格（NG）」と「実売相場＋松竹梅の納得ガイド（誠実）」を比べよう：</div>
+          <div class="jns-demo-compare">
+            <div class="jns-demo-uibox is-ng">
+              <h3><span>❌ NG：架空の希望価格 29,800円</span><span class="jns-demo-pill" id="msrpBadge">未調査</span></h3>
+              <div style="font-size:0.86rem; color:#881337;">メーカー希望価格 <s>29,800円</s> → <b>4,980円（83%OFF！）</b></div>
+              <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="msrpMeter" style="width:15%;"></div></div>
+              <div class="jns-demo-feedback" id="msrpLog">「約3万円が5千円！？」と飛びつきたくなりますが、販売実績を調べてみましょう。</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="jns-demo-btn is-ng" onclick="checkMsrp()">🔍 販売実績を調査する</button>
+                <button type="button" class="jns-demo-btn is-reset" onclick="resetMsrp()">リセット</button>
+              </div>
+            </div>
+
+            <div class="jns-demo-uibox is-good">
+              <h3><span>✅ 誠実：実売相場＋松竹梅ガイド</span><span class="jns-demo-pill is-ok">景表法OK</span></h3>
+              <div style="font-size:0.86rem; color:#0f2547;">実売実績のある松12,800円／竹5,980円／梅3,980円を高い順に並べ、用途別ガイドを明示。</div>
+              <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestMsrpMeter" style="width:85%;"></div></div>
+              <div class="jns-demo-feedback" id="honestMsrpLog">嘘の元値を使わなくても、実在する上位プランとの比較で納得感が生まれます。</div>
+              <button type="button" class="jns-demo-btn is-ok" onclick="actHonestMsrp()">✅ 納得して竹（5,980円）を選ぶ</button>
+            </div>
           </div>
         </div>
       </div>
@@ -508,75 +549,91 @@
   </footer>
 
 <script>
-    let ancGroup = 'A';
+    function switchTab(n) {
+      for (var i = 1; i <= 3; i++) {
+        document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+        document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+      }
+    }
+
+    var ancGroup = "A";
     function setAnchorGroup(grp) {
       ancGroup = grp;
-      document.getElementById('ancGrpA').classList.toggle('active', grp === 'A');
-      document.getElementById('ancGrpB').classList.toggle('active', grp === 'B');
-      const prompt = document.getElementById('ancStepPrompt');
-      if (grp === 'A') {
+      document.getElementById("ancGrpA").classList.toggle("active", grp === "A");
+      document.getElementById("ancGrpB").classList.toggle("active", grp === "B");
+      var prompt = document.getElementById("ancStepPrompt");
+      if (grp === "A") {
         prompt.innerHTML = 'ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#2563eb; font-size:18px;">15</span>」だと想像してください（1,500円と関連付けて考えてみる）。';
       } else {
         prompt.innerHTML = 'ステップ1：あなたの学籍番号・誕生日の下2桁が「<span style="color:#e11d48; font-size:18px;">85</span>」だと想像してください（8,500円と関連付けて考えてみる）。';
       }
-      document.getElementById('ancResult').innerHTML = 'スライダーで金額を選んで「見積もりを確定」を押すと、原典実験（Ariely et al., 2003）との比較が表示されます。';
+      document.getElementById("ancReveal").classList.remove("is-open");
     }
     function updateAnchorVal(val) {
-      document.getElementById('ancValDisp').textContent = Number(val).toLocaleString() + '円';
+      document.getElementById("ancValDisp").textContent = Number(val).toLocaleString() + "円";
     }
     function judgeAnchor() {
-      const val = Number(document.getElementById('ancSlider').value);
-      const box = document.getElementById('ancResult');
-      if (ancGroup === 'A') {
-        box.innerHTML = '<strong>グループA（アンカー15）でのあなたの見積もり：' + val.toLocaleString() + '円</strong><br>' +
-          '原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が小さい群（00〜19）の平均入札額は、大きい群（80〜99）の<strong>約3分の1〜2分の1</strong>にとどまりました。無関係な数字でも最初のアンカーが判断の基準点になります。';
+      var val = Number(document.getElementById("ancSlider").value);
+      var box = document.getElementById("ancResult");
+      document.getElementById("ancReveal").classList.add("is-open");
+      if (ancGroup === "A") {
+        box.innerHTML = "<strong>グループA（アンカー15）でのあなたの見積もり：" + val.toLocaleString() + "円</strong><br>" +
+          "原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が小さい群（00〜19）の平均入札額は、大きい群（80〜99）の<strong>約3分の1〜2分の1</strong>にとどまりました。";
       } else {
-        box.innerHTML = '<strong>グループB（アンカー85）でのあなたの見積もり：' + val.toLocaleString() + '円</strong><br>' +
-          '原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が大きい群（80〜99）の入札額は、小さい群（00〜19）の<strong>約2〜3倍</strong>になりました。「8,500円」という高い基準が先に頭に入ると、同じ商品でも高く見積もりやすくなります。';
+        box.innerHTML = "<strong>グループB（アンカー85）でのあなたの見積もり：" + val.toLocaleString() + "円</strong><br>" +
+          "原典のワイン入札実験（Ariely, Loewenstein, &amp; Prelec, 2003, <em>Quarterly Journal of Economics</em>）では、社会保障番号下2桁が大きい群（80〜99）の入札額は、小さい群（00〜19）の<strong>約2〜3倍</strong>になりました。";
       }
+      var uW = Math.max(14, Math.min(230, (val / 15000) * 230));
+      document.getElementById("ancSvg").innerHTML =
+        '<text x="10" y="28" font-size="11" font-weight="700" fill="#1e293b">あなたの見積もり</text>' +
+        '<rect x="130" y="15" width="' + uW.toFixed(1) + '" height="18" rx="4" fill="#2563eb"/>' +
+        '<text x="' + (136 + uW).toFixed(1) + '" y="28" font-size="11" font-weight="700" fill="#2563eb">' + val.toLocaleString() + '円</text>' +
+        '<text x="10" y="62" font-size="11" font-weight="700" fill="#475569">低アンカー群(00-19)</text>' +
+        '<rect x="130" y="49" width="60" height="18" rx="4" fill="#94a3b8"/>' +
+        '<text x="196" y="62" font-size="11" fill="#475569">基準1倍</text>' +
+        '<text x="10" y="96" font-size="11" font-weight="700" fill="#e11d48">高アンカー群(80-99)</text>' +
+        '<rect x="130" y="83" width="155" height="18" rx="4" fill="#e11d48"/>' +
+        '<text x="292" y="96" font-size="11" font-weight="700" fill="#e11d48">約2〜3倍に上昇</text>';
     }
+
     function showDemo(mode, btn) {
-      btn.parentElement.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const stage = document.getElementById('demo-stage');
-      if (mode === 'plain') {
-        stage.innerHTML = `
-          <div>
-            <div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div>
-          </div>
-          <div class="demo-note">
-            <strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。
-          </div>`;
-      } else if (mode === 'anchor') {
-        stage.innerHTML = `
-          <div>
-            <span class="price-old">通常価格 10,000円 (税込)</span>
-            <div class="price-display" style="color:#e11d48;">5,980円 <span class="price-badge">40% OFF / 4,020円お得</span></div>
-          </div>
-          <div class="demo-note">
-            <strong>アンカーあり：</strong>支払う金額は同じ5,980円なのに、「10,000円」が基準（アンカー）になることで一気にお得感が高まります！
-          </div>`;
+      ["demoBtnPlain", "demoBtnAnchor", "demoBtnTierHigh", "demoBtnTierLow"].forEach(function (id) {
+        document.getElementById(id).classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      var stage = document.getElementById("demo-stage");
+      var svg = document.getElementById("tierSvg");
+      if (mode === "plain") {
+        stage.innerHTML = '<div><div class="price-display">5,980円 <span style="font-size:14px;color:#64748b;">(税込)</span></div></div><div class="demo-note"><strong>アンカーなし：</strong>比較対象がないため、「5,980円は高いかな？妥当かな？」と慎重に迷いやすい状態です。</div>';
+        svg.innerHTML = '<text x="10" y="46" font-size="12" font-weight="700" fill="#475569">お得感</text><rect x="85" y="32" width="110" height="20" rx="4" fill="#94a3b8"/><text x="203" y="46" font-size="12" font-weight="700" fill="#475569">迷いやすい</text>';
+      } else if (mode === "anchor") {
+        stage.innerHTML = '<div><span class="price-old">通常価格 10,000円 (税込)</span><div class="price-display" style="color:#e11d48;">5,980円 <span class="price-badge">40% OFF / 4,020円お得</span></div></div><div class="demo-note"><strong>アンカーあり：</strong>支払う金額は同じ5,980円なのに、「10,000円」が基準（アンカー）になることで一気にお得感が高まります！</div>';
+        svg.innerHTML = '<text x="10" y="46" font-size="12" font-weight="700" fill="#e11d48">お得感</text><rect x="85" y="32" width="245" height="20" rx="4" fill="#e11d48"/><text x="338" y="46" font-size="12" font-weight="700" fill="#e11d48">大（40%OFF）</text>';
+      } else if (mode === "tier") {
+        stage.innerHTML = '<div style="display:flex; gap:10px; flex-wrap:wrap;"><div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;"><div style="font-size:12px; color:#64748b; font-weight:700;">松プラン</div><div style="font-size:18px; font-weight:800; color:#0f2544;">12,800円</div></div><div style="border:2px solid #2563eb; background:#eff6ff; border-radius:8px; padding:10px 12px; min-width:120px;"><div style="font-size:12px; color:#2563eb; font-weight:800;">竹（本命・人気）</div><div style="font-size:18px; font-weight:800; color:#1d4ed8;">5,980円</div></div><div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;"><div style="font-size:12px; color:#64748b; font-weight:700;">梅プラン</div><div style="font-size:18px; font-weight:800; color:#0f2544;">3,980円</div></div></div><div class="demo-note"><strong>松竹梅（高い順）：</strong>最初に「12,800円（松）」を見せることで、同じ5,980円（竹）が「半額以下でちょうど良い！」と感じられます。</div>';
+        svg.innerHTML = '<text x="10" y="46" font-size="12" font-weight="700" fill="#059669">納得・割安感</text><rect x="110" y="32" width="220" height="20" rx="4" fill="#059669"/><text x="338" y="46" font-size="12" font-weight="700" fill="#059669">竹が選ばれやすい</text>';
       } else {
-        stage.innerHTML = `
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;">
-              <div style="font-size:12px; color:#64748b; font-weight:700;">松プラン</div>
-              <div style="font-size:18px; font-weight:800; color:#0f2544;">12,800円</div>
-            </div>
-            <div style="border:2px solid #2563eb; background:#eff6ff; border-radius:8px; padding:10px 12px; min-width:120px;">
-              <div style="font-size:12px; color:#2563eb; font-weight:800;">竹（本命・人気）</div>
-              <div style="font-size:18px; font-weight:800; color:#1d4ed8;">5,980円</div>
-            </div>
-            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;">
-              <div style="font-size:12px; color:#64748b; font-weight:700;">梅プラン</div>
-              <div style="font-size:18px; font-weight:800; color:#0f2544;">3,980円</div>
-            </div>
-          </div>
-          <div class="demo-note">
-            <strong>松竹梅アンカー：</strong>最初に「12,800円（松）」を見せることで、同じ5,980円（竹）が「半額以下でちょうど良い！」と感じられます（コントラスト効果）。
-          </div>`;
+        stage.innerHTML = '<div style="display:flex; gap:10px; flex-wrap:wrap;"><div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;"><div style="font-size:12px; color:#64748b; font-weight:700;">梅プラン</div><div style="font-size:18px; font-weight:800; color:#0f2544;">3,980円</div></div><div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:120px;"><div style="font-size:12px; color:#64748b; font-weight:700;">竹（本命）</div><div style="font-size:18px; font-weight:800; color:#0f2544;">5,980円</div></div><div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; min-width:110px;"><div style="font-size:12px; color:#64748b; font-weight:700;">松プラン</div><div style="font-size:18px; font-weight:800; color:#0f2544;">12,800円</div></div></div><div class="demo-note"><strong>松竹梅（安い順）：</strong>最初の「3,980円（梅）」がアンカーになるため、5,980円が「2,000円も高い」と感じられやすくなります。</div>';
+        svg.innerHTML = '<text x="10" y="46" font-size="12" font-weight="700" fill="#d97706">割安感</text><rect x="110" y="32" width="115" height="20" rx="4" fill="#d97706"/><text x="233" y="46" font-size="12" font-weight="700" fill="#d97706">梅に流れやすい</text>';
       }
     }
+
+    function checkMsrp() {
+      document.getElementById("msrpBadge").textContent = "有利誤認（違法）";
+      document.getElementById("msrpMeter").style.width = "100%";
+      document.getElementById("msrpLog").textContent = "⚠️ 調査結果：29,800円で売られた実績は一度もなし！架空の元値による二重価格は景品表示法違反です。";
+    }
+    function resetMsrp() {
+      document.getElementById("msrpBadge").textContent = "未調査";
+      document.getElementById("msrpMeter").style.width = "15%";
+      document.getElementById("msrpLog").textContent = "「約3万円が5千円！？」と飛びつきたくなりますが、販売実績を調べてみましょう。";
+    }
+    function actHonestMsrp() {
+      document.getElementById("honestMsrpMeter").style.width = "100%";
+      document.getElementById("honestMsrpLog").textContent = "✅ 実売実績のある3プラン比較で、納得して竹（5,980円）を選べました！";
+    }
+
+    showDemo("plain", document.getElementById("demoBtnPlain"));
   </script>
   <script src="jns-demo-common.js" defer></script>
 </body>

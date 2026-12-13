@@ -55,49 +55,79 @@
     <div class="lead">レビュー・人気No.1・数量限定・FOMO（Fear of Missing Out：取り残される不安） の心理メカニズムとステマ規制・倫理</div>
   </header>
 
-  <!-- Demo 1: Hotel Towel Experiment -->
+  <!-- Demo: 3-Tab Social Proof, Fake Urgency Trap & Honest Scarcity -->
   <section class="demo-sec">
-    <div class="badge">Interactive Demo 01｜チャルディーニのホテル実験</div>
-    <div class="sim-title">「誰の行動か」で変わる社会的証明のインパクト</div>
-    <div class="tabs">
-      <button class="tab-btn active" id="t1" onclick="setTowel(1)">① 環境保護のお願い（標準）</button>
-      <button class="tab-btn" id="t2" onclick="setTowel(2)">② ホテル全体の75%（一般的規範）</button>
-      <button class="tab-btn" id="t3" onclick="setTowel(3)">③ この部屋の75%（類似性の高い規範）</button>
-    </div>
-    <div class="demo-grid">
-      <div class="card-preview">
-        <div style="font-weight:800; color:var(--amber); margin-bottom:8px;">🏨 客室バスルームの案内カード</div>
-        <p id="towelMsg" style="font-size:1.05rem; font-weight:700; color:#1e293b;">
-          「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」
-        </p>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="towelRate" style="color:var(--muted);">35.1%</div>
-        <div style="font-size:0.85rem; color:var(--muted);">実際のタオル再利用率（出典：Goldstein, Cialdini, &amp; Griskevicius, 2008, <em>Journal of Consumer Research</em>）</div>
-        <p id="towelNote" style="font-size:0.82rem; color:#475569; margin-top:8px;">正論の「環境保護」だけでは約35%にとどまります。</p>
-      </div>
-    </div>
-  </section>
+    <div class="badge">Interactive Demo｜社会的証明・偽緊急性トラップ・誠実表示（3タブ切替）</div>
+    <div class="sim-title">「誰の行動か」の心理と、偽カウントダウンを見抜く目を体験しよう</div>
 
-  <!-- Demo 2: Fake Urgency vs Honest Scarcity -->
-  <section class="demo-sec">
-    <div class="badge">Interactive Demo 02｜希少性UI（User Interface：ユーザーインターフェース／操作画面）の比較</div>
-    <div class="sim-title">偽の緊急性（ダークパターン） vs 誠実な希少性デザイン</div>
-    <div class="tabs">
-      <button class="tab-btn active" id="s1" onclick="setScarcity('fake')">❌ 偽の緊急性（煽りUI）</button>
-      <button class="tab-btn" id="s2" onclick="setScarcity('honest')">✅ 誠実な希少性（根拠明示UI）</button>
+    <div class="jns-demo-tabs" role="tablist">
+      <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① ホテルタオル実験（SVG）</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 30秒「偽タイマー」裏側暴き</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NGステマ vs 誠実表示UI</button>
     </div>
-    <div class="demo-grid">
-      <div class="card-preview" id="scarcityPreview">
-        <div style="color:var(--red); font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div>
-        <div style="font-size:0.85rem; color:#9f1239; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div>
-        <div style="background:var(--red); color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>
+
+    <!-- Tab 1: Hotel Towel Experiment + SVG -->
+    <div class="jns-demo-panel active" id="tabPanel1">
+      <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">まず直感で選ぼう：宿泊客が最もタオルを再利用した案内カードはどれ？（選ぶまで結果は隠れます）</div>
+      <div class="jns-demo-choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)">
+          <strong>① 環境保護のお願い</strong>
+          <span>「水と電力を守りましょう」</span>
+        </button>
+        <button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)">
+          <strong>② ホテル全体の75%</strong>
+          <span>「宿泊客の75%が再利用」</span>
+        </button>
+        <button type="button" class="jns-demo-choice" id="t3" onclick="pickTowel(3, this)">
+          <strong>③ この部屋の75%</strong>
+          <span>「この部屋に泊まった人の75%」</span>
+        </button>
       </div>
-      <div class="stat-box">
-        <div id="scarcityVerdict" style="font-size:1.3rem; font-weight:900; color:var(--red); margin-bottom:8px;">❌ 信頼低下・法令違反リスク</div>
-        <p id="scarcityDesc" style="font-size:0.85rem; color:#475569;">
-          リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。
-        </p>
+      <div class="jns-demo-reveal" id="towelReveal">
+        <div id="towelVerdict" style="font-size:1.1rem; font-weight:900; color:var(--green); margin-bottom:4px;"></div>
+        <p id="towelNote" style="font-size:0.84rem; color:#475569; margin-bottom:8px;"></p>
+        <div class="jns-demo-svg-wrap" style="margin:0;">
+          <svg id="towelSvg" viewBox="0 0 420 120" aria-label="ホテルタオル実験の再利用率比較"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: 30s Fake Countdown & Fake Viewers Reveal -->
+    <div class="jns-demo-panel" id="tabPanel2">
+      <div style="font-weight:700; font-size:0.95rem; color:#0f2547;">「今すぐ買わないと終了！」と焦らせる販売画面。再読み込みして裏側を確かめよう：</div>
+      <div style="background:#fff1f2; border:1.5px solid #fda4af; border-radius:10px; padding:16px; margin-top:10px;">
+        <div style="color:#dc2626; font-weight:800; font-size:1rem;">🔥 今すぐ申込！残り <span id="fakeTimer">00:59</span> で終了！</div>
+        <div style="font-size:0.88rem; color:#9f1239; margin:6px 0;">👀 現在 <strong id="fakeViewers">47</strong>人 がこのページを見ています！残りわずか！</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="jns-demo-btn is-ng" onclick="reloadFakeTimer()">🔄 ページを再読み込みしてみる</button>
+          <button type="button" class="jns-demo-btn is-primary" onclick="exposeFakeTimer()">🕵️ 裏側を暴く（種明かし）</button>
+        </div>
+        <div class="jns-demo-feedback" id="fakeTimerLog">「あと59秒しかない！」と焦りますが、再読み込みボタンを押すと…？</div>
+      </div>
+    </div>
+
+    <!-- Tab 3: NG Stealth Marketing vs Honest Social Proof -->
+    <div class="jns-demo-panel" id="tabPanel3">
+      <div style="font-weight:700; font-size:0.95rem;">「ステマ・根拠なし希少性（NG）」と「#PR明記・実在庫連動（誠実）」を比較しよう：</div>
+      <div class="jns-demo-compare">
+        <div class="jns-demo-uibox is-ng">
+          <h3><span>❌ NG：PR隠し＆星5.0満点のみ</span><span class="jns-demo-pill" id="scNgBadge">不信リスク</span></h3>
+          <div style="font-size:0.85rem; color:#881337;">「一般の購入者」を装ったPR投稿＋低評価削除で★5.0のみ掲載。</div>
+          <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="scNgMeter" style="width:25%;"></div></div>
+          <div class="jns-demo-feedback" id="scNgLog">「みんな大絶賛！」に見えますが、ステマ規制（景表法）違反のリスクがあります。</div>
+          <button type="button" class="jns-demo-btn is-ng" onclick="checkScNg()">🔍 投稿の依頼元を確認する</button>
+        </div>
+
+        <div class="jns-demo-uibox is-good">
+          <h3><span>✅ 誠実：#PR明記＋実在庫連動</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+          <div style="font-size:0.85rem; color:#0f2547;">
+            ・冒頭に「<b>#PR</b>（提供：〇〇社）」を明記<br>
+            ・<b>★4.4</b>（良い点＋正直な注意点も公開）<br>
+            ・<b>定員20名（残り4席）</b>：個別添削のため限定
+          </div>
+          <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="scOkMeter" style="width:100%;"></div></div>
+          <div class="jns-demo-feedback" id="scOkLog">理由と事実に基づく希少性と透明な口コミは、長期的なブランド信頼を高めます。</div>
+        </div>
       </div>
     </div>
   </section>
@@ -182,40 +212,55 @@
 </div>
 
 <script>
-function setTowel(n) {
-  ['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active', i+1===n));
-  const msg = document.getElementById('towelMsg');
-  const rate = document.getElementById('towelRate');
-  const note = document.getElementById('towelNote');
-  if(n===1){
-    msg.innerText = '「環境保護にご協力ください。タオルを再利用することで、大切な水と電力を守ることができます。」';
-    rate.innerText = '35.1%'; rate.style.color = '#475569';
-    note.innerText = '正論の「環境保護」だけでは約35%にとどまります。';
-  } else if(n===2){
-    msg.innerText = '「このホテルに宿泊されたお客様の75%が、滞在中にタオルを再利用されています。」';
-    rate.innerText = '44.1%'; rate.style.color = '#0284c7';
-    note.innerText = '他者の行動（記述的規範）を示すだけで +9% 上昇します。';
-  } else {
-    msg.innerText = '「このお部屋（305号室）に以前宿泊されたお客様の75%が、タオルを再利用されています。」';
-    rate.innerText = '49.3%'; rate.style.color = '#059669';
-    note.innerText = '自分と状況・属性が近い他者を示すと最も強力な社会的証明になります！';
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
   }
 }
-function setScarcity(mode) {
-  document.getElementById('s1').classList.toggle('active', mode==='fake');
-  document.getElementById('s2').classList.toggle('active', mode==='honest');
-  const p = document.getElementById('scarcityPreview');
-  const v = document.getElementById('scarcityVerdict');
-  const d = document.getElementById('scarcityDesc');
-  if(mode==='fake'){
-    p.innerHTML = '<div style="color:#dc2626; font-weight:800; font-size:0.95rem;">🔥 今すぐ申込！残り 14分59秒 で終了！</div><div style="font-size:0.85rem; color:#9f1239; margin:6px 0;">👀 現在 47人 がこのページを見ています！残りわずか！</div><div style="background:#dc2626; color:#fff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">今すぐ申し込む（急げ！）</div>';
-    v.innerText = '❌ 信頼低下・法令違反リスク'; v.style.color = '#dc2626';
-    d.innerText = 'リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。';
+
+function pickTowel(n, btn) {
+  ["t1", "t2", "t3"].forEach(function (id) { document.getElementById(id).classList.remove("is-selected"); });
+  if (btn) btn.classList.add("is-selected");
+  document.getElementById("towelReveal").classList.add("is-open");
+  var v = document.getElementById("towelVerdict");
+  var note = document.getElementById("towelNote");
+  if (n === 3) {
+    v.textContent = "✅ 正解！③「この部屋の75%」が最も高い 49.3%！";
+    v.style.color = "#059669";
   } else {
-    p.innerHTML = '<div style="color:#059669; font-weight:800; font-size:0.95rem;">📅 12/15（日）開催｜定員20名（残り4席）</div><div style="font-size:0.85rem; color:#475569; margin:6px 0;">※講師が全員の作品を個別添削するため20名限定です（次回開催：1月下旬予定）</div><div style="background:#059669; color:#ffffff; text-align:center; padding:8px; border-radius:6px; font-weight:800; margin-top:8px;">残席を確認して申し込む</div>';
-    v.innerText = '✅ 納得感と高い申込率を両立'; v.style.color = '#059669';
-    d.innerText = '「なぜ限定なのか（個別添削）」という誠実な理由と実在庫（残り4席）を示すことで、焦らせずに自然な行動を促せます。';
+    v.textContent = "💡 実は ③「この部屋の75%（49.3%）」が最も高い結果でした！";
+    v.style.color = "#0284c7";
   }
+  note.textContent = "自分と状況・属性が近い他者（同じ部屋に泊まった人）を示すと、最も強力な社会的証明になります（出典：Goldstein, Cialdini, & Griskevicius, 2008, Journal of Consumer Research）。";
+  document.getElementById("towelSvg").innerHTML =
+    '<text x="10" y="28" font-size="11" font-weight="700" fill="#475569">① 環境保護</text>' +
+    '<rect x="125" y="15" width="140" height="18" rx="4" fill="#94a3b8"/>' +
+    '<text x="272" y="28" font-size="11" font-weight="700" fill="#475569">35.1%</text>' +
+    '<text x="10" y="62" font-size="11" font-weight="700" fill="#0284c7">② ホテル全体</text>' +
+    '<rect x="125" y="49" width="176" height="18" rx="4" fill="#0284c7"/>' +
+    '<text x="308" y="62" font-size="11" font-weight="700" fill="#0284c7">44.1%</text>' +
+    '<text x="10" y="96" font-size="11" font-weight="700" fill="#059669">③ この部屋</text>' +
+    '<rect x="125" y="83" width="198" height="18" rx="4" fill="#059669"/>' +
+    '<text x="330" y="96" font-size="11" font-weight="700" fill="#059669">49.3%（最高）</text>';
+}
+
+var fakeReloads = 0;
+function reloadFakeTimer() {
+  fakeReloads++;
+  document.getElementById("fakeTimer").textContent = "00:59";
+  var rnd = 38 + Math.floor(Math.random() * 25);
+  document.getElementById("fakeViewers").textContent = rnd;
+  document.getElementById("fakeTimerLog").textContent = "再読み込み " + fakeReloads + "回目：何度開いても「残り00:59」に戻り、閲覧数もランダム（" + rnd + "人）に変わっています！";
+}
+function exposeFakeTimer() {
+  document.getElementById("fakeTimerLog").innerHTML = "<b>🕵️ ダークパターン（偽の緊急性）発覚！</b> リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。";
+}
+
+function checkScNg() {
+  document.getElementById("scNgBadge").textContent = "ステマ規制違反";
+  document.getElementById("scNgMeter").style.width = "100%";
+  document.getElementById("scNgLog").textContent = "⚠️ 企業から報酬を受け取っていたのに「PR」を隠していました！2023年10月施行のステマ規制（景表法）違反です。";
 }
 </script>
   <script src="jns-demo-common.js" defer></script>

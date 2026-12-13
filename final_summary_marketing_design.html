@@ -86,75 +86,111 @@
       <p>第13回 最終評価テスト（150問バンクから50問を出題・90分）に向けて、「どこで顧客が止まるか」の逆引きと、理論・現象の組み合わせチェックをここで完成させよう！</p>
     </div>
 
-    <!-- 1. 場面別逆引き -->
     <div class="card">
-      <h2>1. 顧客が止まっている場面から逆引き（3軸マッチング）</h2>
-      <p class="sub-lead">課題の場面を選ぶと、相性のよい「主要12理論 × 10大現象 × デジマ6領域」と Before→After 案・法規NG例が表示されます。</p>
-      <div class="btn-grid">
-        <button type="button" class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
-        <button type="button" class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
-        <button type="button" class="scene-btn" onclick="pick(2, this)"><b>③ 初回登録・決済で止まる</b><span>面倒・失敗が怖くてボタンを押せない</span></button>
-        <button type="button" class="scene-btn" onclick="pick(3, this)"><b>④ トライアル後に解約される</b><span>無料から有料へ移ってもらえない</span></button>
-        <button type="button" class="scene-btn" onclick="pick(4, this)"><b>⑤ 待ち時間・体験で星1レビュー</b><span>リピートや口コミにつながらない</span></button>
-        <button type="button" class="scene-btn" onclick="pick(5, this)"><b>⑥ キャンペーンが拡散されない</b><span>応募されない・どうせ当たらない</span></button>
-      </div>
-      <div class="out-box" id="outBox"></div>
-    </div>
-
-    <!-- 2. 実務UI設計＆テスト事例問題 組み合わせシミュレーター -->
-    <div class="card">
-      <h2>2. 実務UI設計＆テスト事例問題 組み合わせシミュレーター</h2>
-      <p class="sub-lead">事例問題や実務設計の基本形（<strong>主要理論＋10大現象から計2つ以上</strong> ＋ <strong>デジタルマーケ6領域の実装視点</strong>）を満たしているか試せます。</p>
-
-      <div class="sim-status" id="simStatus">
-        <span id="simStatusText">理論・現象をあと2つ選んでみましょう（デジマ6領域は推奨・加点）</span>
-        <button type="button" class="reset-btn" onclick="resetSim()">選択をリセット</button>
+      <h2>第13回 総まとめ・50問テスト対策ツール（5タブ切替）</h2>
+      <div class="jns-demo-tabs" role="tablist">
+        <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 4段重ねマップ＆場面逆引き</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 理論×現象×デジマ組合せ</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG/誠実UI 見抜き演習(5問)</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn4" onclick="switchTab(4)">④ 練習3ケース着眼点</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn5" onclick="switchTab(5)">⑤ 倫理4基準チェッカー</button>
       </div>
 
-      <div class="sim-group">
-        <div class="sim-group-title">📘 主要12理論（第1〜12回）</div>
-        <div class="chip-wrap" id="thChips"></div>
+      <!-- Tab 1: 4-Layer Map SVG + Scene Reverse Lookup -->
+      <div class="jns-demo-panel active" id="tabPanel1">
+        <h3 style="font-size:1.05rem; color:#0f2547; margin-bottom:6px;">🏛️ インタラクティブ「4段重ねの土台マップ」（各層をタップして復習）</h3>
+        <div class="jns-demo-svg-wrap" style="margin-top:6px;">
+          <svg id="layerMapSvg" viewBox="0 0 460 220" aria-label="行動経済学4段重ねの土台マップ">
+            <rect x="20" y="10" width="420" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(4)"/>
+            <text x="230" y="33" font-size="13" font-weight="800" fill="#1e3a8a" text-anchor="middle" style="pointer-events:none;">第4層：ナッジ・社会的証明・希少性（第11〜12回）</text>
+            <rect x="20" y="52" width="420" height="36" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(3)"/>
+            <text x="230" y="75" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle" style="pointer-events:none;">第3層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）</text>
+            <rect x="20" y="94" width="420" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(2)"/>
+            <text x="230" y="117" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle" style="pointer-events:none;">第2層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）</text>
+            <rect x="20" y="136" width="420" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(1)"/>
+            <text x="230" y="159" font-size="13" font-weight="800" fill="#9f1239" text-anchor="middle" style="pointer-events:none;">第1層：人間の認知基盤 System 1 / System 2（第7回）</text>
+            <rect x="20" y="178" width="420" height="34" rx="8" fill="#0f2547" style="cursor:pointer;" onclick="pickLayer(0)"/>
+            <text x="230" y="199" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none;">土台（舞台）：情報ネットワーク社会の3大構造（第1回）</text>
+          </svg>
+        </div>
+        <div class="jns-demo-feedback" id="layerDetailBox" style="margin-bottom:16px;">上のマップの層をクリックすると、各層の狙いと該当回のデモリンクが表示されます。</div>
+
+        <h3 style="font-size:1.05rem; color:#0f2547; margin-bottom:6px;">🔍 顧客が止まっている場面から逆引き（3軸マッチング）</h3>
+        <div class="btn-grid">
+          <button type="button" class="scene-btn active" onclick="pick(0, this)"><b>① 広告・集客で素通りされる</b><span>クリックされない・自分ごと化されない</span></button>
+          <button type="button" class="scene-btn" onclick="pick(1, this)"><b>② 料金表・比較で迷って離脱</b><span>プランが多くて決められない</span></button>
+          <button type="button" class="scene-btn" onclick="pick(2, this)"><b>③ 初回登録・決済で止まる</b><span>面倒・失敗が怖くてボタンを押せない</span></button>
+          <button type="button" class="scene-btn" onclick="pick(3, this)"><b>④ トライアル後に解約される</b><span>無料から有料へ移ってもらえない</span></button>
+          <button type="button" class="scene-btn" onclick="pick(4, this)"><b>⑤ 待ち時間・体験で星1レビュー</b><span>リピートや口コミにつながらない</span></button>
+          <button type="button" class="scene-btn" onclick="pick(5, this)"><b>⑥ キャンペーンが拡散されない</b><span>応募されない・どうせ当たらない</span></button>
+        </div>
+        <div class="out-box" id="outBox"></div>
       </div>
 
-      <div class="sim-group">
-        <div class="sim-group-title">🔥 10大マーケティング現象</div>
-        <div class="chip-wrap" id="phChips"></div>
+      <!-- Tab 2: Combination Simulator -->
+      <div class="jns-demo-panel" id="tabPanel2">
+        <p class="sub-lead">事例問題や実務設計の基本形（<strong>主要理論＋10大現象から計2つ以上</strong> ＋ <strong>デジタルマーケ6領域の実装視点</strong>）を満たしているか試せます。</p>
+        <div class="sim-status" id="simStatus">
+          <span id="simStatusText">理論・現象をあと2つ選んでみましょう（デジマ6領域も重要視点）</span>
+          <button type="button" class="reset-btn" onclick="resetSim()">選択をリセット</button>
+        </div>
+        <div class="sim-group">
+          <div class="sim-group-title">📘 主要12理論（第1〜12回）</div>
+          <div class="chip-wrap" id="thChips"></div>
+        </div>
+        <div class="sim-group">
+          <div class="sim-group-title">🔥 10大マーケティング現象</div>
+          <div class="chip-wrap" id="phChips"></div>
+        </div>
+        <div class="sim-group">
+          <div class="sim-group-title">💻 デジタルマーケティング6領域（実装視点）</div>
+          <div class="chip-wrap" id="dgChips"></div>
+        </div>
+        <div class="memo-box" id="simMemo">
+          <strong>📝 実務UI設計・テスト整理メモ：</strong>
+          <p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに「定義・狙い・KPI（Key Performance Indicator：重要業績評価指標）視点・復習リンク」がまとまります。</p>
+        </div>
       </div>
 
-      <div class="sim-group">
-        <div class="sim-group-title">💻 デジタルマーケティング6領域（推奨・加点）</div>
-        <div class="chip-wrap" id="dgChips"></div>
+      <!-- Tab 3: 5-Question NG/Honest UI Drill -->
+      <div class="jns-demo-panel" id="tabPanel3">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:1rem; color:#0f2547;">🎯 50問テスト直前：NGダークパターン見抜きミニ演習（全5問）</strong>
+          <span class="jns-demo-pill is-info" id="drillScorePill">0 / 5 問回答</span>
+        </div>
+        <div id="drillBox" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px;">
+          <div id="drillQ" style="font-weight:800; font-size:0.96rem; color:#0f2547; margin-bottom:10px;"></div>
+          <div class="jns-demo-choice-grid" id="drillChoices"></div>
+          <div class="jns-demo-reveal" id="drillRev"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="jns-demo-btn is-primary" id="drillNextBtn" onclick="nextDrill()" style="display:none;">次の問題へ →</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetDrill()">最初からやり直す</button>
+          </div>
+        </div>
       </div>
 
-      <div class="memo-box" id="simMemo">
-        <strong>📝 実務UI設計・テスト整理メモ：</strong>
-        <p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに「定義・狙い・KPI（Key Performance Indicator：重要業績評価指標）視点・復習リンク」がまとまります。</p>
+      <!-- Tab 4: 3 Case Hints -->
+      <div class="jns-demo-panel" id="tabPanel4">
+        <p class="sub-lead">第13回テストの事例問題や実務設計の練習として、下の3ケースそれぞれで「何に気づけばよいか」の問いで整理しましょう。</p>
+        <div class="case-tabs">
+          <button type="button" class="case-tab active" onclick="pickCase(0, this)"><b>ケース①：大学学食アプリ</b><span>昼休み20分待ち・メニュー多すぎ離脱</span></button>
+          <button type="button" class="case-tab" onclick="pickCase(1, this)"><b>ケース②：アパレルEC決済</b><span>サイズ不安・送料サプライズによるカゴ落ち</span></button>
+          <button type="button" class="case-tab" onclick="pickCase(2, this)"><b>ケース③：学習サブスクLP</b><span>登録面倒・継続不安・解約不信</span></button>
+        </div>
+        <div id="caseHintBox"></div>
       </div>
-    </div>
 
-    <!-- 3. 実務UI改善・練習3ケース 着眼点ヒント -->
-    <div class="card">
-      <h2>3. 実務UI改善・練習3ケース「考える着眼点ヒント」（答えではなく問い）</h2>
-      <p class="sub-lead">第13回テストの事例問題や実務設計の練習として、下の3ケースそれぞれで「何に気づけばよいか」の問いで整理しましょう。</p>
-      <div class="case-tabs">
-        <button type="button" class="case-tab active" onclick="pickCase(0, this)"><b>ケース①：大学学食アプリ</b><span>昼休み20分待ち・メニュー多すぎ離脱</span></button>
-        <button type="button" class="case-tab" onclick="pickCase(1, this)"><b>ケース②：アパレルEC決済</b><span>サイズ不安・送料サプライズによるカゴ落ち</span></button>
-        <button type="button" class="case-tab" onclick="pickCase(2, this)"><b>ケース③：学習サブスクLP</b><span>登録面倒・継続不安・解約不信</span></button>
+      <!-- Tab 5: Ethics 4 Criteria Checker -->
+      <div class="jns-demo-panel" id="tabPanel5">
+        <p class="sub-lead">※OECD（Organisation for Economic Co-operation and Development：経済協力開発機構）のダークパターン報告書（2022）を参考に、本授業で4項目に整理した基準です。テストの事例問題や実務設計で減点されないため、4項目すべてを満たしているか点検しましょう。</p>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性（景表法・ステマ規制）</b><br><span style="font-size:12.5px; color:#475569;">在庫・期限・実績・比較価格はすべて事実に基づき、PR（Public Relations：広報・広告表記）表記も明記</span></div></label>
+          <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>② 透明性（特商法・UI明瞭性）</b><br><span style="font-size:12.5px; color:#475569;">税込総額・更新日・対象外条件が申込前に一目で分かる</span></div></label>
+          <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>③ 退出可能性（ローチモーテル禁止）</b><br><span style="font-size:12.5px; color:#475569;">解約・オプション解除が申込と同じチャネル（Web等）で簡単</span></div></label>
+          <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>④ 顧客利益＆AI（Artificial Intelligence：人工知能）著作権</b><br><span style="font-size:12.5px; color:#475569;">「事実を全部出しても成り立つ」顧客本位設計・生成AI素材も権利確認済み</span></div></label>
+        </div>
+        <div class="eth-res" id="ethRes" style="background:#e2e8f0; color:#1e293b;">4つすべてにチェックが入る誠実な設計に仕上げましょう！</div>
       </div>
-      <div id="caseHintBox"></div>
-    </div>
-
-    <!-- 4. 倫理4基準＋法規チェッカー -->
-    <div class="card">
-      <h2>4. 授業整理・倫理4基準（OECD報告書2022参考）＋ 法規セルフチェッカー</h2>
-      <p class="sub-lead">※OECD（Organisation for Economic Co-operation and Development：経済協力開発機構）のダークパターン報告書（2022）を参考に、本授業で4項目に整理した基準です。テストの事例問題や実務設計で減点されないため、4項目すべてを満たしているか点検しましょう。</p>
-      <div class="chk-list">
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>① 事実性（景表法・ステマ規制）</b><br><span style="font-size:12.5px; color:#475569;">在庫・期限・実績・比較価格はすべて事実に基づき、PR（Public Relations：広報・広告表記）表記も明記</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>② 透明性（特商法・UI明瞭性）</b><br><span style="font-size:12.5px; color:#475569;">税込総額・更新日・対象外条件が申込前に一目で分かる</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>③ 退出可能性（ローチモーテル禁止）</b><br><span style="font-size:12.5px; color:#475569;">解約・オプション解除が申込と同じチャネル（Web等）で簡単</span></div></label>
-        <label class="chk-item"><input type="checkbox" onchange="checkEth()" /><div><b>④ 顧客利益＆AI（Artificial Intelligence：人工知能）著作権</b><br><span style="font-size:12.5px; color:#475569;">「事実を全部出しても成り立つ」顧客本位設計・生成AI素材も権利確認済み</span></div></label>
-      </div>
-      <div class="eth-res" id="ethRes" style="background:#e2e8f0; color:#1e293b;">4つすべてにチェックが入る誠実な設計に仕上げましょう！</div>
     </div>
   </div>
 
@@ -326,19 +362,19 @@
       statusBox.classList.toggle("is-ready", ready);
 
       if (ready && dgCount >= 1) {
-        statusText.textContent = "🌟 枠②の準備バッチリ！（必須の理論・現象 " + thPhCount + "個 ＋ 推奨・加点のデジマ " + dgCount + "個を選択中）";
+        statusText.textContent = "🌟 設計メモの準備バッチリ！（理論・現象 " + thPhCount + "個 ＋ デジマ " + dgCount + "個を選択中）";
       } else if (ready) {
-        statusText.textContent = "✅ 必須条件クリア！（理論・現象 " + thPhCount + "個を選択中。さらにデジマ6領域を1つ以上選ぶと加点視点も揃います）";
+        statusText.textContent = "✅ 基本条件クリア！（理論・現象 " + thPhCount + "個を選択中。さらにデジマ6領域を1つ以上選ぶと実装視点も揃います）";
       } else {
         const needTp = Math.max(0, 2 - thPhCount);
-        statusText.textContent = "選択中（理論・現象 " + thPhCount + " / 2以上）→ 理論・現象をあと" + needTp + "つ選ぼう（デジマ6領域は推奨・加点）";
+        statusText.textContent = "選択中（理論・現象 " + thPhCount + " / 2以上）→ 理論・現象をあと" + needTp + "つ選ぼう（デジマ6領域も重要視点）";
       }
 
       const memoBox = document.getElementById("simMemo");
       if (items.length === 0) {
-        memoBox.innerHTML = '<strong>📝 企画書ドラフト整理メモ：</strong><p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに企画書へそのまま書ける「定義・狙い・KPI視点・復習リンク」がまとまります。</p>';
+        memoBox.innerHTML = '<strong>📝 実務UI設計・テスト整理メモ：</strong><p style="font-size:13.5px; color:#475569; margin-top:4px;">上のチップをクリックすると、ここに「定義・狙い・KPI視点・復習リンク」がまとまります。</p>';
       } else {
-        memoBox.innerHTML = '<div class="memo-head"><strong>📝 企画書ドラフト整理メモ（選択中の ' + items.length + ' 要素）：</strong><button type="button" class="copy-btn" id="copyMemoBtn" onclick="copyMemo()">📋 自習メモをコピー</button></div><ul class="memo-list">' +
+        memoBox.innerHTML = '<div class="memo-head"><strong>📝 実務UI設計・テスト整理メモ（選択中の ' + items.length + ' 要素）：</strong><button type="button" class="copy-btn" onclick="copyMemo(this)">📋 自習メモをコピー</button></div><ul class="memo-list">' +
           items.map(function (x) {
             return '<li class="memo-item"><b>[' + x.badge + '] ' + x.item.name + '</b>：' + x.item.desc + '<a href="' + x.item.url + '">体験デモで確認 →</a></li>';
           }).join("") +
@@ -347,13 +383,12 @@
       window._jnsCurrentMemoItems = items;
     }
 
-    function copyMemo() {
+    function copyMemo(btn) {
       const items = window._jnsCurrentMemoItems || [];
       if (!items.length) return;
-      const text = "【JNS 第13回企画書 枠②自習メモ】\n" + items.map(function (x) {
+      const text = "【JNS 第13回テスト対策 自習メモ】\n" + items.map(function (x) {
         return "- [" + x.badge + "] " + x.item.name + "：" + x.item.desc;
       }).join("\n");
-      const btn = document.getElementById("copyMemoBtn");
       function markCopied() {
         if (!btn) return;
         btn.classList.add("is-copied");
@@ -409,10 +444,10 @@
       const h = CASE_HINTS[idx];
       document.getElementById("caseHintBox").innerHTML =
         '<div class="hint-grid">' +
-          '<div class="hint-box"><b>🔍 枠① ボトルネックを掘る問い</b>' + h.q1 + '</div>' +
-          '<div class="hint-box"><b>🧠 枠② 理論・現象を結びつける視点</b>' + h.q2 + '</div>' +
-          '<div class="hint-box"><b>🎨 枠③ Before→After UIで描く要素</b>' + h.q3 + '</div>' +
-          '<div class="hint-box"><b>🛡️ 枠④ 倫理4基準で見落としやすい罠</b>' + h.q4 + '</div>' +
+          '<div class="hint-box"><b>🔍 観点① ボトルネックを掘る問い</b>' + h.q1 + '</div>' +
+          '<div class="hint-box"><b>🧠 観点② 理論・現象を結びつける視点</b>' + h.q2 + '</div>' +
+          '<div class="hint-box"><b>🎨 観点③ Before→After UIで描く要素</b>' + h.q3 + '</div>' +
+          '<div class="hint-box"><b>🛡️ 観点④ 倫理4基準で見落としやすい罠</b>' + h.q4 + '</div>' +
         '</div>';
     }
     pickCase(0, document.querySelector(".case-tab.active"));
@@ -438,6 +473,74 @@
         box.textContent = "現在 " + cnt + " / 4 項目クリア：残りの基準も確認してダークパターンをゼロにしよう！";
       }
     }
+    function switchTab(n) {
+      for (var i = 1; i <= 5; i++) {
+        document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+        document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+      }
+    }
+
+    var LAYERS = [
+      { title: "土台（舞台）：情報ネットワーク社会の3大構造（第1回）", desc: "ネットワーク効果・アテンションエコノミー・フリーミアム／サブスクが、すべての行動経済学が動く舞台です。", url: "network_society_marketing_design.html" },
+      { title: "第1層：人間の認知基盤 System 1 / System 2（第7回）", desc: "直感で速く動く System 1 と、熟慮する System 2 の切り替えが判断の出発点です。", url: "heuristics_choice_marketing_design.html" },
+      { title: "第2層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）", desc: "選択肢の絞り方、記憶のピークとエンド、言葉の切り口、最初の基準数字（アンカー）を設計します。", url: "peak_end_marketing_design.html" },
+      { title: "第3層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）", desc: "参照点・損失回避（約2倍）・感応度逓減・確率の歪み・心の財布・先延ばし心理を扱います。", url: "loss_aversion_marketing_design.html" },
+      { title: "第4層：ナッジ・社会的証明・希少性（第11〜12回）", desc: "初期設定（デフォルト）や他者の行動・限定性を、倫理4基準を守って誠実に実装します。", url: "default_effect_marketing_design.html" }
+    ];
+    function pickLayer(idx) {
+      var l = LAYERS[idx];
+      var box = document.getElementById("layerDetailBox");
+      box.innerHTML = "<b>" + l.title + "</b><br>" + l.desc + " ";
+      var a = document.createElement("a");
+      a.setAttribute("href", l.url);
+      a.style.color = "#1d4ed8";
+      a.style.fontWeight = "700";
+      a.textContent = "該当回のデモを開く →";
+      box.appendChild(a);
+    }
+
+    var DRILLS = [
+      { q: "Q1. 実売実績が0件の「通常価格 29,800円 → 今だけ 4,980円」は、どの問題に該当する？", a: "景表法違反（有利誤認）・アンカリング悪用", b: "誠実な松竹梅アンカー設計", ans: "A", exp: "販売実績のない架空の元値を使った二重価格は、景品表示法（有利誤認）違反のダークパターンです。" },
+      { q: "Q2. Webで1分で申し込めるのに、解約だけは平日昼の電話限定にする設計は？", a: "ローチモーテル（退出可能性違反）", b: "オプトイン方式のスマートデフォルト", ans: "A", exp: "解約を意図的に困難にするUIはローチモーテルと呼ばれ、倫理4基準の「退出可能性」に反します。" },
+      { q: "Q3. 購入確認画面で有料延長保証に最初からチェックが入っている設計は？", a: "スニーキング（事前チェック済みボックス）", b: "快楽編集の利得分割", ans: "A", exp: "気づかないうちに有料オプションを追加するスニーキングは、デフォルト効果の悪用です。" },
+      { q: "Q4. ページを再読み込みするたびに「残り00:59」に戻るタイマーは？", a: "偽の緊急性（事実性違反）", b: "誠実な希少性デザイン", ans: "A", exp: "実在庫や実期限に基づかない偽カウントダウンは、倫理4基準の「事実性」に反します。" },
+      { q: "Q5. 企業から報酬を受け取って投稿しているのに「#PR」等を隠す行為は？", a: "ステマ規制違反（ウィンザー効果の悪用）", b: "透明性の高い社会的証明", ans: "A", exp: "広告であることを隠すステルスマーケティングは、日本では景品表示法違反（不当表示）です。" }
+    ];
+    var drillIdx = 0, drillScore = 0, drillAnswered = false;
+    function renderDrill() {
+      var d = DRILLS[drillIdx];
+      document.getElementById("drillQ").textContent = d.q;
+      document.getElementById("drillRev").classList.remove("is-open");
+      document.getElementById("drillNextBtn").style.display = "none";
+      drillAnswered = false;
+      document.getElementById("drillChoices").innerHTML =
+        '<button type="button" class="jns-demo-choice" onclick="answerDrill(\'A\', this)"><strong>A：' + d.a + '</strong></button>' +
+        '<button type="button" class="jns-demo-choice" onclick="answerDrill(\'B\', this)"><strong>B：' + d.b + '</strong></button>';
+    }
+    function answerDrill(choice, btn) {
+      if (drillAnswered) return;
+      drillAnswered = true;
+      if (btn) btn.classList.add("is-selected");
+      var d = DRILLS[drillIdx];
+      var ok = (choice === d.ans);
+      if (ok) drillScore++;
+      document.getElementById("drillScorePill").textContent = (drillIdx + 1) + " / " + DRILLS.length + " 問回答（正解 " + drillScore + "）";
+      var rev = document.getElementById("drillRev");
+      rev.classList.add("is-open");
+      rev.innerHTML = (ok ? "<b>✅ 正解！</b> " : "<b>❌ 不正解：</b> 正解は " + d.ans + " です。") + d.exp;
+      if (drillIdx < DRILLS.length - 1) {
+        document.getElementById("drillNextBtn").style.display = "inline-block";
+      }
+    }
+    function nextDrill() {
+      if (drillIdx < DRILLS.length - 1) { drillIdx++; renderDrill(); }
+    }
+    function resetDrill() {
+      drillIdx = 0; drillScore = 0;
+      document.getElementById("drillScorePill").textContent = "0 / 5 問回答";
+      renderDrill();
+    }
+    renderDrill();
   </script>
   <script src="jns-demo-common.js" defer></script>
 </body>

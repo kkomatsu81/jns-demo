@@ -19,21 +19,8 @@
 
   .demo-sec { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
   .badge { color: var(--teal); font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
-  .sim-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: #0f2547; }
-  .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab-btn { padding: 9px 16px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: #e2e8f0; color: #1e293b; transition: 0.2s; }
-  .tab-btn.active { background: var(--teal); color: #ffffff; }
-
-  .demo-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+  .sim-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; color: #0f2547; }
   .card-preview { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 18px; }
-  .stat-box { text-align: center; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 20px; }
-  .big-val { font-size: 2.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
-  .info { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
-  .info h3 { font-size: 1.15rem; margin-bottom: 10px; color: #0f2547; }
-  .info li { font-size: 0.92rem; color: #1e293b; margin-bottom: 6px; }
-  .info ul { padding-left: 18px; }
 
   .table-box { background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; }
@@ -52,51 +39,85 @@
     <div class="lead">同じ事実・同じ価値を「どう切り取って見せるか」で意思決定を設計する</div>
   </header>
 
-  <!-- Demo 1: Attribute Framing -->
   <section class="demo-sec">
-    <div class="badge">Interactive Demo 01｜属性フレーム（ポジティブ vs ネガティブ）</div>
-    <div class="sim-title">まったく同じ確率でも印象が180度変わる体験</div>
-    <div class="tabs">
-      <button class="tab-btn active" id="a1" onclick="setAttr('pos')">ポジティブフレーム（成功率・赤身率）</button>
-      <button class="tab-btn" id="a2" onclick="setAttr('neg')">ネガティブフレーム（死亡率・脂身率）</button>
+    <div class="badge">Interactive Demo｜属性フレーム・時間軸フレーム・誠実総額併記（3タブ切替）</div>
+    <div class="sim-title">まったく同じ事実なのに、切り口ひとつで印象が180度変わる体験を確かめよう</div>
+
+    <div class="jns-demo-tabs" role="tablist">
+      <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 属性フレーム（同一事実SVG）</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 時間軸フレーム（35,760円）</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG「実質0円」 vs 誠実総額UI</button>
     </div>
-    <div class="demo-grid">
-      <div class="card-preview">
-        <div style="font-weight:800; color:var(--teal); margin-bottom:8px;">🏥 手術の説明 ＆ 🥩 食品パッケージ</div>
-        <p id="attrText" style="font-size:1.1rem; font-weight:800; color:#1e293b;">
+
+    <!-- Tab 1: Attribute Framing + Same Fact SVG -->
+    <div class="jns-demo-panel active" id="tabPanel1">
+      <div class="jns-demo-mode-row" style="margin-top:0;">
+        <button type="button" class="jns-demo-mode-btn active" id="a1" onclick="setAttr('pos')">ポジティブフレーム（成功率・赤身率）</button>
+        <button type="button" class="jns-demo-mode-btn" id="a2" onclick="setAttr('neg')">ネガティブフレーム（死亡率・脂身率）</button>
+      </div>
+      <div class="card-preview" style="margin-top:8px;">
+        <div style="font-weight:800; color:var(--teal); margin-bottom:6px;">🏥 手術の説明 ＆ 🥩 食品パッケージ</div>
+        <p id="attrText" style="font-size:1.05rem; font-weight:800; color:#1e293b;">
           「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>
           「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」
         </p>
       </div>
-      <div class="stat-box">
-        <div class="big-val" id="attrMood" style="color:var(--teal);">安心・選ばれやすい</div>
-        <p id="attrNote" style="font-size:0.84rem; color:#475569;">
-          客観的事実は完全に同一ですが、ポジティブ属性を前面に出すと脳の直感（システム1）が好意的に反応します。
-        </p>
+      <div style="font-weight:700; font-size:0.9rem; margin-top:10px;">この表現を見て直感的にどう感じる？（タップで同一事実を確認）</div>
+      <div class="jns-demo-choice-grid">
+        <button type="button" class="jns-demo-choice" onclick="pickAttrFeel('safe', this)"><strong>👍 安心・前向きに選べそう</strong><span>好意的な印象を受ける</span></button>
+        <button type="button" class="jns-demo-choice" onclick="pickAttrFeel('anxious', this)"><strong>😟 不安・避けたくなりそう</strong><span>リスクが気になって迷う</span></button>
+      </div>
+      <div class="jns-demo-reveal" id="attrReveal">
+        <div id="attrMood" style="font-size:1.1rem; font-weight:900; color:var(--teal); margin-bottom:4px;"></div>
+        <p id="attrNote" style="font-size:0.84rem; color:#475569; margin-bottom:8px;"></p>
+        <div class="jns-demo-svg-wrap" style="margin:0;">
+          <svg id="attrSvg" viewBox="0 0 420 105" aria-label="同一事実の100%積み上げバー"></svg>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- Demo 2: Penny-a-day Temporal Framing -->
-  <section class="demo-sec">
-    <div class="badge">Interactive Demo 02｜時間軸フレーム（ペニー・ア・デイ効果）</div>
-    <div class="sim-title">同じ年間35,760円の英会話サービス、どう見せる？</div>
-    <div class="tabs">
-      <button class="tab-btn active" id="p1" onclick="setPrice('year')">年額フレーム（大きな出費）</button>
-      <button class="tab-btn" id="p2" onclick="setPrice('month')">月額フレーム（固定費）</button>
-      <button class="tab-btn" id="p3" onclick="setPrice('day')">日割りフレーム（ペニー・ア・デイ）</button>
-    </div>
-    <div class="demo-grid">
-      <div class="card-preview" id="priceCard">
-        <div style="font-size:0.85rem; color:var(--muted);">オンライン英会話スタンダードプラン</div>
-        <div style="font-size:2rem; font-weight:900; color:var(--coral); margin:6px 0;">年間 35,760円</div>
-        <div style="font-size:0.85rem; color:#475569;">※一括・年間契約での総支払額</div>
+    <!-- Tab 2: Temporal Framing -->
+    <div class="jns-demo-panel" id="tabPanel2">
+      <div style="font-weight:700; font-size:0.95rem;">同じ年間35,760円の英会話サービス、どう見せる？</div>
+      <div class="jns-demo-mode-row">
+        <button type="button" class="jns-demo-mode-btn active" id="p1" onclick="setPrice('year')">年額フレーム（大きな出費）</button>
+        <button type="button" class="jns-demo-mode-btn" id="p2" onclick="setPrice('month')">月額フレーム（固定費）</button>
+        <button type="button" class="jns-demo-mode-btn" id="p3" onclick="setPrice('day')">日割りフレーム（ペニー・ア・デイ）</button>
       </div>
-      <div class="stat-box">
-        <div id="priceFeel" style="font-size:1.3rem; font-weight:900; color:var(--coral); margin-bottom:8px;">支払いの痛みが大きい</div>
-        <p id="priceDesc" style="font-size:0.84rem; color:#475569;">
-          学生にとって「3.5万円」は大きな損失として知覚され、申し込みの心理的ハードルが急上昇します。
-        </p>
+      <div class="card-preview" id="priceCard" style="margin-top:8px;"></div>
+      <div class="jns-demo-svg-wrap">
+        <svg id="framePriceSvg" viewBox="0 0 420 100" aria-label="時間軸フレームの心理的負担"></svg>
+      </div>
+      <div class="jns-demo-feedback">
+        <div id="priceFeel" style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"></div>
+        <p id="priceDesc" style="font-size:0.84rem; color:#475569;"></p>
+      </div>
+    </div>
+
+    <!-- Tab 3: NG "実質0円" vs Honest Total Display -->
+    <div class="jns-demo-panel" id="tabPanel3">
+      <div style="font-weight:700; font-size:0.95rem;">「条件を隠した『実質0円』（NG）」と「日割り＋総額・条件を同視界に明記（誠実）」を比べよう：</div>
+      <div class="jns-demo-compare">
+        <div class="jns-demo-uibox is-ng">
+          <h3><span>❌ NG：「実質 0円！」※条件極小</span><span class="jns-demo-pill" id="zeroNgBadge">※注釈あり</span></h3>
+          <div style="font-size:0.84rem; color:#881337;">不信度：<strong id="zeroNgTrust">20%</strong></div>
+          <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="zeroNgMeter" style="width:20%;"></div></div>
+          <div class="jns-demo-feedback" id="zeroNgLog">特大文字で「今だけ実質 0円！」と表示。画面下の小さな※印を押してみましょう。</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ng" onclick="stepZeroNg()">🔍 ※小さな注釈を読む</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetZeroNg()">リセット</button>
+          </div>
+        </div>
+
+        <div class="jns-demo-uibox is-good">
+          <h3><span>✅ 誠実：日割り＋総額・条件を同視界に</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+          <div style="font-size:0.86rem; color:#0f2547;">
+            <b>1日たった 99円</b>（月額 2,980円・年間 35,760円税込／1タップでいつでも解約可）
+          </div>
+          <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="zeroOkMeter" style="width:85%;"></div></div>
+          <div class="jns-demo-feedback" id="zeroOkLog">日割りの魅力を伝えつつ、総額と解約条件を同じ視野に並べるのが倫理の鉄則です。</div>
+          <button type="button" class="jns-demo-btn is-ok" onclick="actZeroOk()">✅ 条件に納得して申し込む</button>
+        </div>
       </div>
     </div>
   </section>
@@ -162,43 +183,114 @@
 </div>
 
 <script>
-function setAttr(mode){
-  document.getElementById('a1').classList.toggle('active', mode==='pos');
-  document.getElementById('a2').classList.toggle('active', mode==='neg');
-  if(mode==='pos'){
-    document.getElementById('attrText').innerHTML = '「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」';
-    document.getElementById('attrMood').innerText = '安心・選ばれやすい';
-    document.getElementById('attrMood').style.color = '#0f766e';
-    document.getElementById('attrNote').innerText = '客観的事実は完全に同一ですが、ポジティブ属性を前面に出すと脳の直感（システム1）が好意的に反応します。';
-  } else {
-    document.getElementById('attrText').innerHTML = '「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂身 20%</b> です」';
-    document.getElementById('attrMood').innerText = '不安・敬遠されやすい';
-    document.getElementById('attrMood').style.color = '#e11d48';
-    document.getElementById('attrNote').innerText = '数学的には90%生存＝10%死亡と完全一致ですが、「死亡」「脂身」という言葉が損失回避を強く刺激します。';
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
   }
 }
-function setPrice(mode){
-  ['p1','p2','p3'].forEach(id=>document.getElementById(id).classList.remove('active'));
-  const card = document.getElementById('priceCard');
-  const feel = document.getElementById('priceFeel');
-  const desc = document.getElementById('priceDesc');
-  if(mode==='year'){
-    document.getElementById('p1').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#e11d48; margin:6px 0;">年間 35,760円</div><div style="font-size:0.85rem; color:#475569;">※一括・年間契約での総支払額</div>';
-    feel.innerText = '支払いの痛みが大きい'; feel.style.color = '#e11d48';
-    desc.innerText = '学生にとって「3.5万円」は大きな損失として知覚され、申し込みの心理的ハードルが急上昇します。';
-  } else if(mode==='month'){
-    document.getElementById('p2').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#0284c7; margin:6px 0;">月額 2,980円（税込）</div><div style="font-size:0.85rem; color:#475569;">※毎日1レッスン受講可能</div>';
-    feel.innerText = '毎月かかる固定費の意識'; feel.style.color = '#0284c7';
-    desc.innerText = '年額よりは軽く感じますが、「毎月約3,000円の固定費が増える」という抵抗感がまだ残ります。';
+
+var attrMode = "pos";
+function setAttr(mode) {
+  attrMode = mode;
+  document.getElementById("a1").classList.toggle("active", mode === "pos");
+  document.getElementById("a2").classList.toggle("active", mode === "neg");
+  if (mode === "pos") {
+    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」";
   } else {
-    document.getElementById('p3').classList.add('active');
-    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:2rem; font-weight:900; color:#0f766e; margin:6px 0;">1日たった 99円</div><div style="font-size:0.85rem; color:#475569;">※月額2,980円（税込・30日換算）／いつでも1タップ解約OK</div>';
-    feel.innerText = 'カフェラテより安い自己投資！'; feel.style.color = '#0f766e';
-    desc.innerText = '日常の小銭（缶コーヒー・ラテ）に置き換えることで心理的ハードルが激減。月額総額も誠実に併記するのが倫理の鉄則です。';
+    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂身 20%</b> です」";
+  }
+  if (document.getElementById("attrReveal").classList.contains("is-open")) updateAttrReveal();
+}
+
+function pickAttrFeel(feel, btn) {
+  if (btn && btn.parentNode) {
+    btn.parentNode.querySelectorAll(".jns-demo-choice").forEach(function (b) { b.classList.remove("is-selected"); });
+    btn.classList.add("is-selected");
+  }
+  document.getElementById("attrReveal").classList.add("is-open");
+  updateAttrReveal();
+}
+
+function updateAttrReveal() {
+  if (attrMode === "pos") {
+    document.getElementById("attrMood").textContent = "✅ ポジティブフレーム：安心・選ばれやすい";
+    document.getElementById("attrMood").style.color = "#0f766e";
+    document.getElementById("attrNote").textContent = "客観的事実は完全に同一ですが、ポジティブ属性を前面に出すと脳の直感（System 1）が好意的に反応します。";
+  } else {
+    document.getElementById("attrMood").textContent = "⚠️ ネガティブフレーム：不安・敬遠されやすい";
+    document.getElementById("attrMood").style.color = "#e11d48";
+    document.getElementById("attrNote").textContent = "数学的には90%生存＝10%死亡と完全一致ですが、「死亡」「脂身」という言葉が損失回避を強く刺激します。";
+  }
+  document.getElementById("attrSvg").innerHTML =
+    '<text x="10" y="34" font-size="12" font-weight="700" fill="#0f766e">手術（同一事実）</text>' +
+    '<rect x="130" y="20" width="234" height="18" fill="#0f766e"/><rect x="364" y="20" width="26" height="18" fill="#e11d48"/>' +
+    '<text x="247" y="33" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">生存 90% / 死亡 10%</text>' +
+    '<text x="10" y="76" font-size="12" font-weight="700" fill="#0284c7">牛肉（同一事実）</text>' +
+    '<rect x="130" y="62" width="208" height="18" fill="#0284c7"/><rect x="338" y="62" width="52" height="18" fill="#f59e0b"/>' +
+    '<text x="234" y="75" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">赤身 80% / 脂身 20%</text>';
+}
+
+function setPrice(mode) {
+  ["p1", "p2", "p3"].forEach(function (id) { document.getElementById(id).classList.remove("active"); });
+  var card = document.getElementById("priceCard");
+  var feel = document.getElementById("priceFeel");
+  var desc = document.getElementById("priceDesc");
+  var svg = document.getElementById("framePriceSvg");
+  if (mode === "year") {
+    document.getElementById("p1").classList.add("active");
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:1.9rem; font-weight:900; color:#e11d48; margin:6px 0;">年間 35,760円</div><div style="font-size:0.85rem; color:#475569;">※一括・年間契約での総支払額</div>';
+    feel.textContent = "支払いの痛みが大きい"; feel.style.color = "#e11d48";
+    desc.textContent = "学生にとって「3.5万円」は大きな損失として知覚され、申し込みの心理的ハードルが急上昇します。";
+    svg.innerHTML = '<text x="10" y="45" font-size="12" font-weight="700" fill="#1e293b">心理的負担</text><rect x="110" y="30" width="250" height="22" rx="5" fill="#e11d48"/><text x="368" y="45" font-size="12" font-weight="700" fill="#e11d48">大</text>';
+  } else if (mode === "month") {
+    document.getElementById("p2").classList.add("active");
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:1.9rem; font-weight:900; color:#0284c7; margin:6px 0;">月額 2,980円（税込）</div><div style="font-size:0.85rem; color:#475569;">※毎日1レッスン受講可能</div>';
+    feel.textContent = "毎月かかる固定費の意識"; feel.style.color = "#0284c7";
+    desc.textContent = "年額よりは軽く感じますが、「毎月約3,000円の固定費が増える」という抵抗感がまだ残ります。";
+    svg.innerHTML = '<text x="10" y="45" font-size="12" font-weight="700" fill="#1e293b">心理的負担</text><rect x="110" y="30" width="145" height="22" rx="5" fill="#0284c7"/><text x="263" y="45" font-size="12" font-weight="700" fill="#0284c7">中</text>';
+  } else {
+    document.getElementById("p3").classList.add("active");
+    card.innerHTML = '<div style="font-size:0.85rem; color:#475569;">オンライン英会話スタンダードプラン</div><div style="font-size:1.9rem; font-weight:900; color:#0f766e; margin:6px 0;">1日たった 99円</div><div style="font-size:0.85rem; color:#475569;">※月額2,980円（税込・30日換算）／いつでも1タップ解約OK</div>';
+    feel.textContent = "カフェラテより安い自己投資！"; feel.style.color = "#0f766e";
+    desc.textContent = "日常の小銭（缶コーヒー・ラテ）に置き換えることで心理的ハードルが激減。月額総額も誠実に併記するのが倫理の鉄則です。";
+    svg.innerHTML = '<text x="10" y="45" font-size="12" font-weight="700" fill="#1e293b">心理的負担</text><rect x="110" y="30" width="60" height="22" rx="5" fill="#0f766e"/><text x="178" y="45" font-size="12" font-weight="700" fill="#0f766e">小</text>';
   }
 }
+
+var zeroStep = 0;
+function stepZeroNg() {
+  zeroStep = (zeroStep % 3) + 1;
+  if (zeroStep === 1) {
+    document.getElementById("zeroNgBadge").textContent = "条件1/3";
+    document.getElementById("zeroNgTrust").textContent = "50%";
+    document.getElementById("zeroNgMeter").style.width = "50%";
+    document.getElementById("zeroNgLog").textContent = "※1：初月のみ0円。2か月目からは月額4,980円が自動課金されます…";
+  } else if (zeroStep === 2) {
+    document.getElementById("zeroNgBadge").textContent = "条件2/3";
+    document.getElementById("zeroNgTrust").textContent = "80%";
+    document.getElementById("zeroNgMeter").style.width = "80%";
+    document.getElementById("zeroNgLog").textContent = "※2：2年継続が条件。途中解約は違約金10,000円が発生します…";
+  } else {
+    document.getElementById("zeroNgBadge").textContent = "有利誤認リスク";
+    document.getElementById("zeroNgTrust").textContent = "100%";
+    document.getElementById("zeroNgMeter").style.width = "100%";
+    document.getElementById("zeroNgLog").textContent = "③ 実質0円どころか総額10万円超！重要な条件を小さく隠すのは景表法違反のおそれがあります。";
+  }
+}
+function resetZeroNg() {
+  zeroStep = 0;
+  document.getElementById("zeroNgBadge").textContent = "※注釈あり";
+  document.getElementById("zeroNgTrust").textContent = "20%";
+  document.getElementById("zeroNgMeter").style.width = "20%";
+  document.getElementById("zeroNgLog").textContent = "特大文字で「今だけ実質 0円！」と表示。画面下の小さな※印を押してみましょう。";
+}
+function actZeroOk() {
+  document.getElementById("zeroOkMeter").style.width = "100%";
+  document.getElementById("zeroOkLog").textContent = "✅ 日割り99円＋総額・解約条件の透明性に納得して申し込めました！";
+}
+
+setPrice("year");
 </script>
   <script src="jns-demo-common.js" defer></script>
 </body>

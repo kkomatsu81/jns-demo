@@ -13,17 +13,8 @@
     .hero p { color: #e2e8f0; font-size: 15px; }
     .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
     .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
-    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; }
-    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
-    .btn h3 { font-size: 17px; color: #1d4ed8; margin-bottom: 6px; }
-    .btn p { font-size: 14px; color: #475569; }
-    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
-    .slider-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
-    input[type=range] { width: 100%; accent-color: #1d4ed8; margin: 10px 0; cursor: pointer; }
     .bar-bg { width: 100%; height: 26px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #059669, #0284c7); transition: 0.2s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-weight: 800; font-size: 13px; color: #ffffff; }
-    @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
@@ -37,36 +28,78 @@
     </div>
 
     <div class="card">
-      <h2>1. 選好逆転実験①：今すぐ vs 1週間後</h2>
-      <div class="choice-grid">
-        <button class="btn" onclick="show('r1','A')"><h3>今日 10,000円</h3><p>今すぐ受け取れる！</p></button>
-        <button class="btn" onclick="show('r1','B')"><h3>1週間後 11,000円</h3><p>7日待つと＋1,000円増える</p></button>
+      <h2>現在バイアス・開始摩擦・誠実ステップUI（3タブ切替）</h2>
+      <div class="jns-demo-tabs" role="tablist">
+        <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 選好逆転＆双曲割引SVG</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 開始摩擦シミュレーター（SVG）</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG偽期限 vs 誠実1ステップUI</button>
       </div>
-      <div class="res" id="r1"></div>
-    </div>
 
-    <div class="card">
-      <h2>2. 選好逆転実験②：52週間後 vs 53週間後</h2>
-      <div class="choice-grid">
-        <button class="btn" onclick="show('r2','A')"><h3>52週間後 10,000円</h3><p>ちょうど1年後に1万円</p></button>
-        <button class="btn" onclick="show('r2','B')"><h3>53週間後 11,000円</h3><p>さらに7日待つと＋1,000円増える</p></button>
+      <!-- Tab 1: Preference Reversal + Hyperbolic SVG -->
+      <div class="jns-demo-panel active" id="tabPanel1">
+        <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">実験①：今すぐ vs 1週間後（どちらを選ぶ？）</div>
+        <div class="jns-demo-choice-grid">
+          <button type="button" class="jns-demo-choice" onclick="showPick('r1','A',this)"><strong>今日 10,000円</strong><span>今すぐ受け取れる！</span></button>
+          <button type="button" class="jns-demo-choice" onclick="showPick('r1','B',this)"><strong>1週間後 11,000円</strong><span>7日待つと＋1,000円増える</span></button>
+        </div>
+        <div class="jns-demo-reveal" id="r1"></div>
+
+        <div style="font-weight:700; font-size:0.94rem; color:#0f2547; margin-top:14px;">実験②：52週間後 vs 53週間後（どちらを選ぶ？）</div>
+        <div class="jns-demo-choice-grid">
+          <button type="button" class="jns-demo-choice" onclick="showPick('r2','A',this)"><strong>52週間後 10,000円</strong><span>ちょうど1年後に1万円</span></button>
+          <button type="button" class="jns-demo-choice" onclick="showPick('r2','B',this)"><strong>53週間後 11,000円</strong><span>さらに7日待つと＋1,000円増える</span></button>
+        </div>
+        <div class="jns-demo-reveal" id="r2"></div>
+        <div id="revJudge" style="display:none; margin-top:12px; border-radius:10px; padding:14px 16px; font-size:14px; font-weight:700;"></div>
+
+        <div class="jns-demo-svg-wrap" style="margin-top:14px;">
+          <svg id="hypSvg" viewBox="0 0 440 185" aria-label="双曲割引カーブと指数割引カーブの比較"></svg>
+        </div>
       </div>
-      <div class="res" id="r2"></div>
-      <div id="revJudge" style="display:none; margin-top:14px; border-radius:10px; padding:14px 16px; font-size:14px; font-weight:700;"></div>
-    </div>
 
-    <div class="card">
-      <h2>3. 開始摩擦シミュレーター（登録フォーム項目数と完了率の目安）</h2>
-      <div class="slider-box">
+      <!-- Tab 2: Friction Simulator + Funnel SVG -->
+      <div class="jns-demo-panel" id="tabPanel2">
         <div style="font-weight:700;">初回登録の入力項目数：<span id="fCount" style="color:#1d4ed8; font-size:22px;">2</span> 項目</div>
-        <input type="range" id="fSlider" min="1" max="12" value="2" />
+        <div class="jns-demo-range-row">
+          <span style="font-size:0.82rem;">1項目</span>
+          <input type="range" id="fSlider" min="1" max="12" value="2" />
+          <span style="font-size:0.82rem;">12項目</span>
+        </div>
         <div style="font-size:13px; color:#475569;">推定登録完了率（モデルイメージ）：</div>
         <div class="bar-bg"><div class="bar-fill" id="fBar" style="width:82%;">82%</div></div>
-        <div id="fNote" style="margin-top:10px; font-size:14px; color:#0f2547;"></div>
+        <div id="fNote" class="jns-demo-feedback"></div>
+        <div class="jns-demo-svg-wrap">
+          <svg id="funnelSvg" viewBox="0 0 420 130" aria-label="入力項目数と離脱ファネル"></svg>
+        </div>
+      </div>
+
+      <!-- Tab 3: NG Fake Deadline vs Honest 1-step -->
+      <div class="jns-demo-panel" id="tabPanel3">
+        <div style="font-weight:700; font-size:0.95rem;">「偽期限＋長大フォーム（NG）」と「1問体験＋進捗表示（誠実）」を操作して比較しよう：</div>
+        <div class="jns-demo-compare">
+          <div class="jns-demo-uibox is-ng">
+            <h3><span>❌ NG：偽期限＋10項目フォーム</span><span class="jns-demo-pill" id="pbNgBadge">離脱率 75%</span></h3>
+            <div style="font-size:0.84rem; color:#881337;">先延ばし・離脱：<strong id="pbNgDrop">75%</strong></div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="pbNgMeter" style="width:75%;"></div></div>
+            <div class="jns-demo-feedback" id="pbNgLog">「今すぐ登録しないと損！」と煽りつつ、入力欄が10項目も並んでいます。</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ng" onclick="stepPbNg()">フォームを入力してみる</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetPbNg()">リセット</button>
+            </div>
+          </div>
+
+          <div class="jns-demo-uibox is-good">
+            <h3><span>✅ 誠実：1問体験＋進捗バー</span><span class="jns-demo-pill is-ok" id="pbOkBadge">ステップ 1/2</span></h3>
+            <div style="font-size:0.84rem; color:#115e59;">完了進捗：<strong id="pbOkPct">50%</strong></div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="pbOkMeter" style="width:50%;"></div></div>
+            <div class="jns-demo-feedback" id="pbOkLog">まずは1問だけのミニ診断！あとから必要な項目だけ入力できます。</div>
+            <button type="button" class="jns-demo-btn is-ok" onclick="stepPbOk()">✅ 1クリックで診断を完了する</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  
+
   <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
     <h2 class="jns-ext-title">第6回 横断マップ：応用現象 × リードナーチャリング</h2>
@@ -111,58 +144,118 @@
   </section>
 
 <script>
-    const picks = { r1: null, r2: null };
-    function updateReversalJudge() {
-      if (!picks.r1 || !picks.r2) return;
-      const box = document.getElementById("revJudge");
-      box.style.display = "block";
-      if (picks.r1 === "A" && picks.r2 === "B") {
-        box.style.background = "#ecfdf5";
-        box.style.border = "2px solid #10b981";
-        box.style.color = "#065f46";
-        box.innerHTML = "🔄 <b>選好逆転（双曲割引）が成立しました！</b><br>同じ「7日待てば＋1,000円」なのに、<b>今すぐ</b>が絡むと我慢できず、1年後なら待てる――これが現在バイアスです。";
-      } else if (picks.r1 === "B" && picks.r2 === "B") {
-        box.style.background = "#eff6ff";
-        box.style.border = "2px solid #3b82f6";
-        box.style.color = "#1e3a8a";
-        box.innerHTML = "🧭 <b>どちらも1週間待つ一貫した選択（合理的・指数割引型）</b><br>時間軸にぶれない判断ですが、実務では多くの顧客が実験①で「今日」を選びます。";
-      } else if (picks.r1 === "A" && picks.r2 === "A") {
-        box.style.background = "#fefce8";
-        box.style.border = "2px solid #eab308";
-        box.style.color = "#854d0e";
-        box.innerHTML = "⚡ <b>どちらも早い受取を重視する選択</b><br>不確実性を避けて早く確定させたい傾向が強く表れています。";
-      } else {
-        box.style.background = "#f1f5f9";
-        box.style.border = "2px solid #94a3b8";
-        box.style.color = "#334155";
-        box.innerHTML = "🤔 <b>珍しい逆パターン</b><br>実験①では待てたのに、1年後は早い方を選びました。基準点や状況の違いを比べてみましょう。";
-      }
-    }
-    function show(id, c) {
-      picks[id] = c;
-      const el = document.getElementById(id); el.style.display = "block";
-      if (id === "r1") el.innerHTML = c === "A"
-        ? "<b>🔥 現在バイアス発動！</b> 多くの人が「今日」を選びます。目の前の1万円が特別に魅力的に見えるためです。"
-        : "<b>🧠 我慢強い選択！</b> ただ、多くの消費者は「今すぐ」に強く引き寄せられます。";
-      else el.innerHTML = c === "B"
-        ? "<b>✅ 選好逆転が起きました！</b> 実験①で「今日」を選んだ人の大半が、1年後なら「あと1週間待って11,000円」を選びます。これが<b>双曲割引</b>です。"
-        : "<b>💡 一貫した選択！</b> 一般的には未来の判断では冷静になり、いざ当日になると先延ばし（選好逆転）が起きます。";
-      updateReversalJudge();
-    }
-    const sl = document.getElementById("fSlider");
-    function upd(n) {
-      document.getElementById("fCount").textContent = n;
-      const rate = Math.max(18, Math.round(92 - (n - 1) * 6.5));
-      const bar = document.getElementById("fBar");
-      bar.style.width = rate + "%"; bar.textContent = rate + "%";
-      document.getElementById("fNote").textContent = n <= 3
-        ? "✅ 開始摩擦が低く、30秒で始められるため現在バイアスを突破しやすい設計です！"
-        : n <= 7 ? "⚠️ 入力が面倒に感じ始め、「あとで登録しよう（先延ばし）」離脱が増えます。"
-        : "❌ 目の前のコストが高すぎます！必須項目を2〜3個に絞るか、登録前の1問体験を先に出しましょう。";
-    }
-    sl.addEventListener("input", e => upd(Number(e.target.value)));
-    upd(2);
-  </script>
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+  }
+}
+
+var picks = { r1: null, r2: null };
+function showPick(id, c, btn) {
+  if (btn && btn.parentNode) {
+    btn.parentNode.querySelectorAll(".jns-demo-choice").forEach(function (b) { b.classList.remove("is-selected"); });
+    btn.classList.add("is-selected");
+  }
+  picks[id] = c;
+  var el = document.getElementById(id);
+  el.classList.add("is-open");
+  if (id === "r1") {
+    el.innerHTML = c === "A"
+      ? "<b>🔥 現在バイアス発動！</b> 多くの人が「今日」を選びます。目の前の1万円が特別に魅力的に見えるためです。"
+      : "<b>🧠 我慢強い選択！</b> ただ、多くの消費者は「今すぐ」に強く引き寄せられます。";
+  } else {
+    el.innerHTML = c === "B"
+      ? "<b>✅ 選好逆転が起きました！</b> 実験①で「今日」を選んだ人の大半が、1年後なら「あと1週間待って11,000円」を選びます。これが<b>双曲割引</b>です。"
+      : "<b>💡 一貫した選択！</b> 一般的には未来の判断では冷静になり、いざ当日になると先延ばし（選好逆転）が起きます。";
+  }
+  updateReversalJudge();
+}
+
+function updateReversalJudge() {
+  if (!picks.r1 || !picks.r2) return;
+  var box = document.getElementById("revJudge");
+  box.style.display = "block";
+  if (picks.r1 === "A" && picks.r2 === "B") {
+    box.style.background = "#ecfdf5"; box.style.border = "2px solid #10b981"; box.style.color = "#065f46";
+    box.innerHTML = "🔄 <b>選好逆転（双曲割引）が成立しました！</b><br>同じ「7日待てば＋1,000円」なのに、<b>今すぐ</b>が絡むと我慢できず、1年後なら待てる――これが現在バイアスです。";
+  } else if (picks.r1 === "B" && picks.r2 === "B") {
+    box.style.background = "#eff6ff"; box.style.border = "2px solid #3b82f6"; box.style.color = "#1e3a8a";
+    box.innerHTML = "🧭 <b>どちらも1週間待つ一貫した選択（合理的・指数割引型）</b><br>時間軸にぶれない判断ですが、実務では多くの顧客が実験①で「今日」を選びます。";
+  } else if (picks.r1 === "A" && picks.r2 === "A") {
+    box.style.background = "#fefce8"; box.style.border = "2px solid #eab308"; box.style.color = "#854d0e";
+    box.innerHTML = "⚡ <b>どちらも早い受取を重視する選択</b><br>不確実性を避けて早く確定させたい傾向が強く表れています。";
+  } else {
+    box.style.background = "#f1f5f9"; box.style.border = "2px solid #94a3b8"; box.style.color = "#334155";
+    box.innerHTML = "🤔 <b>珍しい逆パターン</b><br>実験①では待てたのに、1年後は早い方を選びました。基準点や状況の違いを比べてみましょう。";
+  }
+}
+
+function drawHypSvg() {
+  var ox = 50, oy = 155, W = 360, H = 120;
+  var expPath = "", hypPath = "";
+  for (var i = 0; i <= 30; i++) {
+    var t = i / 30;
+    var x = ox + t * W;
+    var yExp = oy - Math.pow(0.45, t) * H;
+    var yHyp = oy - (1 / (1 + 4.5 * t)) * H;
+    expPath += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + yExp.toFixed(1) + " ";
+    hypPath += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + yHyp.toFixed(1) + " ";
+  }
+  document.getElementById("hypSvg").innerHTML =
+    '<line x1="' + ox + '" y1="' + oy + '" x2="' + (ox + W) + '" y2="' + oy + '" stroke="#cbd5e1" stroke-width="1.5"/>' +
+    '<line x1="' + ox + '" y1="20" x2="' + ox + '" y2="' + oy + '" stroke="#cbd5e1" stroke-width="1.5"/>' +
+    '<path d="' + expPath + '" fill="none" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="2.5"/>' +
+    '<path d="' + hypPath + '" fill="none" stroke="#e11d48" stroke-width="3.5"/>' +
+    '<text x="72" y="45" font-size="11" font-weight="700" fill="#e11d48">双曲割引（今すぐだけ急落）</text>' +
+    '<text x="275" y="75" font-size="11" font-weight="700" fill="#64748b">指数割引（一定）</text>' +
+    '<text x="' + (ox + W / 2) + '" y="175" font-size="11" fill="#475569" text-anchor="middle">待たされる時間（今日 → 1年後）</text>';
+}
+
+var sl = document.getElementById("fSlider");
+function upd(n) {
+  document.getElementById("fCount").textContent = n;
+  var rate = Math.max(18, Math.round(92 - (n - 1) * 6.5));
+  var bar = document.getElementById("fBar");
+  bar.style.width = rate + "%";
+  bar.textContent = rate + "%";
+  document.getElementById("fNote").textContent = n <= 3
+    ? "✅ 開始摩擦が低く、30秒で始められるため現在バイアスを突破しやすい設計です！"
+    : n <= 7 ? "⚠️ 入力が面倒に感じ始め、「あとで登録しよう（先延ばし）」離脱が増えます。"
+    : "❌ 目の前のコストが高すぎます！必須項目を2〜3個に絞るか、登録前の1問体験を先に出しましょう。";
+
+  var w1 = 300, w2 = Math.round((rate / 100) * 300);
+  document.getElementById("funnelSvg").innerHTML =
+    '<text x="10" y="38" font-size="12" font-weight="700" fill="#475569">訪問者 100%</text>' +
+    '<rect x="105" y="24" width="' + w1 + '" height="20" rx="5" fill="#94a3b8"/>' +
+    '<text x="10" y="85" font-size="12" font-weight="700" fill="#059669">登録完了 ' + rate + '%</text>' +
+    '<rect x="105" y="71" width="' + w2 + '" height="20" rx="5" fill="#059669"/>' +
+    '<text x="105" y="116" font-size="11" fill="#475569">入力項目数：' + n + '項目（項目が増えるほど先延ばし離脱が増加）</text>';
+}
+sl.addEventListener("input", function (e) { upd(Number(e.target.value)); });
+
+function stepPbNg() {
+  document.getElementById("pbNgBadge").textContent = "離脱率 90%";
+  document.getElementById("pbNgDrop").textContent = "90%";
+  document.getElementById("pbNgMeter").style.width = "90%";
+  document.getElementById("pbNgLog").textContent = "「住所・電話番号・職業まで必須…あとでやろう」と9割がページを閉じました。";
+}
+function resetPbNg() {
+  document.getElementById("pbNgBadge").textContent = "離脱率 75%";
+  document.getElementById("pbNgDrop").textContent = "75%";
+  document.getElementById("pbNgMeter").style.width = "75%";
+  document.getElementById("pbNgLog").textContent = "「今すぐ登録しないと損！」と煽りつつ、入力欄が10項目も並んでいます。";
+}
+function stepPbOk() {
+  document.getElementById("pbOkBadge").textContent = "完了 2/2";
+  document.getElementById("pbOkPct").textContent = "100%";
+  document.getElementById("pbOkMeter").style.width = "100%";
+  document.getElementById("pbOkLog").textContent = "✅ 1問診断からそのまま試用開始！現在バイアスを越えて習慣化へ進めました。";
+}
+
+drawHypSvg();
+upd(2);
+</script>
   <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

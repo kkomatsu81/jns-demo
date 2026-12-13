@@ -13,18 +13,7 @@
     .hero p { color: #dbeafe; font-size: 15px; }
     .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
     .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
-    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
-    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; transition: 0.15s; }
-    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
-    .btn h3 { font-size: 17px; color: #1d4ed8; margin-bottom: 6px; }
-    .btn p { font-size: 14px; color: #475569; }
-    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
-    .price-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; cursor: pointer; font-weight: 700; font-family: inherit; }
-    .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-    .big-price { font-size: 36px; font-weight: 800; color: #0f766e; margin: 6px 0; }
-    @media (max-width: 720px) { .choice-grid { grid-template-columns: 1fr; } }
+    .big-price { font-size: 32px; font-weight: 800; color: #0f766e; margin: 6px 0; }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
@@ -38,55 +27,95 @@
     </div>
 
     <div class="card">
-      <h2>1. 体験実験A：1万円のライブチケット紛失実験</h2>
-      <p style="font-size:14px; color:#475569;">あなたは楽しみにしていたライブ（10,000円）に来ました。次の2つの場面で、もう1回10,000円払って入場しますか？</p>
-      <div class="choice-grid">
-        <button class="btn" onclick="show('r1','A')">
-          <h3>ケースA：チケットを紛失</h3>
-          <p>事前に買った1万円のチケットを入り口で無くした！当日券をもう1万円で買う？</p>
-        </button>
-        <button class="btn" onclick="show('r1','B')">
-          <h3>ケースB：現金1万円を紛失</h3>
-          <p>会場で買う予定の現金1万円を道で無くした！予備の1万円でチケットを買う？</p>
-        </button>
+      <h2>心の財布・価格見え方・保有効果（3タブ切替）</h2>
+      <div class="jns-demo-tabs" role="tablist">
+        <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 1万円チケット実験</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 心の財布シフト（SVG）</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ 保有効果＆NG自動課金 vs 誠実通知</button>
       </div>
-      <div class="res" id="r1"></div>
-    </div>
 
-    <div class="card">
-      <h2>2. 心の財布シフト・シミュレーター（年額12,000円の表現比較）</h2>
-      <div class="price-box">
-        <div class="tabs">
-          <button class="tab active" onclick="setMode('year', this)">① 年額そのまま表示</button>
-          <button class="tab" onclick="setMode('month', this)">② 月額換算（総額併記）</button>
-          <button class="tab" onclick="setMode('day', this)">③ 1日換算（総額併記・誠実版）</button>
+      <!-- Tab 1: Ticket Loss -->
+      <div class="jns-demo-panel active" id="tabPanel1">
+        <p style="font-size:0.94rem; font-weight:700; color:#0f2547;">あなたは楽しみにしていたライブ（10,000円）に来ました。次の2つの場面で、もう1回10,000円払って入場しますか？</p>
+        <div class="jns-demo-choice-grid">
+          <button type="button" class="jns-demo-choice" id="tktA" onclick="showTicket('A', this)">
+            <strong>ケースA：チケットを紛失</strong>
+            <span>事前に買った1万円のチケットを入り口で無くした！当日券をもう1万円で買う？</span>
+          </button>
+          <button type="button" class="jns-demo-choice" id="tktB" onclick="showTicket('B', this)">
+            <strong>ケースB：現金1万円を紛失</strong>
+            <span>会場で買う予定の現金1万円を道で無くした！予備の1万円でチケットを買う？</span>
+          </button>
         </div>
-        <div id="priceDisplay">
+        <div class="jns-demo-reveal" id="r1">
+          <div id="r1Text" style="margin-bottom:10px;"></div>
+          <div class="jns-demo-svg-wrap" style="margin:0;">
+            <svg id="walletSvg" viewBox="0 0 420 120" aria-label="心の財布の仕分け比較"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Mental Account Shift -->
+      <div class="jns-demo-panel" id="tabPanel2">
+        <div class="jns-demo-mode-row" style="margin-top:0;">
+          <button type="button" class="jns-demo-mode-btn active" id="mYear" onclick="setMode('year', this)">① 年額そのまま表示</button>
+          <button type="button" class="jns-demo-mode-btn" id="mMonth" onclick="setMode('month', this)">② 月額換算（総額併記）</button>
+          <button type="button" class="jns-demo-mode-btn" id="mDay" onclick="setMode('day', this)">③ 1日換算（総額併記・誠実版）</button>
+        </div>
+        <div id="priceDisplay" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px; margin-top:8px;">
           <div style="font-size:14px; color:#64748b;">オンライン学習プラン</div>
           <div class="big-price">年額 12,000円（税込）</div>
           <div style="font-size:14px; color:#475569;">心の財布：「大きな出費（特別支出）」勘定に入り、購入のハードルが高く感じられます。</div>
         </div>
+        <div class="jns-demo-svg-wrap">
+          <svg id="shiftSvg" viewBox="0 0 420 110" aria-label="心の財布による心理的ハードル"></svg>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>3. 体験実験B：保有効果（無料トライアル終了前の通知設計）</h2>
-      <p style="font-size:14px; color:#475569;">30日間無料お試し終了の3日前。ユーザーに継続を納得してもらいやすいのは？</p>
-      <div class="choice-grid">
-        <button class="btn" onclick="show('r2','A')">
-          <h3>案1：事務的な課金予告のみ</h3>
-          <p>「3日後に月額980円が自動引き落としされます。」</p>
-        </button>
-        <button class="btn" onclick="show('r2','B')">
-          <h3>案2：積み上げ資産レポート＋解約リンク明記</h3>
-          <p>「今月あなたは18時間学習し、作品3点を保存しました！継続ならこのまま、解約も1クリックでOK」</p>
-        </button>
+      <!-- Tab 3: Endowment Effect + NG Silent Billing vs Honest Notification -->
+      <div class="jns-demo-panel" id="tabPanel3">
+        <p style="font-size:0.94rem; font-weight:700; color:#0f2547;">30日間無料お試し終了の3日前。ユーザーに継続を納得してもらいやすいのは？</p>
+        <div class="jns-demo-choice-grid">
+          <button type="button" class="jns-demo-choice" onclick="showTrial('A', this)">
+            <strong>案1：事務的な課金予告のみ</strong>
+            <span>「3日後に月額980円が自動引き落としされます。」</span>
+          </button>
+          <button type="button" class="jns-demo-choice" onclick="showTrial('B', this)">
+            <strong>案2：積み上げ資産レポート＋解約リンク明記</strong>
+            <span>「今月あなたは18時間学習し、作品3点を保存しました！解約も1クリックでOK」</span>
+          </button>
+        </div>
+        <div class="jns-demo-reveal" id="r2"></div>
+
+        <div class="jns-demo-compare" style="margin-top:14px;">
+          <div class="jns-demo-uibox is-ng">
+            <h3><span>❌ NG：事前通知なし自動課金</span><span class="jns-demo-pill" id="subNgBadge">サイレント更新</span></h3>
+            <div style="font-size:0.84rem; color:#881337;">クレーム・不信度：<strong id="subNgTrust">20%</strong></div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="subNgMeter" style="width:20%;"></div></div>
+            <div class="jns-demo-feedback" id="subNgLog">無料体験終了日…事前メールなしで980円が自動請求されました。</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ng" onclick="stepSubNg()">解約しようと設定画面を開く</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetSubNg()">リセット</button>
+            </div>
+          </div>
+
+          <div class="jns-demo-uibox is-good">
+            <h3><span>✅ 誠実：3日前レポート＋1タップ解約</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+            <div style="font-size:0.84rem; color:#115e59;">納得継続率：<strong id="subOkScore">85%</strong></div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="subOkMeter" style="width:85%;"></div></div>
+            <div class="jns-demo-feedback" id="subOkLog">「作品3点・学習18時間」の保有効果を確認しつつ、1タップで休止・解約も選べます。</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ok" onclick="actSubOk('keep')">✅ 納得して継続する</button>
+              <button type="button" class="jns-demo-btn is-ok" onclick="actSubOk('pause')">⏸ 1タップで休止</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;"><a href="loss_aversion_marketing_design.html#mug" style="display:inline-block;font-size:0.86rem;font-weight:700;color:#0f766e;text-decoration:none;background:#f0fdfa;border:1px solid #5eead4;padding:6px 12px;border-radius:8px;">☕ 関連体験：カーネマンのマグカップ実験（保有効果）を開く →</a></div>
       </div>
-      <div class="res" id="r2"></div>
-      <div style="margin-top:12px;"><a href="loss_aversion_marketing_design.html#mug" style="display:inline-block;font-size:0.86rem;font-weight:700;color:#0f766e;text-decoration:none;background:#f0fdfa;border:1px solid #5eead4;padding:6px 12px;border-radius:8px;">☕ 関連体験：カーネマンのマグカップ実験（保有効果）を開く →</a></div>
     </div>
   </div>
-  
+
   <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
     <h2 class="jns-ext-title">第5回 横断マップ：応用現象 × オムニチャネル</h2>
@@ -131,27 +160,90 @@
   </section>
 
 <script>
-    function show(id, c) {
-      const el = document.getElementById(id); el.style.display = "block";
-      if (id === "r1") {
-        el.innerHTML = c === "A"
-          ? "<b>🎫 実験では約54%が「買わない」と回答！</b> 現金紛失と同じ1万円の損なのに、『ライブ娯楽費の財布から合計2万円』と感じて痛みが倍増します（メンタルアカウンティング）。"
-          : "<b>💴 実験では約88%が「買う」と回答！</b> 現金紛失は『一般の財布の損』、チケット代は『娯楽費の財布』と別々に計算するため、すんなり買えてしまいます。";
-      } else {
-        el.innerHTML = c === "A"
-          ? "<b>⚠️ 損失感だけが前に出やすい設計</b>：『980円取られる』という痛みだけが強調され、解約率が上がりやすくなります。"
-          : "<b>✅ 保有効果 × 誠実な透明性の王道設計！</b> 自分が積み上げた作品・学習履歴（保有効果）を可視化しつつ、解約導線も隠さないことで高い納得感と継続率を両立できます。";
-      }
-    }
-    function setMode(m, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      const d = document.getElementById("priceDisplay");
-      if (m === "year") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">年額 12,000円（税込）</div><div style="font-size:14px;color:#475569;">心の財布：「大きな出費」勘定に入り、財布の紐が固くなりやすい表示です。</div>';
-      if (m === "month") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">月あたり 1,000円 <span style="font-size:16px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎月の固定費・ランチ1回分」勘定へ移動。総額を併記することで誠実さも担保します。</div>';
-      if (m === "day") d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:16px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
-    }
-  </script>
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+  }
+}
+
+function showTicket(c, btn) {
+  document.getElementById("tktA").classList.toggle("is-selected", c === "A");
+  document.getElementById("tktB").classList.toggle("is-selected", c === "B");
+  var box = document.getElementById("r1");
+  box.classList.add("is-open");
+  document.getElementById("r1Text").innerHTML = c === "A"
+    ? "<b>🎫 実験では約54%が「買わない」と回答！</b> 現金紛失と同じ1万円の損なのに、『ライブ娯楽費の財布から合計2万円』と感じて痛みが倍増します（メンタルアカウンティング）。"
+    : "<b>💴 実験では約88%が「買う」と回答！</b> 現金紛失は『一般の財布の損』、チケット代は『娯楽費の財布』と別々に計算するため、すんなり買えてしまいます。";
+  document.getElementById("walletSvg").innerHTML =
+    '<text x="10" y="34" font-size="12" font-weight="700" fill="#e11d48">ケースA（同じ財布）</text>' +
+    '<rect x="165" y="18" width="200" height="22" rx="5" fill="#e11d48"/>' +
+    '<text x="265" y="34" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">娯楽費 20,000円（痛み2倍）</text>' +
+    '<text x="10" y="82" font-size="12" font-weight="700" fill="#059669">ケースB（別の財布）</text>' +
+    '<rect x="165" y="66" width="95" height="22" rx="5" fill="#94a3b8"/>' +
+    '<text x="212" y="82" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">一般 1万円</text>' +
+    '<rect x="268" y="66" width="97" height="22" rx="5" fill="#059669"/>' +
+    '<text x="316" y="82" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">娯楽 1万円</text>';
+}
+
+function setMode(m, btn) {
+  ["mYear", "mMonth", "mDay"].forEach(function (id) { document.getElementById(id).classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+  var d = document.getElementById("priceDisplay");
+  var svg = document.getElementById("shiftSvg");
+  if (m === "year") {
+    d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price" style="color:#e11d48;">年額 12,000円（税込）</div><div style="font-size:14px;color:#475569;">心の財布：「大きな出費」勘定に入り、財布の紐が固くなりやすい表示です。</div>';
+    svg.innerHTML = '<text x="10" y="40" font-size="12" font-weight="700" fill="#1e293b">心理的ハードル</text><rect x="130" y="25" width="230" height="22" rx="5" fill="#e11d48"/><text x="368" y="40" font-size="12" font-weight="700" fill="#e11d48">大</text><text x="130" y="75" font-size="12" fill="#475569">分類：特別支出（ボーナス・まとまった出費）</text>';
+  } else if (m === "month") {
+    d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price" style="color:#0284c7;">月あたり 1,000円 <span style="font-size:15px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎月の固定費・ランチ1回分」勘定へ移動。総額を併記することで誠実さも担保します。</div>';
+    svg.innerHTML = '<text x="10" y="40" font-size="12" font-weight="700" fill="#1e293b">心理的ハードル</text><rect x="130" y="25" width="130" height="22" rx="5" fill="#0284c7"/><text x="268" y="40" font-size="12" font-weight="700" fill="#0284c7">中</text><text x="130" y="75" font-size="12" fill="#475569">分類：毎月の固定費（ランチ1回分）</text>';
+  } else {
+    d.innerHTML = '<div style="font-size:14px;color:#64748b;">オンライン学習プラン</div><div class="big-price">1日あたり 約33円 <span style="font-size:15px;color:#64748b;">（年額一括 12,000円・税込）</span></div><div style="font-size:14px;color:#475569;">心の財布：「毎日の小さな習慣（カフェ代以下）」勘定へ移動！※総額を隠すとダークパターンになるため必ず同視界に併記します。</div>';
+    svg.innerHTML = '<text x="10" y="40" font-size="12" font-weight="700" fill="#1e293b">心理的ハードル</text><rect x="130" y="25" width="55" height="22" rx="5" fill="#059669"/><text x="193" y="40" font-size="12" font-weight="700" fill="#059669">小</text><text x="130" y="75" font-size="12" fill="#475569">分類：日々の小銭（カフェ代以下）＋総額明記</text>';
+  }
+}
+
+function showTrial(c, btn) {
+  if (btn && btn.parentNode) {
+    btn.parentNode.querySelectorAll(".jns-demo-choice").forEach(function (b) { b.classList.remove("is-selected"); });
+    btn.classList.add("is-selected");
+  }
+  var el = document.getElementById("r2");
+  el.classList.add("is-open");
+  el.innerHTML = c === "A"
+    ? "<b>⚠️ 損失感だけが前に出やすい設計</b>：『980円取られる』という痛みだけが強調され、解約率が上がりやすくなります。"
+    : "<b>✅ 保有効果 × 誠実な透明性の王道設計！</b> 自分が積み上げた作品・学習履歴（保有効果）を可視化しつつ、解約導線も隠さないことで高い納得感と継続率を両立できます。";
+}
+
+var subNgStep = 0;
+function stepSubNg() {
+  subNgStep = (subNgStep % 2) + 1;
+  if (subNgStep === 1) {
+    document.getElementById("subNgTrust").textContent = "65%";
+    document.getElementById("subNgMeter").style.width = "65%";
+    document.getElementById("subNgLog").textContent = "①「解約ボタンがメニューの奥に隠れていて見つからない…」";
+  } else {
+    document.getElementById("subNgTrust").textContent = "100%";
+    document.getElementById("subNgMeter").style.width = "100%";
+    document.getElementById("subNgLog").textContent = "②「返金不可＆電話のみ」→ 不信感MAXで低評価レビュー＆解約トラブルへ！";
+  }
+}
+function resetSubNg() {
+  subNgStep = 0;
+  document.getElementById("subNgTrust").textContent = "20%";
+  document.getElementById("subNgMeter").style.width = "20%";
+  document.getElementById("subNgLog").textContent = "無料体験終了日…事前メールなしで980円が自動請求されました。";
+}
+function actSubOk(kind) {
+  document.getElementById("subOkScore").textContent = "100%";
+  document.getElementById("subOkMeter").style.width = "100%";
+  document.getElementById("subOkLog").textContent = kind === "keep"
+    ? "✅ 保存した作品3点と学習ログの価値に納得して継続しました！"
+    : "✅ 1タップで一時休止！データは保持されるため、またいつでも再開できます。";
+}
+
+setMode("year", document.getElementById("mYear"));
+</script>
   <script src="jns-demo-common.js" defer></script>
 </body>
 </html>

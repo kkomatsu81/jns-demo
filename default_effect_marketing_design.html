@@ -180,40 +180,101 @@
     <div class="lead">初期設定の力・オプトイン／オプトアウト・選択アーキテクチャの倫理</div>
   </header>
 
-  <!-- Interactive Simulation: Organ Donation Opt-in vs Opt-out -->
+  <!-- Interactive Simulation: 3-Tab Nudge & Dark Pattern Lab -->
   <section class="interactive-section">
-    <div class="section-badge">Interactive Demo 01</div>
-    <div class="sim-title">初期設定（デフォルト）が変える意思決定実験</div>
-    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">
-      ジョンソン＆ゴールドシュタイン（2003）の実証研究をシミュレーション。フォームの初期状態を切り替えてみましょう。
-    </p>
+    <div class="section-badge">Interactive Demo｜デフォルト効果・隠れオプション・誠実ナッジ（3タブ切替）</div>
+    <div class="sim-title">初期設定（デフォルト）が変える意思決定とダークパターン体験</div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="btnOptIn" onclick="switchMode('optin')">オプトイン方式（ドイツ・デンマーク等）</button>
-      <button class="tab-btn" id="btnOptOut" onclick="switchMode('optout')">オプトアウト方式（フランス・オーストリア等）</button>
+    <div class="jns-demo-tabs" role="tablist">
+      <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 臓器提供実験（SVG比較）</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 30秒「隠れオプション」トラップ</button>
+      <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG二重否定 vs 誠実ナッジ</button>
     </div>
 
-    <div class="demo-box">
-      <div class="form-card">
-        <div class="form-title" id="formHeader">📝 登録申請フォーム（オプトイン）</div>
-        <p style="font-size: 0.85rem; color: #475569; margin-bottom: 12px;" id="formPrompt">
-          臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。
-        </p>
-        <label class="form-item">
-          <input type="checkbox" id="checkConsent">
-          <span id="labelConsent" style="font-size: 0.88rem;">提供の意思に同意して登録する</span>
-        </label>
-        <button style="width: 100%; padding: 10px; background: var(--accent-blue); border: none; color: #ffffff; border-radius: 6px; font-weight: bold; cursor: pointer;">
-          申請を完了する
-        </button>
+    <!-- Tab 1: Organ Donation Opt-in vs Opt-out + SVG -->
+    <div class="jns-demo-panel active" id="tabPanel1">
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 10px;">
+        ジョンソン＆ゴールドシュタイン（2003）の実証研究をシミュレーション。フォームの初期状態を切り替えてみましょう。
+      </p>
+      <div class="jns-demo-mode-row" style="margin-top:0;">
+        <button type="button" class="jns-demo-mode-btn active" id="btnOptIn" onclick="switchMode('optin')">オプトイン方式（ドイツ・デンマーク等）</button>
+        <button type="button" class="jns-demo-mode-btn" id="btnOptOut" onclick="switchMode('optout')">オプトアウト方式（フランス・オーストリア等）</button>
       </div>
+      <div class="demo-box" style="margin-top:10px; padding:14px;">
+        <div class="form-card">
+          <div class="form-title" id="formHeader">📝 登録申請フォーム（オプトイン）</div>
+          <p style="font-size: 0.85rem; color: #475569; margin-bottom: 12px;" id="formPrompt">
+            臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。
+          </p>
+          <label class="form-item">
+            <input type="checkbox" id="checkConsent">
+            <span id="labelConsent" style="font-size: 0.88rem;">提供の意思に同意して登録する</span>
+          </label>
+          <button type="button" style="width: 100%; padding: 10px; background: var(--accent-blue); border: none; color: #ffffff; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            申請を完了する
+          </button>
+        </div>
 
-      <div class="stat-card">
-        <div class="stat-num" id="statRate" style="color: var(--accent-red);">12%</div>
-        <div class="stat-label">実際の国民同意率（実証データ）</div>
-        <p style="font-size: 0.8rem; color: #475569; margin-top: 10px;" id="statDesc">
-          「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。
-        </p>
+        <div class="stat-card">
+          <div class="stat-num" id="statRate" style="color: var(--accent-red);">12%</div>
+          <div class="stat-label">実際の国民同意率（実証データ）</div>
+          <p style="font-size: 0.8rem; color: #475569; margin-top: 10px;" id="statDesc">
+            「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。
+          </p>
+        </div>
+      </div>
+      <div class="jns-demo-svg-wrap">
+        <svg id="organSvg" viewBox="0 0 420 115" aria-label="オプトインとオプトアウトの同意率比較"></svg>
+      </div>
+    </div>
+
+    <!-- Tab 2: 30s Hidden Pre-ticked Option Trap -->
+    <div class="jns-demo-panel" id="tabPanel2">
+      <div style="font-weight:700; font-size:0.95rem; color:#0f2547;">EC注文確認画面（本体 2,000円）：そのまま確定するとどうなる？（よく見てチェックを外してみよう）</div>
+      <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:16px; margin-top:10px;">
+        <div style="font-weight:800; margin-bottom:8px; color:#0f2547;">🛒 ご注文内容の確認</div>
+        <div style="font-size:0.9rem; margin-bottom:10px;">・ワイヤレス充電スタンド本体：<b>2,000円（税込）</b></div>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.84rem; color:#475569; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="trapOpt1" checked> 安心延長保証プラン（+800円・月額自動更新）</label>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="trapOpt2" checked> お急ぎ便オプション（+500円）</label>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="trapOpt3" checked> 提携ショップの広告メールを受け取る</label>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="jns-demo-btn is-primary" onclick="submitSneak()">注文を確定する</button>
+          <button type="button" class="jns-demo-btn is-reset" onclick="resetSneak()">リセット（初期チェック状態に戻す）</button>
+        </div>
+        <div class="jns-demo-feedback" id="sneakOut">現在の請求予定額を確認せず「注文を確定する」を押すと…？</div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Double Negative vs Smart Default -->
+    <div class="jns-demo-panel" id="tabPanel3">
+      <div style="font-weight:700; font-size:0.95rem;">「二重否定の引っ掛けUI（NG）」と「誠実なスマートデフォルト（誠実）」を比較しよう：</div>
+      <div class="jns-demo-compare">
+        <div class="jns-demo-uibox is-ng">
+          <h3><span>❌ NG：二重否定チェックボックス</span><span class="jns-demo-pill" id="dnBadge">混乱度 大</span></h3>
+          <div style="font-size:0.84rem; color:#1e293b; background:#ffffff; border:1px solid #fecdd3; border-radius:8px; padding:10px; margin-bottom:8px;">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="dnChk" style="margin-top:4px;">
+              <span>「お知らせメールを受け取らないことを希望しない場合は、チェックを外さないでください」</span>
+            </label>
+          </div>
+          <div class="jns-demo-feedback" id="dnLog">「結局チェックを入れると届くの？届かないの？」と誤操作を誘うトリック質問です。</div>
+          <button type="button" class="jns-demo-btn is-ng" onclick="testDoubleNeg()">この状態で送信する</button>
+        </div>
+
+        <div class="jns-demo-uibox is-good">
+          <h3><span>✅ 誠実：スマートデフォルト</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+          <div style="font-size:0.84rem; color:#0f2547; background:#ffffff; border:1px solid #a7f3d0; border-radius:8px; padding:10px; margin-bottom:8px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="sdOpt1"> 広告メールを受け取る（任意・初期OFF）
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:6px;">
+              <input type="checkbox" id="sdOpt2" checked> 提出締切のリマインド通知を受け取る（1タップ解除可）
+            </label>
+          </div>
+          <div class="jns-demo-feedback" id="sdLog">有料・広告は必ずオプトイン（初期OFF）、学習支援など顧客利益になる通知だけ分かりやすく提案します。</div>
+        </div>
       </div>
     </div>
   </section>
@@ -331,38 +392,87 @@
 </div>
 
 <script>
-function switchMode(mode) {
-  const btnIn = document.getElementById('btnOptIn');
-  const btnOut = document.getElementById('btnOptOut');
-  const fHeader = document.getElementById('formHeader');
-  const fPrompt = document.getElementById('formPrompt');
-  const chk = document.getElementById('checkConsent');
-  const lbl = document.getElementById('labelConsent');
-  const sRate = document.getElementById('statRate');
-  const sDesc = document.getElementById('statDesc');
-
-  if (mode === 'optin') {
-    btnIn.classList.add('active');
-    btnOut.classList.remove('active');
-    fHeader.innerText = '📝 登録申請フォーム（オプトイン方式）';
-    fPrompt.innerText = '臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。';
-    chk.checked = false;
-    lbl.innerText = '提供の意思に同意して登録する';
-    sRate.innerText = '12%';
-    sRate.style.color = 'var(--accent-red)';
-    sDesc.innerText = '「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。';
-  } else {
-    btnOut.classList.add('active');
-    btnIn.classList.remove('active');
-    fHeader.innerText = '📝 登録申請フォーム（オプトアウト方式）';
-    fPrompt.innerText = '初期状態で臓器提供に同意となっています。拒否したい方のみチェックを入れてください。';
-    chk.checked = false;
-    lbl.innerText = '臓器提供を拒否する';
-    sRate.innerText = '99.9%';
-    sRate.style.color = 'var(--accent-green)';
-    sDesc.innerText = '初期設定を「提供する」に置くだけで、変更の手間と現状維持バイアスが働き、ほぼ全員が同意状態を維持します。';
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
   }
 }
+
+function switchMode(mode) {
+  var btnIn = document.getElementById("btnOptIn");
+  var btnOut = document.getElementById("btnOptOut");
+  var fHeader = document.getElementById("formHeader");
+  var fPrompt = document.getElementById("formPrompt");
+  var chk = document.getElementById("checkConsent");
+  var lbl = document.getElementById("labelConsent");
+  var sRate = document.getElementById("statRate");
+  var sDesc = document.getElementById("statDesc");
+
+  if (mode === "optin") {
+    btnIn.classList.add("active");
+    btnOut.classList.remove("active");
+    fHeader.textContent = "📝 登録申請フォーム（オプトイン方式）";
+    fPrompt.textContent = "臓器提供を希望される方は、以下のチェックボックスにチェックを入れてください。";
+    chk.checked = false;
+    lbl.textContent = "提供の意思に同意して登録する";
+    sRate.textContent = "12%";
+    sRate.style.color = "var(--accent-red)";
+    sDesc.textContent = "「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。";
+  } else {
+    btnOut.classList.add("active");
+    btnIn.classList.remove("active");
+    fHeader.textContent = "📝 登録申請フォーム（オプトアウト方式）";
+    fPrompt.textContent = "初期状態で臓器提供に同意となっています。拒否したい方のみチェックを入れてください。";
+    chk.checked = false;
+    lbl.textContent = "臓器提供を拒否する";
+    sRate.textContent = "99.9%";
+    sRate.style.color = "var(--accent-green)";
+    sDesc.textContent = "初期設定を「提供する」に置くだけで、変更の手間と現状維持バイアスが働き、ほぼ全員が同意状態を維持します。";
+  }
+  drawOrganSvg(mode);
+}
+
+function drawOrganSvg(mode) {
+  var c1 = mode === "optin" ? "#dc2626" : "#94a3b8";
+  var c2 = mode === "optout" ? "#059669" : "#94a3b8";
+  document.getElementById("organSvg").innerHTML =
+    '<text x="10" y="34" font-size="12" font-weight="700" fill="' + c1 + '">オプトイン（ドイツ）</text>' +
+    '<rect x="160" y="20" width="28" height="20" rx="4" fill="' + c1 + '"/>' +
+    '<text x="196" y="34" font-size="12" font-weight="700" fill="' + c1 + '">12%</text>' +
+    '<text x="10" y="80" font-size="12" font-weight="700" fill="' + c2 + '">オプトアウト（フランス）</text>' +
+    '<rect x="160" y="66" width="220" height="20" rx="4" fill="' + c2 + '"/>' +
+    '<text x="386" y="80" font-size="12" font-weight="700" fill="' + c2 + '">99.9%</text>';
+}
+
+function submitSneak() {
+  var o1 = document.getElementById("trapOpt1").checked ? 800 : 0;
+  var o2 = document.getElementById("trapOpt2").checked ? 500 : 0;
+  var o3 = document.getElementById("trapOpt3").checked;
+  var total = 2000 + o1 + o2;
+  var out = document.getElementById("sneakOut");
+  if (o1 + o2 > 0 || o3) {
+    out.innerHTML = "<b>⚠️ スニーキング被害発生！</b> 合計 <b>" + total.toLocaleString() + "円</b>（+" + (o1 + o2).toLocaleString() + "円）＋" + (o3 ? "広告メールも勝手にON" : "オプション追加") + "で確定されました！事前チェック済みボックスはダークパターンです。";
+  } else {
+    out.innerHTML = "<b>✅ トラップ回避成功！</b> 不要なオプションをすべて外し、本体価格 <b>2,000円</b> のみで確定できました。";
+  }
+}
+function resetSneak() {
+  document.getElementById("trapOpt1").checked = true;
+  document.getElementById("trapOpt2").checked = true;
+  document.getElementById("trapOpt3").checked = true;
+  document.getElementById("sneakOut").textContent = "現在の請求予定額を確認せず「注文を確定する」を押すと…？";
+}
+
+function testDoubleNeg() {
+  var chk = document.getElementById("dnChk").checked;
+  document.getElementById("dnBadge").textContent = "誤認リスク";
+  document.getElementById("dnLog").textContent = chk
+    ? "チェックを入れた＝「受け取らないことを希望しない」＝広告メールが届く設定になってしまいました！"
+    : "チェックを外した＝混乱して意図と逆の結果になりやすいトリック質問（ダークパターン）です。";
+}
+
+drawOrganSvg("optin");
 </script>
 
   <script src="jns-demo-common.js" defer></script>

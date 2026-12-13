@@ -13,19 +13,13 @@
     .hero p { color: #dbeafe; font-size: 15px; }
     .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
     .card h2 { font-size: 20px; color: #0f2547; margin-bottom: 12px; }
-    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-    .btn { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 16px; color: #1e293b; text-align: left; cursor: pointer; font-family: inherit; }
-    .btn:hover { border-color: #1d4ed8; background: #eff6ff; }
-    .btn h3 { font-size: 17px; color: #b45309; margin-bottom: 4px; }
-    .btn p { font-size: 13.5px; color: #475569; }
-    .res { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #065f46; }
     .jam-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
-    .jam-item { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: #334155; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 10px; }
-    .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; cursor: pointer; font-weight: 700; font-family: inherit; }
-    .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+    .jam-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: #334155; cursor: pointer; font-family: inherit; }
+    .jam-item:hover { border-color: #1d4ed8; background: #eff6ff; }
     .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
-    @media (max-width: 720px) { .choice-grid, .plan-grid { grid-template-columns: 1fr; } .jam-grid { grid-template-columns: repeat(3, 1fr); } }
+    .plan-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; cursor: pointer; text-align: left; font-family: inherit; }
+    .plan-card:hover { border-color: #0284c7; }
+    @media (max-width: 720px) { .plan-grid { grid-template-columns: 1fr; } .jam-grid { grid-template-columns: repeat(3, 1fr); } }
   </style>
   <link rel="stylesheet" href="jns-demo-common.css" />
 </head>
@@ -39,25 +33,66 @@
     </div>
 
     <div class="card">
-      <h2>1. 体験実験A：System 1 のワナ（バットとボール問題）</h2>
-      <p style="font-size:14px; color:#475569;">直感で3秒以内に答えてください！<strong>「バットとボールの合計は 1,100円。バットはボールより 1,000円 高い。では、ボールはいくら？」</strong></p>
-      <div class="choice-grid">
-        <button class="btn" onclick="show('r1','A')"><h3>100円！</h3><p>パッと頭に浮かんだ直感の答え</p></button>
-        <button class="btn" onclick="show('r1','B')"><h3>50円！</h3><p>一度立ち止まって検算した答え</p></button>
+      <h2>System 1/2・選択過多・誠実3案設計（3タブ切替）</h2>
+      <div class="jns-demo-tabs" role="tablist">
+        <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① バットとボール（秒数計測）</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② 18プラン vs 3プラン探索</button>
+        <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG根拠なしNo.1 vs 誠実3案</button>
       </div>
-      <div class="res" id="r1"></div>
-    </div>
 
-    <div class="card">
-      <h2>2. 選択過多 vs 比較軸つき3プラン整理デモ</h2>
-      <div class="tabs">
-        <button class="tab active" onclick="setJam('many', this)">❌ 18プラン全部並べ（迷い発生）</button>
-        <button class="tab" onclick="setJam('three', this)">✅ 比較軸つき3プラン整理（選びやすい）</button>
+      <!-- Tab 1: Bat & Ball with timer -->
+      <div class="jns-demo-panel active" id="tabPanel1">
+        <p style="font-size:0.94rem; font-weight:700; color:#0f2547;">直感で3秒以内に答えてください！<strong>「バットとボールの合計は 1,100円。バットはボールより 1,000円 高い。では、ボールはいくら？」</strong></p>
+        <div class="jns-demo-choice-grid">
+          <button type="button" class="jns-demo-choice" onclick="showBat('A', this)"><strong>100円！</strong><span>パッと頭に浮かんだ直感の答え</span></button>
+          <button type="button" class="jns-demo-choice" onclick="showBat('B', this)"><strong>50円！</strong><span>一度立ち止まって検算した答え</span></button>
+        </div>
+        <div class="jns-demo-reveal" id="r1">
+          <div id="r1Text" style="margin-bottom:10px;"></div>
+          <div class="jns-demo-svg-wrap" style="margin:0;">
+            <svg id="sysSvg" viewBox="0 0 420 110" aria-label="System 1とSystem 2の処理速度と負荷比較"></svg>
+          </div>
+        </div>
       </div>
-      <div id="jamArea"></div>
+
+      <!-- Tab 2: Jam Experiment 18 vs 3 -->
+      <div class="jns-demo-panel" id="tabPanel2">
+        <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">探索ミッション：18プランから「月額 1,240円」を探す vs 3プランから「標準 1,200円」を探す</div>
+        <div class="jns-demo-mode-row">
+          <button type="button" class="jns-demo-mode-btn active" id="jamBtnMany" onclick="setJam('many', this)">❌ 18プラン全部並べ（迷い発生）</button>
+          <button type="button" class="jns-demo-mode-btn" id="jamBtnThree" onclick="setJam('three', this)">✅ 比較軸つき3プラン整理（選びやすい）</button>
+        </div>
+        <div id="jamArea"></div>
+        <div class="jns-demo-feedback" id="jamTimeLog">ミッション：上のプランから対象を見つけてタップしてみましょう！</div>
+      </div>
+
+      <!-- Tab 3: NG Fake No.1 vs Honest 3-plan -->
+      <div class="jns-demo-panel" id="tabPanel3">
+        <div style="font-weight:700; font-size:0.95rem;">「根拠のない人気No.1乱発（NG）」と「実測データ＋3案整理（誠実）」を比較しよう：</div>
+        <div class="jns-demo-compare">
+          <div class="jns-demo-uibox is-ng">
+            <h3><span>❌ NG：全商品に「一番人気！」</span><span class="jns-demo-pill" id="no1Badge">未検証</span></h3>
+            <div style="font-size:0.84rem; color:#881337;">ユーザー不信度：<strong id="no1Trust">15%</strong></div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="no1Meter" style="width:15%;"></div></div>
+            <div class="jns-demo-feedback" id="no1Log">Aプラン「一番人気！」・Bプラン「顧客満足度No.1！」…どれも同じに見えます。</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ng" onclick="checkNo1()">🔍 No.1の調査根拠を確認する</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetNo1()">リセット</button>
+            </div>
+          </div>
+
+          <div class="jns-demo-uibox is-good">
+            <h3><span>✅ 誠実：用途別3案＋実測データ</span><span class="jns-demo-pill is-ok">透明性OK</span></h3>
+            <div style="font-size:0.86rem; color:#0f2547;">・ライト（お試し）／ <b>標準（学生の62%が選択・N=1,200）</b> ／ プロ（添削付）</div>
+            <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestNo1Meter" style="width:85%;"></div></div>
+            <div class="jns-demo-feedback" id="honestNo1Log">実測データと「誰向けか」を明記することで、System 1でも安心して選べます。</div>
+            <button type="button" class="jns-demo-btn is-ok" onclick="pickHonestNo1()">✅ 納得して標準プランを選ぶ</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  
+
   <section class="jns-ext-section" aria-label="最新カリキュラム連動セクション">
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
     <h2 class="jns-ext-title">第7回 横断マップ：応用現象 × MA・SFA（Sales Force Automation：営業支援システム）・CRM</h2>
@@ -102,46 +137,103 @@
   </section>
 
 <script>
-    function show(id, c) {
-      const el = document.getElementById(id); el.style.display = "block";
-      el.innerHTML = c === "A"
-        ? "<b>⚡ System 1（速い思考）が発動しました！</b> もしボールが100円ならバットは1,100円で合計1,200円になってしまいます。正解は <b>50円</b>（バット1,050円＋ボール50円＝1,100円）。人間の脳はまず直感で飛びつくのです！"
-        : "<b>🧠 System 2（遅い思考）で検算できました！</b> ただし実際の実験では大学生の半数以上が直感で「100円」と答えます。買い物の入口もまずSystem 1で判断されます。";
+var batStart = Date.now();
+var jamStart = Date.now();
+
+function switchTab(n) {
+  for (var i = 1; i <= 3; i++) {
+    document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+    document.getElementById("tabPanel" + i).classList.toggle("active", i === n);
+  }
+  if (n === 1) batStart = Date.now();
+  if (n === 2) jamStart = Date.now();
+}
+
+function showBat(c, btn) {
+  if (btn && btn.parentNode) {
+    btn.parentNode.querySelectorAll(".jns-demo-choice").forEach(function (b) { b.classList.remove("is-selected"); });
+    btn.classList.add("is-selected");
+  }
+  var sec = ((Date.now() - batStart) / 1000).toFixed(1);
+  var el = document.getElementById("r1");
+  el.classList.add("is-open");
+  document.getElementById("r1Text").innerHTML = (c === "A"
+    ? "<b>⚡ System 1（速い思考）が発動しました！（回答：" + sec + "秒）</b> もしボールが100円ならバットは1,100円で合計1,200円になってしまいます。正解は <b>50円</b>（バット1,050円＋ボール50円＝1,100円）。人間の脳はまず直感で飛びつくのです！"
+    : "<b>🧠 System 2（遅い思考）で検算できました！（回答：" + sec + "秒）</b> ただし実際の実験では大学生の半数以上が直感で「100円」と答えます。買い物の入口もまずSystem 1で判断されます。");
+  document.getElementById("sysSvg").innerHTML =
+    '<text x="10" y="36" font-size="12" font-weight="700" fill="#d97706">System 1（直感）</text>' +
+    '<rect x="135" y="22" width="110" height="20" rx="4" fill="#d97706"/>' +
+    '<text x="253" y="36" font-size="11" font-weight="700" fill="#d97706">速い・省エネ（誤りやすい）</text>' +
+    '<text x="10" y="78" font-size="12" font-weight="700" fill="#1d4ed8">System 2（熟慮）</text>' +
+    '<rect x="135" y="64" width="220" height="20" rx="4" fill="#1d4ed8"/>' +
+    '<text x="362" y="78" font-size="11" font-weight="700" fill="#1d4ed8">遅い・高負荷</text>';
+}
+
+function setJam(mode, btn) {
+  ["jamBtnMany", "jamBtnThree"].forEach(function (id) { document.getElementById(id).classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+  jamStart = Date.now();
+  var area = document.getElementById("jamArea");
+  if (mode === "many") {
+    var html = '<div class="jam-grid">';
+    for (var i = 1; i <= 18; i++) {
+      var price = 400 + i * 120;
+      html += '<button type="button" class="jam-item" onclick="pickJamItem(' + price + ', 1240)">プラン #' + i + '<br>月額 ' + price + '円</button>';
     }
-    function setJam(mode, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const area = document.getElementById("jamArea");
-      if (mode === "many") {
-        let html = '<div class="jam-grid">';
-        for (let i = 1; i <= 18; i++) html += `<div class="jam-item">プラン #${i}<br>月額 ${400 + i*120}円</div>`;
-        html += '</div><div style="margin-top:10px; font-size:13.5px; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 12px;">⚠ 選択肢が多すぎて違いが分からず、「あとで考えよう」と離脱しやすい状態です。</div>';
-        area.innerHTML = html;
-      } else {
-        area.innerHTML = `
-          <div class="plan-grid">
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
-              <div style="color:#64748b; font-size:12px;">まず試したい人向け</div>
-              <div style="font-size:18px; font-weight:800; color:#0f2547;">ライト｜500円</div>
-              <div style="font-size:12.5px; color:#475569; margin-top:4px;">基本機能のみ・広告あり</div>
-            </div>
-            <div style="background:#eff6ff; border:2px solid #0284c7; border-radius:10px; padding:12px;">
-              <div style="color:#0284c7; font-size:12px; font-weight:800;">★ 大学生に一番人気</div>
-              <div style="font-size:18px; font-weight:800; color:#0f2547;">標準｜1,200円</div>
-              <div style="font-size:12.5px; color:#1e293b; margin-top:4px;">全動画見放題・オフライン対応</div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
-              <div style="color:#64748b; font-size:12px;">就活・本格派向け</div>
-              <div style="font-size:18px; font-weight:800; color:#0f2547;">プロ｜2,400円</div>
-              <div style="font-size:12.5px; color:#475569; margin-top:4px;">全機能＋個別ポートフォリオ添削</div>
-            </div>
-          </div>
-          <div style="margin-top:10px; font-size:13.5px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px 12px;">✅ 「誰向けか（比較軸）」と推奨ラベルを整理するだけで、迷わず納得して選べます！</div>
-        `;
-      }
-    }
-    setJam("many", document.querySelector(".tab.active"));
-  </script>
+    html += '</div><div style="margin-top:10px; font-size:13.5px; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 12px;">⚠ 選択肢が多すぎて違いが分からず、「あとで考えよう」と離脱しやすい状態です。</div>';
+    area.innerHTML = html;
+    document.getElementById("jamTimeLog").textContent = "ミッション（18択）：「月額 1,240円」のプランを探してタップしてください！";
+  } else {
+    area.innerHTML =
+      '<div class="plan-grid">' +
+        '<button type="button" class="plan-card" onclick="pickJamItem(500, 1200)">' +
+          '<div style="color:#64748b; font-size:12px;">まず試したい人向け</div>' +
+          '<div style="font-size:18px; font-weight:800; color:#0f2547;">ライト｜500円</div>' +
+          '<div style="font-size:12.5px; color:#475569; margin-top:4px;">基本機能のみ・広告あり</div>' +
+        '</button>' +
+        '<button type="button" class="plan-card" style="background:#eff6ff; border:2px solid #0284c7;" onclick="pickJamItem(1200, 1200)">' +
+          '<div style="color:#0284c7; font-size:12px; font-weight:800;">★ 大学生に一番人気</div>' +
+          '<div style="font-size:18px; font-weight:800; color:#0f2547;">標準｜1,200円</div>' +
+          '<div style="font-size:12.5px; color:#1e293b; margin-top:4px;">全動画見放題・オフライン対応</div>' +
+        '</button>' +
+        '<button type="button" class="plan-card" onclick="pickJamItem(2400, 1200)">' +
+          '<div style="color:#64748b; font-size:12px;">就活・本格派向け</div>' +
+          '<div style="font-size:18px; font-weight:800; color:#0f2547;">プロ｜2,400円</div>' +
+          '<div style="font-size:12.5px; color:#475569; margin-top:4px;">全機能＋個別ポートフォリオ添削</div>' +
+        '</button>' +
+      '</div>' +
+      '<div style="margin-top:10px; font-size:13.5px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px 12px;">✅ 「誰向けか（比較軸）」と推奨ラベルを整理するだけで、迷わず納得して選べます！</div>';
+    document.getElementById("jamTimeLog").textContent = "ミッション（3択）：「標準 1,200円」をタップして所要時間を比べてみよう！";
+  }
+}
+
+function pickJamItem(price, target) {
+  var sec = ((Date.now() - jamStart) / 1000).toFixed(1);
+  var log = document.getElementById("jamTimeLog");
+  log.textContent = (price === target)
+    ? "✅ 発見！（所要時間：" + sec + "秒）3プラン整理だと迷う時間が激減します。"
+    : "選択：" + price + "円（目標は " + target + "円 です。探してみてください！）";
+}
+
+function checkNo1() {
+  document.getElementById("no1Badge").textContent = "根拠なし（NG）";
+  document.getElementById("no1Trust").textContent = "100%";
+  document.getElementById("no1Meter").style.width = "100%";
+  document.getElementById("no1Log").textContent = "⚠️ 調査期間も母数も記載なし！根拠のないNo.1表示は景品表示法（優良誤認）違反のリスクがあります。";
+}
+function resetNo1() {
+  document.getElementById("no1Badge").textContent = "未検証";
+  document.getElementById("no1Trust").textContent = "15%";
+  document.getElementById("no1Meter").style.width = "15%";
+  document.getElementById("no1Log").textContent = "Aプラン「一番人気！」・Bプラン「顧客満足度No.1！」…どれも同じに見えます。";
+}
+function pickHonestNo1() {
+  document.getElementById("honestNo1Meter").style.width = "100%";
+  document.getElementById("honestNo1Log").textContent = "✅ 根拠データ（N=1,200）と用途別3案の比較軸に納得して選べました！";
+}
+
+setJam("many", document.getElementById("jamBtnMany"));
+</script>
   <script src="jns-demo-common.js" defer></script>
 </body>
 </html>
