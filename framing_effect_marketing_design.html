@@ -59,7 +59,7 @@
         <div style="font-weight:800; color:var(--teal); margin-bottom:6px;">🏥 手術の説明 ＆ 🥩 食品パッケージ</div>
         <p id="attrText" style="font-size:1.05rem; font-weight:800; color:#1e293b;">
           「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>
-          「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」
+          「この牛肉は <b>赤身 75%（脂肪分 25%）</b> です」
         </p>
       </div>
       <div style="font-weight:700; font-size:0.9rem; margin-top:10px;">この表現を見て直感的にどう感じる？（タップで同一事実を確認）</div>
@@ -196,7 +196,7 @@ function setAttr(mode) {
   document.getElementById("a1").classList.toggle("active", mode === "pos");
   document.getElementById("a2").classList.toggle("active", mode === "neg");
   if (mode === "pos") {
-    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 80%（脂肪オフ）</b> です」";
+    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 75%（脂肪分 25%）</b> です」";
   } else {
     document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂身 20%</b> です」";
   }
@@ -228,7 +228,7 @@ function updateAttrReveal() {
     '<text x="247" y="33" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">生存 90% / 死亡 10%</text>' +
     '<text x="10" y="76" font-size="12" font-weight="700" fill="#0284c7">牛肉（同一事実）</text>' +
     '<rect x="130" y="62" width="208" height="18" fill="#0284c7"/><rect x="338" y="62" width="52" height="18" fill="#f59e0b"/>' +
-    '<text x="234" y="75" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">赤身 80% / 脂身 20%</text>';
+    '<text x="234" y="75" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">赤身 75% / 脂肪分 25%</text>';
 }
 
 function setPrice(mode) {
