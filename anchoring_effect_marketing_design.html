@@ -482,8 +482,8 @@
           <p>実際の定価・相場・上位プランの価値を正直に比較できる形で提示し、顧客が納得して選べる「ものさし」を提供する。</p>
         </div>
         <div class="ethics-card ethics-bad">
-          <h3>⚠️ NGなアンカリング（景品表示法違反・ダークパターン）</h3>
-          <p>一度も売ったことのない架空の元値で「通常10,000円→5,980円」と見せる行為は<strong>有利誤認表示（違法）</strong>。ブランド信頼も破壊します。</p>
+          <h3>⚠️ NGなアンカリング（景品表示法違反のおそれ・ダークパターン）</h3>
+          <p>一度も売ったことのない架空の元値で「通常10,000円→5,980円」と見せる行為は<strong>有利誤認表示となるおそれ</strong>。ブランド信頼も破壊します。</p>
         </div>
       </div>
     </section>
@@ -619,9 +619,9 @@
     }
 
     function checkMsrp() {
-      document.getElementById("msrpBadge").textContent = "有利誤認（違法）";
+      document.getElementById("msrpBadge").textContent = "有利誤認のおそれ";
       document.getElementById("msrpMeter").style.width = "100%";
-      document.getElementById("msrpLog").textContent = "⚠️ 調査結果：29,800円で売られた実績は一度もなし！架空の元値による二重価格は景品表示法違反です。";
+      document.getElementById("msrpLog").textContent = "⚠️ 調査結果：29,800円で売られた実績は一度もなし！架空の元値による二重価格は景品表示法（有利誤認）に抵触するおそれがあります。";
     }
     function resetMsrp() {
       document.getElementById("msrpBadge").textContent = "未調査";

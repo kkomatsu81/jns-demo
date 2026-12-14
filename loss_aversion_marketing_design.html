@@ -69,7 +69,7 @@
       </div>
       <div class="jns-demo-reveal" id="coinChoiceReveal"></div>
 
-      <div style="font-weight:700; font-size:0.92rem; margin-top:14px;">表の賞金額を動かして、S字価値関数（λ≒2.25）の傾きの違いを見よう：</div>
+      <div style="font-weight:700; font-size:0.92rem; margin-top:14px;">表の賞金額を動かして、S字価値関数（代表推定値 λ≒2.25・商品や文脈で変動）の傾きの違いを見よう：</div>
       <div class="jns-demo-range-row">
         <span style="font-size:0.85rem;">10,000円</span>
         <input type="range" id="winSlider" min="10000" max="30000" step="1000" value="15000" oninput="updateCoin()">
@@ -91,11 +91,11 @@
         </div>
         <div class="jns-demo-stat">
           <div class="jns-demo-stat-val" id="psychVerdict" style="color:var(--rose);">参加しない（多数派）</div>
-          <div class="jns-demo-stat-lbl">損失回避係数 λ≒2.0 での直感判定</div>
+          <div class="jns-demo-stat-lbl">損失回避（約2倍目安）での直感判定</div>
         </div>
       </div>
       <p id="coinNote" style="font-size:0.85rem; color:#475569; margin-top:12px;">
-        期待値は +2,500円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、多くの人が断る傾向があります（損失回避係数 λ≒2.25：出典 Tversky &amp; Kahneman, 1992, <em>Journal of Risk and Uncertainty</em>）。
+        期待値は +2,500円 と得なのに、「1万円失う痛み（心理的価値 -20,000相当）」が勝つため、多くの人が断る傾向があります（代表推定値 λ≒2.25・商品や文脈で変動：出典 Tversky &amp; Kahneman, 1992, <em>Journal of Risk and Uncertainty</em>）。
       </p>
     </div>
 
@@ -179,7 +179,7 @@
       <h3 style="color:var(--rose);">📉 プロスペクト理論の3大特徴</h3>
       <ul>
         <li><b>参照点依存性</b>：今の状態（参照点）と比べて「得か損か」で判断する。</li>
-        <li><b>損失回避性（λ≒2.0）</b>：失う痛みは得る喜びの約2倍強い。</li>
+        <li><b>損失回避性（約2倍目安・文脈で変動）</b>：失う痛みは得る喜びの約2倍強い。</li>
         <li><b>感応度逓減性</b>：金額が大きくなるほど差額の感覚が鈍くなる。</li>
       </ul>
     </div>
@@ -197,7 +197,7 @@
     <div class="jns-ext-badge">📌 最新カリキュラム連動：応用現象 × デジタルマーケティング実務</div>
     <h2 class="jns-ext-title">第2回① 横断マップ：FOMO × PESOモデル</h2>
     <div class="jns-ext-tags">
-      <span class="jns-ext-tag is-theory">📘 主要理論：損失回避（λ≒2.0）・プロスペクト理論①</span>
+      <span class="jns-ext-tag is-theory">📘 主要理論：損失回避（約2倍目安）・プロスペクト理論①</span>
       <span class="jns-ext-tag is-phenomenon">🔥 FOMO（取り残される不安）</span>
       <span class="jns-ext-tag is-digima">💻 デジマ③：POEM→PESOモデル基礎・配分</span>
     </div>
@@ -253,7 +253,7 @@ function pickCoinChoice(choice) {
   var rev = document.getElementById("coinChoiceReveal");
   rev.classList.add("is-open");
   rev.innerHTML = choice === "skip"
-    ? "<b>❌ 多数派の直感（損失回避）！</b> 期待値は +2,500円 とプラスなのに、「1万円を失う痛み」が「1.5万円を得る喜び」より強く感じられます（λ≒2.25）。"
+    ? "<b>❌ 多数派の直感（損失回避）！</b> 期待値は +2,500円 とプラスなのに、「1万円を失う痛み」が「1.5万円を得る喜び」より強く感じられます（目安は約2倍・代表推定値λ≒2.25）。"
     : "<b>⭕ 期待値重視の判断！</b> ただし実際の実験では、賞金が損失の約2倍（+20,000円）になるまで半数以上が参加をためらいます。下のスライダーで試してみましょう！";
 }
 

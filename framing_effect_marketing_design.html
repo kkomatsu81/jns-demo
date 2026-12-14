@@ -198,7 +198,7 @@ function setAttr(mode) {
   if (mode === "pos") {
     document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後生存率は 90%</b> です」<br>「この牛肉は <b>赤身 75%（脂肪分 25%）</b> です」";
   } else {
-    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂身 20%</b> です」";
+    document.getElementById("attrText").innerHTML = "「この手術の <b>1ヶ月後死亡率は 10%</b> です」<br>「この牛肉は <b>脂肪分 25%</b> です」";
   }
   if (document.getElementById("attrReveal").classList.contains("is-open")) updateAttrReveal();
 }
@@ -220,14 +220,14 @@ function updateAttrReveal() {
   } else {
     document.getElementById("attrMood").textContent = "⚠️ ネガティブフレーム：不安・敬遠されやすい";
     document.getElementById("attrMood").style.color = "#e11d48";
-    document.getElementById("attrNote").textContent = "数学的には90%生存＝10%死亡と完全一致ですが、「死亡」「脂身」という言葉が損失回避を強く刺激します。";
+    document.getElementById("attrNote").textContent = "数学的には90%生存＝10%死亡と完全一致ですが、「死亡」「脂肪分」という言葉が損失回避を強く刺激します。";
   }
   document.getElementById("attrSvg").innerHTML =
     '<text x="10" y="34" font-size="12" font-weight="700" fill="#0f766e">手術（同一事実）</text>' +
     '<rect x="130" y="20" width="234" height="18" fill="#0f766e"/><rect x="364" y="20" width="26" height="18" fill="#e11d48"/>' +
     '<text x="247" y="33" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">生存 90% / 死亡 10%</text>' +
     '<text x="10" y="76" font-size="12" font-weight="700" fill="#0284c7">牛肉（同一事実）</text>' +
-    '<rect x="130" y="62" width="208" height="18" fill="#0284c7"/><rect x="338" y="62" width="52" height="18" fill="#f59e0b"/>' +
+    '<rect x="130" y="62" width="195" height="18" fill="#0284c7"/><rect x="325" y="62" width="65" height="18" fill="#f59e0b"/>' +
     '<text x="234" y="75" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">赤身 75% / 脂肪分 25%</text>';
 }
 

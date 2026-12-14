@@ -219,7 +219,7 @@
           <div class="stat-num" id="statRate" style="color: var(--accent-red);">12%</div>
           <div class="stat-label">実際の国民同意率（実証データ）</div>
           <p style="font-size: 0.8rem; color: #475569; margin-top: 10px;" id="statDesc">
-            「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。
+            「チェックを入れる」というわずかな手間（フリクション）と迷いが、登録率を大きく押し下げます（ドイツ12%の例／原典のオプトイン4カ国は約4〜28%、オプトアウト国は約86〜99.9%）。
           </p>
         </div>
       </div>
@@ -298,7 +298,7 @@
       <div style="font-size: 0.9rem; line-height: 1.7; color: #1e293b;">
         <b>• Easy（簡単に）</b>：デフォルト設定を最適化し、クリック・入力を最小化。<br>
         <b>• Attractive（魅力的に）</b>：視覚的バッジやパーソナライズで注意を惹く。<br>
-        <b>• Social（社会的に）</b>：「80%の学生が選んでいます」と同調意識を促す。<br>
+        <b>• Social（社会的に）</b>：「80%の学生が選んでいます（UI例示）」と同調意識を促す。<br>
         <b>• Timely（タイムリーに）</b>：決定を下す直前の最も効果的なタイミングで提示。
       </div>
     </div>
@@ -420,7 +420,7 @@ function switchMode(mode) {
     lbl.textContent = "提供の意思に同意して登録する";
     sRate.textContent = "12%";
     sRate.style.color = "var(--accent-red)";
-    sDesc.textContent = "「チェックを入れる」というわずかな手間（フリクション）と迷いが、9割近くの人の登録を阻害してしまいます。";
+    sDesc.textContent = "「チェックを入れる」というわずかな手間（フリクション）と迷いが、登録率を大きく押し下げます（ドイツ12%の例／原典のオプトイン4カ国は約4〜28%、オプトアウト国は約86〜99.9%）。";
   } else {
     btnOut.classList.add("active");
     btnIn.classList.remove("active");

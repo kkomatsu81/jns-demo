@@ -78,7 +78,7 @@
         <div style="font-weight:700; font-size:0.95rem;">「偽期限＋長大フォーム（NG）」と「1問体験＋進捗表示（誠実）」を操作して比較しよう：</div>
         <div class="jns-demo-compare">
           <div class="jns-demo-uibox is-ng">
-            <h3><span>❌ NG：偽期限＋10項目フォーム</span><span class="jns-demo-pill" id="pbNgBadge">離脱率 75%</span></h3>
+            <h3><span>❌ NG：偽期限＋10項目フォーム</span><span class="jns-demo-pill" id="pbNgBadge">離脱率 75%（例）</span></h3>
             <div style="font-size:0.84rem; color:#881337;">先延ばし・離脱：<strong id="pbNgDrop">75%</strong></div>
             <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="pbNgMeter" style="width:75%;"></div></div>
             <div class="jns-demo-feedback" id="pbNgLog">「今すぐ登録しないと損！」と煽りつつ、入力欄が10項目も並んでいます。</div>
@@ -246,13 +246,13 @@ function upd(n) {
 sl.addEventListener("input", function (e) { upd(Number(e.target.value)); });
 
 function stepPbNg() {
-  document.getElementById("pbNgBadge").textContent = "離脱率 90%";
+  document.getElementById("pbNgBadge").textContent = "離脱率 90%（例）";
   document.getElementById("pbNgDrop").textContent = "90%";
   document.getElementById("pbNgMeter").style.width = "90%";
-  document.getElementById("pbNgLog").textContent = "「住所・電話番号・職業まで必須…あとでやろう」と9割がページを閉じました。";
+  document.getElementById("pbNgLog").textContent = "「住所・電話番号・職業まで必須…あとでやろう」と多く（例：9割イメージ）がページを閉じました。";
 }
 function resetPbNg() {
-  document.getElementById("pbNgBadge").textContent = "離脱率 75%";
+  document.getElementById("pbNgBadge").textContent = "離脱率 75%（例）";
   document.getElementById("pbNgDrop").textContent = "75%";
   document.getElementById("pbNgMeter").style.width = "75%";
   document.getElementById("pbNgLog").textContent = "「今すぐ登録しないと損！」と煽りつつ、入力欄が10項目も並んでいます。";
