@@ -36,7 +36,7 @@
 <body>
 <div class="container">
   <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
-  <header>
+  <header class="jns-demo-hero">
     <div class="tag">JNS 行動経済学 講義・体験デモ 第2回①</div>
     <h1>損失回避とプロスペクト理論</h1>
     <div class="lead">「1万円を得る喜び」より「1万円を失う痛み」が約2倍強い心理とデザイン応用</div>
@@ -77,7 +77,7 @@
       </div>
 
       <div class="jns-demo-svg-wrap">
-        <svg id="valueSvg" viewBox="0 0 460 220" aria-label="プロスペクト理論の価値関数S字カーブ"></svg>
+        <svg id="valueSvg" viewBox="0 0 460 235" aria-label="プロスペクト理論の価値関数S字カーブ"></svg>
       </div>
 
       <div class="jns-demo-stat-grid">
@@ -279,7 +279,7 @@ function updateCoin() {
 
 function drawValueSvg(w) {
   var svg = document.getElementById("valueSvg");
-  var ox = 230, oy = 95;
+  var ox = 230, oy = 96;
   var path = "";
   for (var x = -150; x <= 180; x += 6) {
     var val = x >= 0 ? Math.pow(x / 180, 0.72) * 65 : -Math.pow(-x / 150, 0.72) * 105;
@@ -290,17 +290,25 @@ function drawValueSvg(w) {
   var wy = Math.pow(wx / 180, 0.72) * 65;
   var lx = -55;
   var ly = -Math.pow(-lx / 150, 0.72) * 105;
+  var yWin = oy - wy;
+  var yLoss = oy - ly;
   svg.innerHTML =
-    '<line x1="20" y1="' + oy + '" x2="440" y2="' + oy + '" stroke="#cbd5e1" stroke-width="1.5"/>' +
-    '<line x1="' + ox + '" y1="15" x2="' + ox + '" y2="205" stroke="#cbd5e1" stroke-width="1.5"/>' +
+    '<rect x="' + (ox + lx) + '" y="' + oy + '" width="' + (-lx) + '" height="' + (-ly).toFixed(1) + '" fill="#fda4af" opacity="0.35"/>' +
+    '<rect x="' + ox + '" y="' + yWin.toFixed(1) + '" width="' + wx.toFixed(1) + '" height="' + wy.toFixed(1) + '" fill="#6ee7b7" opacity="0.35"/>' +
+    '<line x1="20" y1="' + oy + '" x2="440" y2="' + oy + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<line x1="' + ox + '" y1="18" x2="' + ox + '" y2="215" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<line x1="' + (ox + lx) + '" y1="' + yLoss.toFixed(1) + '" x2="' + ox + '" y2="' + yLoss.toFixed(1) + '" stroke="#e11d48" stroke-dasharray="4 3" stroke-width="1.2"/>' +
+    '<line x1="' + ox + '" y1="' + yWin.toFixed(1) + '" x2="' + (ox + wx).toFixed(1) + '" y2="' + yWin.toFixed(1) + '" stroke="#059669" stroke-dasharray="4 3" stroke-width="1.2"/>' +
+    '<line x1="' + (ox - 6) + '" y1="' + oy + '" x2="' + (ox - 6) + '" y2="' + yLoss.toFixed(1) + '" stroke="#e11d48" stroke-width="3"/>' +
+    '<line x1="' + (ox + 6) + '" y1="' + oy + '" x2="' + (ox + 6) + '" y2="' + yWin.toFixed(1) + '" stroke="#059669" stroke-width="3"/>' +
     '<path d="' + path + '" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>' +
-    '<circle cx="' + (ox + lx) + '" cy="' + (oy - ly).toFixed(1) + '" r="6" fill="#e11d48"/>' +
-    '<text x="' + (ox + lx - 10) + '" y="' + (oy - ly + 18).toFixed(1) + '" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">-1万円の痛み</text>' +
-    '<circle cx="' + (ox + wx).toFixed(1) + '" cy="' + (oy - wy).toFixed(1) + '" r="6" fill="#059669"/>' +
-    '<text x="' + (ox + wx) + '" y="' + (oy - wy - 10).toFixed(1) + '" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">+' + (w / 10000).toFixed(1) + '万円の喜び</text>' +
+    '<circle cx="' + (ox + lx) + '" cy="' + yLoss.toFixed(1) + '" r="6" fill="#e11d48"/>' +
+    '<text x="' + (ox + lx - 10) + '" y="' + (yLoss + 18).toFixed(1) + '" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">-1万円の痛み（深）</text>' +
+    '<circle cx="' + (ox + wx).toFixed(1) + '" cy="' + yWin.toFixed(1) + '" r="6" fill="#059669"/>' +
+    '<text x="' + (ox + wx) + '" y="' + (yWin - 10).toFixed(1) + '" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">+' + (w / 10000).toFixed(1) + '万円の喜び</text>' +
     '<text x="435" y="' + (oy - 6) + '" font-size="11" fill="#475569" text-anchor="end">利得(+)</text>' +
     '<text x="25" y="' + (oy - 6) + '" font-size="11" fill="#475569">損失(-)</text>' +
-    '<text x="' + ox + '" y="14" font-size="11" fill="#475569" text-anchor="middle">心理的価値</text>';
+    '<text x="' + ox + '" y="14" font-size="11" fill="#475569" text-anchor="middle">心理的価値（縦幅を比較）</text>';
 }
 
 var mugMode = "buyer";

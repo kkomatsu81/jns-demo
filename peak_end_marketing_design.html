@@ -210,7 +210,23 @@ function update() {
            '<text x="' + p[0].toFixed(1) + '" y="252" font-size="11" fill="#475569" text-anchor="middle">' + labels[i] + '</text>';
   }).join("");
 
-  document.getElementById("peakSvg").innerHTML = grid + '<path d="' + line + '" fill="none" stroke="#e11d48" stroke-width="3.5"/>' + dots;
+  var yAvg = pad + H - (avg / 100) * H;
+  var yMem = pad + H - (mem / 100) * H;
+  var memCol = mem < avg ? "#dc2626" : "#059669";
+  var lblAvgY = yAvg - 4;
+  var lblMemY = yMem - 4;
+  if (Math.abs(yAvg - yMem) < 14) {
+    if (yMem <= yAvg) { lblMemY = yMem - 6; lblAvgY = yAvg + 12; }
+    else { lblAvgY = yAvg - 6; lblMemY = yMem + 12; }
+  }
+
+  document.getElementById("peakSvg").innerHTML =
+    grid +
+    '<line x1="' + pad + '" y1="' + yAvg.toFixed(1) + '" x2="' + (pad + W) + '" y2="' + yAvg.toFixed(1) + '" stroke="#64748b" stroke-dasharray="5 4" stroke-width="1.5"/>' +
+    '<line x1="' + pad + '" y1="' + yMem.toFixed(1) + '" x2="' + (pad + W) + '" y2="' + yMem.toFixed(1) + '" stroke="' + memCol + '" stroke-dasharray="3 3" stroke-width="2"/>' +
+    '<text x="' + (pad + 4) + '" y="' + lblAvgY.toFixed(1) + '" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start">平均 ' + Math.round(avg) + '点</text>' +
+    '<text x="' + (pad + 4) + '" y="' + lblMemY.toFixed(1) + '" font-size="10.5" font-weight="800" fill="' + memCol + '" text-anchor="start">記憶 ' + Math.round(mem) + '点相当</text>' +
+    '<path d="' + line + '" fill="none" stroke="#e11d48" stroke-width="3.5"/>' + dots;
 }
 
 function applyPreset(a, b, c, d) {

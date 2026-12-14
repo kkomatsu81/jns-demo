@@ -139,6 +139,9 @@
 <script>
 var batStart = Date.now();
 var jamStart = Date.now();
+var bestManySec = null;
+var bestThreeSec = null;
+var currentJamMode = "many";
 
 function switchTab(n) {
   for (var i = 1; i <= 3; i++) {
@@ -170,6 +173,7 @@ function showBat(c, btn) {
 }
 
 function setJam(mode, btn) {
+  currentJamMode = mode;
   ["jamBtnMany", "jamBtnThree"].forEach(function (id) { document.getElementById(id).classList.remove("active"); });
   if (btn) btn.classList.add("active");
   jamStart = Date.now();
@@ -208,11 +212,24 @@ function setJam(mode, btn) {
 }
 
 function pickJamItem(price, target) {
-  var sec = ((Date.now() - jamStart) / 1000).toFixed(1);
+  var sec = Number(((Date.now() - jamStart) / 1000).toFixed(1));
   var log = document.getElementById("jamTimeLog");
-  log.textContent = (price === target)
-    ? "✅ 発見！（所要時間：" + sec + "秒）3プラン整理だと迷う時間が激減します。"
-    : "選択：" + price + "円（目標は " + target + "円 です。探してみてください！）";
+  if (price === target) {
+    if (currentJamMode === "many") bestManySec = sec;
+    else bestThreeSec = sec;
+    var msg = "✅ 発見！（所要時間：" + sec.toFixed(1) + "秒）";
+    if (bestManySec !== null && bestThreeSec !== null) {
+      var ratio = bestThreeSec > 0 ? (bestManySec / bestThreeSec).toFixed(1) : "1.0";
+      msg += " ｜ 📊 タイム比較：18択 " + bestManySec.toFixed(1) + "秒 vs 3択 " + bestThreeSec.toFixed(1) + "秒（約" + ratio + "倍スピーディ！）";
+    } else if (currentJamMode === "many") {
+      msg += " 次は「比較軸つき3プラン」でも測ってみましょう！";
+    } else {
+      msg += " 「18プラン全部並べ」の探索タイムとも比べてみましょう！";
+    }
+    log.textContent = msg;
+  } else {
+    log.textContent = "選択：" + price + "円（目標は " + target + "円 です。探してみてください！）";
+  }
 }
 
 function checkNo1() {

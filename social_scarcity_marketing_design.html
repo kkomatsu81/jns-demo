@@ -49,7 +49,7 @@
 <body>
 <div class="container">
   <div style="margin-bottom:12px;"><a href="index.html" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#0284c7;text-decoration:none;background:#e0f2fe;padding:5px 12px;border-radius:999px;">← 体験デモ一覧へ戻る</a></div>
-  <header>
+  <header class="jns-demo-hero">
     <div class="tag">JNS 行動経済学 講義・演習 第12回</div>
     <h1>社会的証明と希少性効果</h1>
     <div class="lead">レビュー・人気No.1・数量限定・FOMO（Fear of Missing Out：取り残される不安） の心理メカニズムとステマ規制・倫理</div>
@@ -246,12 +246,27 @@ function pickTowel(n, btn) {
 }
 
 var fakeReloads = 0;
+var fakeSec = 59;
+function renderFakeClock() {
+  var ss = fakeSec < 10 ? "0" + fakeSec : String(fakeSec);
+  document.getElementById("fakeTimer").textContent = "00:" + ss;
+}
+setInterval(function () {
+  fakeSec = fakeSec > 1 ? fakeSec - 1 : 59;
+  renderFakeClock();
+  if (fakeSec % 3 === 0) {
+    document.getElementById("fakeViewers").textContent = 41 + Math.floor(Math.random() * 18);
+  }
+}, 1000);
+
 function reloadFakeTimer() {
   fakeReloads++;
-  document.getElementById("fakeTimer").textContent = "00:59";
-  var rnd = 38 + Math.floor(Math.random() * 25);
+  var prev = fakeSec < 10 ? "00:0" + fakeSec : "00:" + fakeSec;
+  fakeSec = 59;
+  renderFakeClock();
+  var rnd = 41 + Math.floor(Math.random() * 18);
   document.getElementById("fakeViewers").textContent = rnd;
-  document.getElementById("fakeTimerLog").textContent = "再読み込み " + fakeReloads + "回目：何度開いても「残り00:59」に戻り、閲覧数もランダム（" + rnd + "人）に変わっています！";
+  document.getElementById("fakeTimerLog").textContent = "再読み込み " + fakeReloads + "回目：さきほどの「" + prev + "」が即座に「00:59」へ巻き戻り、閲覧数もランダム（" + rnd + "人）に変わっています！";
 }
 function exposeFakeTimer() {
   document.getElementById("fakeTimerLog").innerHTML = "<b>🕵️ ダークパターン（偽の緊急性）発覚！</b> リロードで戻るタイマーや架空の閲覧数は「どうせ嘘」と見抜かれ、ブランド信頼を破壊します（景品表示法の有利誤認リスク）。";

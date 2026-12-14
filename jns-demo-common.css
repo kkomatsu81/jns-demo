@@ -699,6 +699,43 @@ body.jns-projector-mode .jns-ext-proj-btn {
 .jns-demo-reveal.is-open { display: block; }
 .jns-demo-feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; font-size: 0.85rem; color: #1e293b; }
 
+/* 統一紺グラデヘッダ（.hero 系）＆タブ閲覧済み印 */
+header.jns-demo-hero {
+  background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid #1e40af;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(15, 37, 71, 0.12);
+  border-bottom: none;
+}
+header.jns-demo-hero .tag {
+  background: #e0f2fe;
+  color: #0f2547;
+  border: none;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+header.jns-demo-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  margin-bottom: 6px;
+}
+header.jns-demo-hero .lead {
+  color: #dbeafe;
+  font-size: 0.96rem;
+}
+.jns-demo-tab.is-visited::after,
+.tab-btn.is-visited::after {
+  content: " ✓";
+  font-size: 0.78em;
+  opacity: 0.88;
+}
+
 /* スマホ完全レスポンシブ対応 */
 @media (max-width: 720px) {
   body:not(.jns-is-index) {
@@ -791,5 +828,20 @@ body.jns-projector-mode .jns-ext-proj-btn {
   .jns-demo-btn,
   .jns-demo-choice {
     min-height: 44px;
+  }
+
+  header.jns-demo-hero,
+  .hero {
+    padding: 16px 16px !important;
+    margin-bottom: 14px !important;
+    text-align: left !important;
+  }
+  header.jns-demo-hero h1,
+  .hero h1 {
+    font-size: 1.32rem !important;
+  }
+  header.jns-demo-hero .lead,
+  .hero p {
+    font-size: 0.86rem !important;
   }
 }

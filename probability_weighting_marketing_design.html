@@ -272,16 +272,27 @@ function draw(pPct) {
     curve += (j === 0 ? "M" : "L") + px.toFixed(1) + " " + py.toFixed(1) + " ";
   }
   var cx = pad + p * W, cy = pad + H - w * H;
+  var cyObj = pad + H - p * H;
+  var diffPct = ((w - p) * 100);
+  var gapColor = diffPct >= 0.5 ? "#e11d48" : (diffPct <= -0.5 ? "#0284c7" : "#64748b");
+  var gapLabel = diffPct >= 0.5
+    ? "過大評価：+" + diffPct.toFixed(1) + "%（実確率より高く感じる）"
+    : (diffPct <= -0.5
+      ? "過小評価：" + diffPct.toFixed(1) + "%（実際より低く感じる）"
+      : "ほぼ一致（交差点・確実点）");
   var crossX = pad + 0.35 * W, crossY = pad + H - weight(0.35) * H;
 
   document.getElementById("probSvg").innerHTML =
     grid +
     '<line x1="' + pad + '" y1="' + (pad + H) + '" x2="' + (pad + W) + '" y2="' + pad + '" stroke="#64748b" stroke-dasharray="5 5" stroke-width="1.5"/>' +
     '<path d="' + curve + '" fill="none" stroke="#e11d48" stroke-width="3.5"/>' +
+    '<line x1="' + cx.toFixed(1) + '" y1="' + cyObj.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + gapColor + '" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<circle cx="' + cx.toFixed(1) + '" cy="' + cyObj.toFixed(1) + '" r="4.5" fill="#64748b"/>' +
     '<circle cx="' + crossX.toFixed(1) + '" cy="' + crossY.toFixed(1) + '" r="4" fill="#64748b"/>' +
-    '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8" fill="#0284c7" stroke="#0f2547" stroke-width="2"/>' +
+    '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7.5" fill="' + gapColor + '" stroke="#0f2547" stroke-width="2"/>' +
+    '<text x="' + (pad + W / 2) + '" y="22" font-size="12" font-weight="800" fill="' + gapColor + '" text-anchor="middle">' + gapLabel + '</text>' +
     '<text x="' + (pad + W / 2) + '" y="302" font-size="12" fill="#1e293b" text-anchor="middle">客観確率 p →</text>' +
-    '<text x="14" y="24" font-size="12" fill="#1e293b">体感重み π(p)</text>' +
+    '<text x="10" y="22" font-size="11" fill="#1e293b">体感 π(p)</text>' +
     '<text x="' + (pad + W - 4) + '" y="' + (pad + 18) + '" font-size="11" fill="#475569" text-anchor="end">45度線（合理的）</text>';
 }
 slider.addEventListener("input", function (e) { draw(Number(e.target.value)); });

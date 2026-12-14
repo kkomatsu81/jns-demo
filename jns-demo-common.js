@@ -458,6 +458,50 @@
     renderProgress();
   }
 
+  function initTabEnhancements() {
+    var btns = document.querySelectorAll('[id^="tabBtn"]');
+    if (!btns || btns.length < 2) return;
+
+    function markVisited(btn) {
+      if (btn) btn.classList.add("is-visited");
+    }
+
+    btns.forEach(function (btn) {
+      if (btn.classList.contains("active")) {
+        markVisited(btn);
+      }
+      btn.addEventListener("click", function () {
+        markVisited(btn);
+        var num = btn.id.replace("tabBtn", "");
+        if (/^[1-9]$/.test(num)) {
+          try {
+            window.history.replaceState(null, "", "#tab" + num);
+          } catch (e) {
+            /* ignore */
+          }
+        }
+      });
+    });
+
+    function applyTabHash() {
+      var h = window.location.hash || "";
+      var m = h.match(/^#tab([1-9])$/);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        var targetBtn = document.getElementById("tabBtn" + n);
+        if (targetBtn && typeof window.switchTab === "function") {
+          window.switchTab(n);
+          markVisited(targetBtn);
+        }
+      } else if (h === "#mug") {
+        markVisited(document.getElementById("tabBtn2"));
+      }
+    }
+
+    window.addEventListener("hashchange", applyTabHash);
+    applyTabHash();
+  }
+
   function bootstrap() {
     var currentFile = getCurrentFile();
     var lessonIdx = findLessonIndex(currentFile);
@@ -471,6 +515,7 @@
     initSilentChoiceQuizzes(markDone);
     initChoiceGridHighlights();
     initPrevNextNav(lessonIdx);
+    initTabEnhancements();
     if (isIndex) {
       initIndexProgress();
     }
