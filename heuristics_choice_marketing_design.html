@@ -58,6 +58,7 @@
       <!-- Tab 2: Jam Experiment 18 vs 3 -->
       <div class="jns-demo-panel" id="tabPanel2">
         <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">探索ミッション：18プランから「月額 1,240円」を探す vs 3プランから「標準 1,200円」を探す</div>
+        <p style="font-size:0.83rem; color:#475569; margin-top:4px;">※この体験で測っているのは「目当てのプランを探す視覚的探索負荷（所要時間）」です。実際の「選択過多（選択肢が多すぎて購買意欲が低下する現象：Iyengar &amp; Lepper, 2000）」は、比較負荷と後悔不安が重なることで起きます。</p>
         <div class="jns-demo-mode-row">
           <button type="button" class="jns-demo-mode-btn active" id="jamBtnMany" onclick="setJam('many', this)">❌ 18プラン全部並べ（迷い発生）</button>
           <button type="button" class="jns-demo-mode-btn" id="jamBtnThree" onclick="setJam('three', this)">✅ 比較軸つき3プラン整理（選びやすい）</button>
@@ -162,7 +163,7 @@ function showBat(c, btn) {
   el.classList.add("is-open");
   document.getElementById("r1Text").innerHTML = (c === "A"
     ? "<b>⚡ System 1（速い思考）が発動しました！（回答：" + sec + "秒）</b> もしボールが100円ならバットは1,100円で合計1,200円になってしまいます。正解は <b>50円</b>（バット1,050円＋ボール50円＝1,100円）。人間の脳はまず直感で飛びつくのです！"
-    : "<b>🧠 System 2（遅い思考）で検算できました！（回答：" + sec + "秒）</b> ただし実際の実験では大学生の半数以上が直感で「100円」と答えます。買い物の入口もまずSystem 1で判断されます。");
+    : "<b>🧠 System 2（遅い思考）で検算できました！（回答：" + sec + "秒）</b> ただし認知反射テスト（CRT／出典：Frederick, 2005, <em>Journal of Economic Perspectives</em>）でも、直感（System 1）に引っ張られて「10セント（本例では100円）」と誤答する参加者が多く見られました。買い物の入口もまずSystem 1で判断されます。");
   document.getElementById("sysSvg").innerHTML =
     '<text x="10" y="36" font-size="12" font-weight="700" fill="#d97706">System 1（直感）</text>' +
     '<rect x="135" y="22" width="110" height="20" rx="4" fill="#d97706"/>' +
@@ -184,7 +185,7 @@ function setJam(mode, btn) {
       var price = 400 + i * 120;
       html += '<button type="button" class="jam-item" onclick="pickJamItem(' + price + ', 1240)">プラン #' + i + '<br>月額 ' + price + '円</button>';
     }
-    html += '</div><div style="margin-top:10px; font-size:13.5px; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 12px;">⚠ 選択肢が多すぎて違いが分からず、「あとで考えよう」と離脱しやすい状態です。</div>';
+    html += '</div><div style="margin-top:10px; font-size:13.5px; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 12px;">⚠ 視覚的に探しにくい状態です。実際のECではさらに「どれが自分に合うか比較する負荷」が加わり、選択過多（買わずに離脱）が起きやすくなります。</div>';
     area.innerHTML = html;
     document.getElementById("jamTimeLog").textContent = "ミッション（18択）：「月額 1,240円」のプランを探してタップしてください！";
   } else {
