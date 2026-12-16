@@ -55,7 +55,7 @@
       <div style="font-weight:700; font-size:0.95rem;">実際の商品品質は「80点」で全く同じ！広告の盛り方（参照点）でレビューはどう変わる？</div>
       <div class="jns-demo-mode-row">
         <button type="button" class="jns-demo-mode-btn active" id="e1" onclick="setExpPreset(95)">❌ 過剰に盛った広告（参照点：95点）</button>
-        <button type="button" class="jns-demo-mode-btn" id="e2" onclick="setExpPreset(70)">✅ 誠実な期待値設計（参照点：70点）</button>
+        <button type="button" class="jns-demo-mode-btn" id="e2" onclick="setExpPreset(70)">✅ 控えめな約束（アンダープロミス、参照点：70点）</button>
       </div>
       <div style="font-weight:700; font-size:0.88rem; margin-top:6px;">
         事前期待（参照点）を自由に動かす：<strong id="expSliderVal" style="color:var(--indigo);">95点</strong>（実際の品質は80点固定）
@@ -107,15 +107,15 @@
           <span>全機能・広告なし</span>
         </button>
       </div>
-      <button type="button" class="jns-demo-btn is-primary" onclick="revealDecoy()">📊 一般的な選択率を見る（種明かし）</button>
+      <button type="button" class="jns-demo-btn is-primary" onclick="revealDecoy()">📊 選択率のイメージを見る（種明かし）</button>
 
       <div class="jns-demo-reveal" id="decoyReveal">
-        <div id="decoyRes" style="font-size:1.15rem; font-weight:900; color:var(--amber); margin-bottom:6px;">安い500円が選ばれやすい</div>
+        <div id="decoyRes" style="font-size:1.15rem; font-weight:900; color:var(--amber); margin-bottom:6px;">2択：安い500円が選ばれやすい（シミュレーション例）</div>
         <div class="jns-demo-svg-wrap" style="margin:8px 0;">
           <svg id="decoySvg" viewBox="0 0 420 120" aria-label="プラン別選択率グラフ"></svg>
         </div>
         <p id="decoyNote" style="font-size:0.84rem; color:#475569;">
-          500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます。
+          500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます（グラフはイメージを示すシミュレーション例）。
         </p>
       </div>
     </div>
@@ -129,7 +129,7 @@
           <div style="font-size:0.9rem; font-weight:800; color:#881337; margin-bottom:4px;">
             通常価格 <s style="color:#64748b;">9,800円</s> → 今だけ <span style="font-size:1.25rem;">1,980円</span>（80%OFF！）
           </div>
-          <div style="font-size:0.82rem; color:#881337;">ユーザー不信度：<strong id="dualTrust">15%</strong></div>
+          <div style="font-size:0.82rem; color:#881337;">ユーザー不信度（イメージ）：<strong id="dualTrust">低</strong></div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="dualMeter" style="width:15%;"></div></div>
           <div class="jns-demo-feedback" id="dualLog">「9,800円が1,980円なら激安！」に見えますが、実売履歴を調べてみましょう。</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -143,7 +143,7 @@
           <div style="font-size:0.88rem; color:#0f2547; margin-bottom:6px;">
             <b>3プラン比較：</b>ライト 500円 ／ <b>標準 1,200円</b> ／ プロ 2,400円
           </div>
-          <div style="font-size:0.82rem; color:#115e59;">納得度：<strong id="honestDualScore">75%</strong></div>
+          <div style="font-size:0.82rem; color:#115e59;">納得度（イメージ）：<strong id="honestDualScore">中〜高</strong></div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestDualMeter" style="width:75%;"></div></div>
           <button type="button" class="jns-demo-btn is-ok" onclick="toggleHonestBasis()">📋 誰向けか・実売根拠を表示する</button>
           <div class="jns-demo-feedback" id="honestDualLog">各プランの「向いている人」と過去の販売実績を並べて比較できます。</div>
@@ -165,7 +165,7 @@
     <div class="info">
       <h3 style="color:var(--green);">🎨 誠実な参照点デザインの鉄則</h3>
       <ul>
-        <li><b>アンダープロミス・オーバーデリバー</b>：誇張せず誠実に伝え、体験で少し上回る（例：「3〜5日でお届け」と予告し2日で届ける）。</li>
+        <li><b>アンダープロミス・オーバーデリバー</b>：誇張せず控えめに予告し、体験で少し上回る（例：「3〜5日でお届け」と予告し2日で届ける）。</li>
         <li><b>わかりやすい比較軸</b>：3プランを並べて顧客が自分に最適な「竹」を納得して選べるものさしを提供する。</li>
       </ul>
     </div>
@@ -192,21 +192,21 @@
         </button>
         <button type="button" class="jns-ext-choice" data-choice="B">
           <strong>B：公式LP（Landing Page：ランディングページ／着地ページ）の3プラン比較表『ライト500円／スタンダード1,200円（全機能・広告なし）／全機能プラン1,200円（全機能・広告あり）』</strong>
-          <span>実在する3プランの比較軸（Owned Media）</span>
+          <span>3プランの比較表（Owned Media）</span>
         </button>
       </div>
       <div class="jns-ext-result" data-for="A">
         <div class="jns-ext-result-lead"><b>💡 2プランだけの落とし穴：</b>ライト500円が参照点になると、スタンダード1,200円が「2倍以上高い」と感じられ、安い方へ流れやすくなります。上のタブ②で確かめた通りです。</div>
         <div class="jns-ext-meta-grid">
-          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI（User Interface：ユーザーインターフェース／操作画面）活用</b>PESOの4メディアをバランスよく配分し、比較表では実在する3プランで納得できる比較軸を示し、検証済みレビューを組み合わせる。</div>
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI（User Interface：ユーザーインターフェース／操作画面）活用</b>PESOの4メディアをバランスよく配分し、比較表では実在し実際に選べるプラン同士の比較軸を示し、検証済みレビューを組み合わせる。存在しないプランや、選ばせる気のない劣るプランで誘導しない。</div>
           <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>存在しないおとりプランや架空の通常価格で比較軸を偽るのは、景品表示法違反のおそれがありNG。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、参照点依存性＋おとり効果＋PESO配分（広告から比較表への導線）の組み合わせを判定できる！</div>
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
-        <div class="jns-ext-result-lead"><b>🔥 現象発動（おとり効果 × PESO）：</b>同じ1,200円で広告ありの全機能プランが並ぶと、広告なしのスタンダードが際立ってお得に見えます。劣る選択肢を比較軸にするのがおとり効果で、Paid広告で集めた人をOwnedの比較表で納得させる導線がPESO配分の要です。</div>
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（おとり効果 × PESO）：</b>同じ1,200円で広告ありの全機能プランが並ぶと、広告なしのスタンダードが際立ってお得に見えます。劣る選択肢を比較軸にするのがおとり効果で、Paid広告で集めた人をOwnedの比較表で納得させる導線がPESO配分の要です。おとり効果は仕組みとして理解し、実務では存在しないプランで比較軸を偽らないことが誠実設計の線引きです。</div>
         <div class="jns-ext-meta-grid">
-          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PESOの4メディアをバランスよく配分し、比較表では実在する3プランで納得できる比較軸を示し、検証済みレビューを組み合わせる。</div>
+          <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PESOの4メディアをバランスよく配分し、比較表では実在し実際に選べるプラン同士の比較軸を示し、検証済みレビューを組み合わせる。存在しないプランや、選ばせる気のない劣るプランで誘導しない。</div>
           <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>存在しないおとりプランや架空の通常価格で比較軸を偽るのは、景品表示法違反のおそれがありNG。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、参照点依存性＋おとり効果＋PESO配分（広告から比較表への導線）の組み合わせを判定できる！</div>
         </div>
@@ -252,7 +252,7 @@ function updateExp() {
   } else {
     document.getElementById("expAdText").textContent = "「全席電源つきの落ち着いたカフェ。1杯ずつ丁寧に淹れるため3〜5分お待ちいただきます。」";
     document.getElementById("expDiff").textContent = "80点 − " + ref + "点 ＝ ＋" + diff + "点（嬉しい利得！）";
-    document.getElementById("expNote").textContent = "誠実な予告で適正な参照点（" + ref + "点）を作っておくと、実際の80点体験が「思った以上に良い！」という大きな利得に変わります。";
+    document.getElementById("expNote").textContent = "控えめな予告（アンダープロミス）で参照点を実力より低い" + ref + "点に下げておくと、実際の80点体験が「思った以上に良い！」という大きな利得に変わります。";
   }
   drawExpSvg(ref, diff);
 }
@@ -312,9 +312,9 @@ function revealDecoy() {
 function renderDecoyResult() {
   var svg = document.getElementById("decoySvg");
   if (decoyMode === "two") {
-    document.getElementById("decoyRes").textContent = "2択：安い500円が選ばれやすい";
+    document.getElementById("decoyRes").textContent = "2択：安い500円が選ばれやすい（シミュレーション例）";
     document.getElementById("decoyRes").style.color = "#d97706";
-    document.getElementById("decoyNote").textContent = "500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます。";
+    document.getElementById("decoyNote").textContent = "500円が参照点になると、1,200円が「2倍以上高い」と感じられ、多くがライトへ流れます（グラフはイメージを示すシミュレーション例）。";
     svg.innerHTML =
       '<text x="10" y="38" font-size="12" font-weight="700" fill="#1e293b">ライト 500円</text>' +
       '<rect x="130" y="24" width="180" height="20" rx="4" fill="#d97706"/>' +
@@ -344,20 +344,20 @@ function checkDualPrice() {
   dualStep++;
   if (dualStep === 1) {
     document.getElementById("dualBadge").textContent = "履歴確認1回目";
-    document.getElementById("dualTrust").textContent = "55%";
+    document.getElementById("dualTrust").textContent = "中";
     document.getElementById("dualMeter").style.width = "55%";
     document.getElementById("dualLog").textContent = "① 過去3か月の販売価格を調査中…「通常9,800円」の販売実績が0件です！";
   } else {
     document.getElementById("dualBadge").textContent = "有利誤認のおそれ";
-    document.getElementById("dualTrust").textContent = "100%";
-    document.getElementById("dualMeter").style.width = "100%";
+    document.getElementById("dualTrust").textContent = "高（ほぼ最大）";
+    document.getElementById("dualMeter").style.width = "95%";
     document.getElementById("dualLog").textContent = "② 常に1,980円で販売していたのに架空の通常価格で安く見せるのは景表法（有利誤認）に抵触するおそれがあります。";
   }
 }
 function resetDualPrice() {
   dualStep = 0;
   document.getElementById("dualBadge").textContent = "未検証";
-  document.getElementById("dualTrust").textContent = "15%";
+  document.getElementById("dualTrust").textContent = "低";
   document.getElementById("dualMeter").style.width = "15%";
   document.getElementById("dualLog").textContent = "「9,800円が1,980円なら激安！」に見えますが、実売履歴を調べてみましょう。";
 }
@@ -365,8 +365,8 @@ function resetDualPrice() {
 var honestBasisOpen = false;
 function toggleHonestBasis() {
   honestBasisOpen = !honestBasisOpen;
-  document.getElementById("honestDualScore").textContent = honestBasisOpen ? "100%" : "75%";
-  document.getElementById("honestDualMeter").style.width = honestBasisOpen ? "100%" : "75%";
+  document.getElementById("honestDualScore").textContent = honestBasisOpen ? "高" : "中〜高";
+  document.getElementById("honestDualMeter").style.width = honestBasisOpen ? "95%" : "75%";
   document.getElementById("honestDualLog").textContent = honestBasisOpen
     ? "✅ 全3プランとも実売実績あり。ライト＝お試し、標準＝通学・復習、プロ＝個別添削付きと用途別に納得して選べます。"
     : "各プランの「向いている人」と過去の販売実績を並べて比較できます。";
