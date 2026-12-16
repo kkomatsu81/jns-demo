@@ -45,7 +45,7 @@
     <div class="sim-title">「どこを基準（参照点）にするか」で評価と選択が激変する仕組みを確かめよう</div>
 
     <div class="jns-demo-tabs" role="tablist">
-      <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 期待値（参照点）ギャップ</button>
+      <button type="button" class="jns-demo-tab active" id="tabBtn1" onclick="switchTab(1)">① 期待水準（参照点）ギャップ</button>
       <button type="button" class="jns-demo-tab" id="tabBtn2" onclick="switchTab(2)">② おとり効果（2択 vs 3択）</button>
       <button type="button" class="jns-demo-tab" id="tabBtn3" onclick="switchTab(3)">③ NG架空二重価格 vs 誠実比較UI</button>
     </div>
@@ -74,15 +74,15 @@
         <div class="preview">
           <div style="font-weight:800; color:var(--indigo); margin-bottom:6px;">📢 広告コピー（事前期待＝参照点）</div>
           <p id="expAdText" style="font-size:0.94rem; font-weight:700; color:#0f2547;">
-            「人生が変わる究極のカフェ！待ち時間ゼロで世界最高峰のラテを体験！」
+            「街で一番のカフェ！待ち時間ゼロで極上のラテを体験」
           </p>
           <div style="margin-top:8px; font-size:0.84rem; color:var(--muted);">
             実際の体験品質：<b>80点</b>（十分おいしい・5分待ち）
           </div>
         </div>
         <div class="jns-demo-stat" style="padding:16px;">
-          <div class="jns-demo-stat-val" id="expStar" style="color:var(--rose); font-size:1.75rem;">★★☆☆☆ 2.4</div>
-          <div id="expDiff" style="font-size:0.88rem; font-weight:800; color:var(--rose);">80点 − 95点 ＝ −15点（損失！）</div>
+          <div class="jns-demo-stat-val" id="expStar" style="color:var(--rose); font-size:1.75rem;">★★☆☆☆ 2.3</div>
+          <div id="expDiff" style="font-size:0.88rem; font-weight:800; color:var(--rose);">80点 − 95点 ＝ −15点（期待外れ・損失）</div>
           <p id="expNote" style="font-size:0.82rem; color:#475569; margin-top:6px;">
             品質80点の立派な店なのに、広告で参照点を95点に上げすぎたため「期待外れ（損失）」と感じられ低評価がつきます。
           </p>
@@ -127,11 +127,11 @@
         <div class="jns-demo-uibox is-ng">
           <h3><span>❌ NG：架空の二重価格</span><span class="jns-demo-pill" id="dualBadge">未検証</span></h3>
           <div style="font-size:0.9rem; font-weight:800; color:#881337; margin-bottom:4px;">
-            通常価格 <s style="color:#64748b;">9,800円</s> → 今だけ <span style="font-size:1.25rem;">1,980円</span>（80%OFF！）
+            通常価格 <s style="color:#64748b;">9,800円</s> → 今だけ <span style="font-size:1.25rem;">1,980円</span>（80%OFF）
           </div>
           <div style="font-size:0.82rem; color:#881337;">ユーザー不信度（イメージ）：<strong id="dualTrust">低</strong></div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="dualMeter" style="width:15%;"></div></div>
-          <div class="jns-demo-feedback" id="dualLog">「9,800円が1,980円なら激安！」に見えますが、実売履歴を調べてみましょう。</div>
+          <div class="jns-demo-feedback" id="dualLog">「9,800円が1,980円ならお得」に見えますが、実売履歴を調べてみましょう。</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="jns-demo-btn is-ng" onclick="checkDualPrice()">🔍 価格の履歴を確認する</button>
             <button type="button" class="jns-demo-btn is-reset" onclick="resetDualPrice()">リセット</button>
@@ -159,14 +159,15 @@
       <ul>
         <li><b>現状（Status Quo）</b>：今持っているお金・今の使い慣れたサービス。</li>
         <li><b>事前期待（Expectation）</b>：広告コピー・口コミ・配送予定日の予告。</li>
-        <li><b>比較対象（Comparison）</b>：隣に並んだ上位プラン・競合商品の価格。</li>
+        <li><b>比較対象（Comparison）</b>：同じ画面に並んだ別のプラン・競合商品の価格（例：同額で機能が劣るプラン）。</li>
       </ul>
+      <p style="font-size:0.86rem; color:#334155; margin-top:10px;"><b>プロスペクト理論の価値関数：</b>人は参照点より上（利得）より下（損失）の痛みを強く感じる（損失回避）ため、参照点の上下で感じ方は非対称になります。</p>
     </div>
     <div class="info">
       <h3 style="color:var(--green);">🎨 誠実な参照点デザインの鉄則</h3>
       <ul>
         <li><b>アンダープロミス・オーバーデリバー</b>：誇張せず控えめに予告し、体験で少し上回る（例：「3〜5日でお届け」と予告し2日で届ける）。</li>
-        <li><b>わかりやすい比較軸</b>：3プランを並べて顧客が自分に最適な「竹」を納得して選べるものさしを提供する。</li>
+        <li><b>わかりやすい比較軸</b>：各プランの用途と価格差を明示し、顧客が自分に合ったプランを納得して選べるものさしを提供する。</li>
       </ul>
     </div>
   </div>
@@ -188,26 +189,26 @@
       <div class="jns-ext-choices">
         <button type="button" class="jns-ext-choice" data-choice="A">
           <strong>A：Paid広告の2プラン提示『ライト月額500円（広告あり・基本機能）／スタンダード月額1,200円（全機能・広告なし）』</strong>
-          <span>比較軸のない2プラン提示（Paid Media）</span>
+          <span>劣る選択肢を並べない2プラン提示（Paid Media／媒体もプラン構成もBと異なる）</span>
         </button>
         <button type="button" class="jns-ext-choice" data-choice="B">
-          <strong>B：公式LP（Landing Page：ランディングページ／着地ページ）の3プラン比較表『ライト500円／スタンダード1,200円（全機能・広告なし）／全機能プラン1,200円（全機能・広告あり）』</strong>
-          <span>3プランの比較表（Owned Media）</span>
+          <strong>B：公式LP（Landing Page：ランディングページ／着地ページ）の3プラン比較表『ライト500円／スタンダード1,200円（全機能・広告なし）／全機能プラン（広告あり）1,200円』</strong>
+          <span>おとり入りの3プラン比較表（Owned Media／媒体と比較構成を同時に変更）</span>
         </button>
       </div>
       <div class="jns-ext-result" data-for="A">
         <div class="jns-ext-result-lead"><b>💡 2プランだけの落とし穴：</b>ライト500円が参照点になると、スタンダード1,200円が「2倍以上高い」と感じられ、安い方へ流れやすくなります。上のタブ②で確かめた通りです。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI（User Interface：ユーザーインターフェース／操作画面）活用</b>PESOの4メディアをバランスよく配分し、比較表では実在し実際に選べるプラン同士の比較軸を示し、検証済みレビューを組み合わせる。存在しないプランや、選ばせる気のない劣るプランで誘導しない。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>存在しないおとりプランや架空の通常価格で比較軸を偽るのは、景品表示法違反のおそれがありNG。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>架空の通常価格による二重価格は景品表示法（有利誤認表示）のおそれ、実在しない・実際は選べないおとりプランを並べる表示は景品表示法（おとり広告等）のおそれがありNG。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、参照点依存性＋おとり効果＋PESO配分（広告から比較表への導線）の組み合わせを判定できる！</div>
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
-        <div class="jns-ext-result-lead"><b>🔥 現象発動（おとり効果 × PESO）：</b>同じ1,200円で広告ありの全機能プランが並ぶと、広告なしのスタンダードが際立ってお得に見えます。劣る選択肢を比較軸にするのがおとり効果で、Paid広告で集めた人をOwnedの比較表で納得させる導線がPESO配分の要です。おとり効果は仕組みとして理解し、実務では存在しないプランで比較軸を偽らないことが誠実設計の線引きです。</div>
+        <div class="jns-ext-result-lead"><b>🔥 現象発動（おとり効果 × PESO）：</b>同じ1,200円で「全機能プラン（広告あり）」が並ぶと、広告なしのスタンダードが際立ってお得に見えます。劣る選択肢を比較軸にするのがおとり効果で、Paid広告で集めた人をOwnedの比較表で納得させる導線がPESO配分の要です（※この体験ではPaid→Ownedの媒体と、2択→3択の比較構成の両方を変えています）。実務では存在しないプランで比較軸を偽らないことが誠実設計の線引きです。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PESOの4メディアをバランスよく配分し、比較表では実在し実際に選べるプラン同士の比較軸を示し、検証済みレビューを組み合わせる。存在しないプランや、選ばせる気のない劣るプランで誘導しない。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>存在しないおとりプランや架空の通常価格で比較軸を偽るのは、景品表示法違反のおそれがありNG。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>架空の通常価格による二重価格は景品表示法（有利誤認表示）のおそれ、実在しない・実際は選べないおとりプランを並べる表示は景品表示法（おとり広告等）のおそれがありNG。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、参照点依存性＋おとり効果＋PESO配分（広告から比較表への導線）の組み合わせを判定できる！</div>
         </div>
       </div>
@@ -233,12 +234,14 @@ function setExpPreset(val) {
 function updateExp() {
   var ref = parseInt(document.getElementById("expSlider").value, 10);
   document.getElementById("expSliderVal").textContent = ref + "点";
-  document.getElementById("e1").classList.toggle("active", ref >= 85);
-  document.getElementById("e2").classList.toggle("active", ref < 80);
+  document.getElementById("e1").classList.toggle("active", ref > 80);
+  document.getElementById("e2").classList.toggle("active", ref <= 80);
 
   var diff = 80 - ref;
-  var star = Math.max(1.2, Math.min(5.0, 3.6 + diff * 0.09)).toFixed(1);
-  var starsStr = diff >= 5 ? "★★★★★ " : (diff >= 0 ? "★★★★☆ " : "★★☆☆☆ ");
+  var starNum = Math.max(1.2, Math.min(5.0, 3.6 + diff * 0.09));
+  var star = starNum.toFixed(1);
+  var filled = Math.round(starNum);
+  var starsStr = "★★★★★".slice(0, filled) + "☆☆☆☆☆".slice(0, 5 - filled) + " ";
   var color = diff >= 0 ? "#059669" : "#e11d48";
 
   document.getElementById("expStar").textContent = starsStr + star;
@@ -246,12 +249,12 @@ function updateExp() {
   document.getElementById("expDiff").style.color = color;
 
   if (diff < 0) {
-    document.getElementById("expAdText").textContent = "「人生が変わる究極のカフェ！待ち時間ゼロで世界最高峰のラテを体験！」";
-    document.getElementById("expDiff").textContent = "80点 − " + ref + "点 ＝ " + diff + "点（損失！）";
+    document.getElementById("expAdText").textContent = "「街で一番のカフェ！待ち時間ゼロで極上のラテを体験」";
+    document.getElementById("expDiff").textContent = "80点 − " + ref + "点 ＝ " + diff + "点（期待外れ・損失）";
     document.getElementById("expNote").textContent = "品質80点の立派な店なのに、広告で参照点を" + ref + "点に上げすぎたため「期待外れ（損失）」と感じられ低評価がつきます。";
   } else {
     document.getElementById("expAdText").textContent = "「全席電源つきの落ち着いたカフェ。1杯ずつ丁寧に淹れるため3〜5分お待ちいただきます。」";
-    document.getElementById("expDiff").textContent = "80点 − " + ref + "点 ＝ ＋" + diff + "点（嬉しい利得！）";
+    document.getElementById("expDiff").textContent = "80点 − " + ref + "点 ＝ ＋" + diff + "点（利得）";
     document.getElementById("expNote").textContent = "控えめな予告（アンダープロミス）で参照点を実力より低い" + ref + "点に下げておくと、実際の80点体験が「思った以上に良い！」という大きな利得に変わります。";
   }
   drawExpSvg(ref, diff);
@@ -293,7 +296,7 @@ function setDecoy(mode) {
     box.innerHTML =
       '<button type="button" class="jns-demo-choice" onclick="pickDecoyChoice(\'light\', this)"><strong>ライト：月額 500円</strong><span>広告あり・基本機能のみ</span></button>' +
       '<button type="button" class="jns-demo-choice" onclick="pickDecoyChoice(\'std\', this)"><strong>スタンダード：月額 1,200円</strong><span>全機能・広告なし</span></button>' +
-      '<button type="button" class="jns-demo-choice" onclick="pickDecoyChoice(\'decoy\', this)"><strong>全機能プラン：月額 1,200円</strong><span>全機能・広告あり</span></button>';
+      '<button type="button" class="jns-demo-choice" onclick="pickDecoyChoice(\'decoy\', this)"><strong>全機能プラン（広告あり）：月額 1,200円</strong><span>機能は標準と同じで広告のみあり</span></button>';
   }
   if (decoyRevealed) renderDecoyResult();
 }
@@ -323,9 +326,9 @@ function renderDecoyResult() {
       '<rect x="130" y="66" width="98" height="20" rx="4" fill="#1d4ed8"/>' +
       '<text x="236" y="80" font-size="12" font-weight="700" fill="#1d4ed8">35%</text>';
   } else {
-    document.getElementById("decoyRes").textContent = "3択：スタンダード1,200円が約6割に（シミュレーション例）！";
+    document.getElementById("decoyRes").textContent = "3択：スタンダード1,200円が約6割に（シミュレーション例）";
     document.getElementById("decoyRes").style.color = "#059669";
-    document.getElementById("decoyNote").textContent = "同じ1,200円で広告ありの全機能プランと比べると、広告なしのスタンダードが際立ってお得に見えます。誰も選ばない劣る選択肢が、狙いの選択肢の魅力を上げるのがおとり効果（非対称に支配される選択肢）です。真ん中を選ぶ極端の回避（松竹梅）とは別の仕組みです。";
+    document.getElementById("decoyNote").textContent = "同じ1,200円で「全機能プラン（広告あり）」と比べると、広告なしのスタンダードが際立ってお得に見えます。誰も選ばない劣る選択肢が、狙いの選択肢の魅力を上げるのがおとり効果（非対称に支配される選択肢）です。真ん中を選ぶ極端の回避（松竹梅）とは別の仕組みです。";
     svg.innerHTML =
       '<text x="6" y="28" font-size="11" font-weight="700" fill="#1e293b">ライト 500円</text>' +
       '<rect x="164" y="14" width="82" height="18" rx="4" fill="#94a3b8"/>' +
@@ -346,7 +349,7 @@ function checkDualPrice() {
     document.getElementById("dualBadge").textContent = "履歴確認1回目";
     document.getElementById("dualTrust").textContent = "中";
     document.getElementById("dualMeter").style.width = "55%";
-    document.getElementById("dualLog").textContent = "① 過去3か月の販売価格を調査中…「通常9,800円」の販売実績が0件です！";
+    document.getElementById("dualLog").textContent = "① 販売価格の履歴を調査中…「通常9,800円」の販売実績が確認できません。";
   } else {
     document.getElementById("dualBadge").textContent = "有利誤認のおそれ";
     document.getElementById("dualTrust").textContent = "高（ほぼ最大）";
@@ -359,7 +362,7 @@ function resetDualPrice() {
   document.getElementById("dualBadge").textContent = "未検証";
   document.getElementById("dualTrust").textContent = "低";
   document.getElementById("dualMeter").style.width = "15%";
-  document.getElementById("dualLog").textContent = "「9,800円が1,980円なら激安！」に見えますが、実売履歴を調べてみましょう。";
+  document.getElementById("dualLog").textContent = "「9,800円が1,980円ならお得」に見えますが、実売履歴を調べてみましょう。";
 }
 
 var honestBasisOpen = false;
@@ -368,7 +371,7 @@ function toggleHonestBasis() {
   document.getElementById("honestDualScore").textContent = honestBasisOpen ? "高" : "中〜高";
   document.getElementById("honestDualMeter").style.width = honestBasisOpen ? "95%" : "75%";
   document.getElementById("honestDualLog").textContent = honestBasisOpen
-    ? "✅ 全3プランとも実売実績あり。ライト＝お試し、標準＝通学・復習、プロ＝個別添削付きと用途別に納得して選べます。"
+    ? "✅ 全3プランとも実売実績あり。ライト＝お試し（広告あり）、標準＝全講座見放題（広告なし）、プロ＝個別添削付きと用途別に納得して選べます。"
     : "各プランの「向いている人」と過去の販売実績を並べて比較できます。";
 }
 
