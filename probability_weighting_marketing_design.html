@@ -37,7 +37,7 @@
     <div class="hero">
       <div class="tag">第4回 インタラクティブ体験デモ（プロスペクト理論③）</div>
       <h1>確率加重関数とマーケティングデザイン</h1>
-      <p>客観確率（p）と脳の体感確率（π(p)）の「逆S字のズレ」と、四重パターンを動かして体験しよう！</p>
+      <p>客観確率（p）と意思決定の重み（確率加重 π(p)）の「逆S字のズレ」と、四重パターンを動かして体験しよう！</p>
     </div>
 
     <div class="card">
@@ -70,7 +70,7 @@
             </div>
             <div class="metric-row">
               <div class="metric"><div class="label">客観的な確率 p</div><div class="val" id="objVal">5%</div></div>
-              <div class="metric"><div class="label">脳の体感確率 π(p)</div><div class="val sub" id="subVal">13.2%</div></div>
+              <div class="metric"><div class="label">意思決定の重み π(p)</div><div class="val sub" id="subVal">13.2%</div></div>
             </div>
             <div class="explain" id="expText"></div>
           </div>
@@ -196,7 +196,7 @@
       <p class="jns-ext-prompt">新サービスのお試しキャンペーン。より多くの人がクリックしやすい案内はどっち？</p>
       <div class="jns-ext-choices">
         <button type="button" class="jns-ext-choice" data-choice="A">
-          <strong>A：『抽選で5名様に10,000円相当のギフトが当たる！』</strong>
+          <strong>A：『応募者1,000人中5名様（当選率0.5%）に10,000円相当のギフトが当たる！』</strong>
           <span>低確率の高額賞品（可能性効果）</span>
         </button>
         <button type="button" class="jns-ext-choice" data-choice="B">
@@ -252,7 +252,7 @@ function draw(pPct) {
   var exp = document.getElementById("expText");
   if (pPct === 0) exp.innerHTML = "<b>0%（絶対なし）</b>：ここから1%になるだけで脳の重みは一気に跳ね上がります。";
   else if (pPct <= 15) exp.innerHTML = "<b>🔥 可能性効果（低確率の過大評価）</b>：実際の <b>約" + (w / p).toFixed(1) + "倍</b> に感じています！抽選・ガチャ・スマホ補償が動く理由です。";
-  else if (pPct <= 38) exp.innerHTML = "<b>↗ 交差点ゾーン</b>：客観確率と体感確率がほぼ一致する領域（約35%付近）。";
+  else if (pPct <= 38) exp.innerHTML = "<b>↗ 交差点ゾーン</b>：客観確率と意思決定の重み（π(p)）がほぼ一致する領域（約35%付近）。";
   else if (pPct < 90) exp.innerHTML = "<b>↘ 中〜高確率の過小評価</b>：実際より低く感じやすく、『80%成功』でも不安が残ります。";
   else if (pPct < 100) exp.innerHTML = "<b>⚠️ 99%の壁</b>：残り1〜5%の失敗不安が大きく、100%との間に巨大な壁があります。";
   else exp.innerHTML = "<b>✅ 100%（確実性効果）</b>：不安ゼロ！『100%全額返金保証』『全員プレゼント』が圧倒的に効きます。";
@@ -292,7 +292,7 @@ function draw(pPct) {
     '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7.5" fill="' + gapColor + '" stroke="#0f2547" stroke-width="2"/>' +
     '<text x="' + (pad + W / 2) + '" y="22" font-size="12" font-weight="800" fill="' + gapColor + '" text-anchor="middle">' + gapLabel + '</text>' +
     '<text x="' + (pad + W / 2) + '" y="302" font-size="12" fill="#1e293b" text-anchor="middle">客観確率 p →</text>' +
-    '<text x="10" y="22" font-size="11" fill="#1e293b">体感 π(p)</text>' +
+    '<text x="10" y="22" font-size="11" fill="#1e293b">重み π(p)</text>' +
     '<text x="' + (pad + W - 4) + '" y="' + (pad + 18) + '" font-size="11" fill="#475569" text-anchor="end">45度線（合理的）</text>';
 }
 slider.addEventListener("input", function (e) { draw(Number(e.target.value)); });
@@ -334,7 +334,7 @@ function pullNgGacha() {
   document.getElementById("gachaMeter").style.width = trust + "%";
   document.getElementById("gachaLog").textContent = gachaPulls < 4
     ? "ハズレ…（実際の確率は1%以下ですが、確率表記がないため『次は当たるかも』と錯覚します）"
-    : "累計" + spent.toLocaleString() + "円消費しても当たらず…「超絶UP！」の根拠がない表記は景表法・信頼低下のリスク大です。";
+    : "累計" + spent.toLocaleString() + "円消費しても当たらず…「超絶UP！」のように実際の確率や上昇幅と異なる表示で著しく有利と誤認させる場合は、景品表示法（有利誤認表示）のおそれや信頼低下のリスクがあります。";
 }
 function resetNgGacha() {
   gachaPulls = 0;
