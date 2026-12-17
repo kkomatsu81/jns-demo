@@ -74,11 +74,11 @@
         <button type="button" class="jns-demo-mode-btn" id="towelExp2Btn" onclick="setTowelExp(2)">実験2：自分に近い他者（この部屋）</button>
       </div>
       <div class="jns-demo-choice-grid" id="towelChoices" style="grid-template-columns: repeat(2, 1fr);">
-        <button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)">
+        <button type="button" class="jns-demo-choice" onclick="pickTowel(1, this)">
           <strong>① 環境保護のお願い</strong>
           <span>「水と電力を守りましょう」</span>
         </button>
-        <button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)">
+        <button type="button" class="jns-demo-choice" onclick="pickTowel(2, this)">
           <strong>② 他の宿泊客の75％</strong>
           <span>「他の宿泊客の75％が再利用」</span>
         </button>
@@ -229,14 +229,14 @@ function setTowelExp(exp) {
   if (exp === 1) {
     grid.style.gridTemplateColumns = "repeat(2, 1fr)";
     grid.innerHTML =
-      '<button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)"><strong>① 環境保護のお願い</strong><span>「水と電力を守りましょう」</span></button>' +
-      '<button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)"><strong>② 他の宿泊客の75％</strong><span>「他の宿泊客の75％が再利用」</span></button>';
+      '<button type="button" class="jns-demo-choice" onclick="pickTowel(1, this)"><strong>① 環境保護のお願い</strong><span>「水と電力を守りましょう」</span></button>' +
+      '<button type="button" class="jns-demo-choice" onclick="pickTowel(2, this)"><strong>② 他の宿泊客の75％</strong><span>「他の宿泊客の75％が再利用」</span></button>';
   } else {
     grid.style.gridTemplateColumns = "repeat(3, 1fr)";
     grid.innerHTML =
-      '<button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)"><strong>① 環境保護（正論）</strong><span>「環境のためにご協力ください」</span></button>' +
-      '<button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)"><strong>② 他の社会的証明条件</strong><span>一般の宿泊客・市民などの平均</span></button>' +
-      '<button type="button" class="jns-demo-choice" id="t3" onclick="pickTowel(3, this)"><strong>③ この部屋の75％</strong><span>「この部屋に泊まった人の75％」</span></button>';
+      '<button type="button" class="jns-demo-choice" onclick="pickTowel(1, this)"><strong>① 環境保護（正論）</strong><span>「環境のためにご協力ください」</span></button>' +
+      '<button type="button" class="jns-demo-choice" onclick="pickTowel(2, this)"><strong>② 他の社会的証明条件</strong><span>一般の宿泊客・市民などの平均</span></button>' +
+      '<button type="button" class="jns-demo-choice" onclick="pickTowel(3, this)"><strong>③ この部屋の75％</strong><span>「この部屋に泊まった人の75％」</span></button>';
   }
 }
 
