@@ -333,16 +333,13 @@
     return markDone;
   }
 
-  function initPrevNextNav(lessonIdx) {
-    if (lessonIdx === -1) return;
-    if (document.querySelector(".jns-ext-nav")) return;
-
+  function createPrevNextNav(lessonIdx, includeIndexLink, position) {
     var prev = lessonIdx > 0 ? LESSONS[lessonIdx - 1] : null;
     var next = lessonIdx < LESSONS.length - 1 ? LESSONS[lessonIdx + 1] : null;
 
     var nav = document.createElement("nav");
-    nav.className = "jns-ext-nav";
-    nav.setAttribute("aria-label", "前後回ナビゲーション");
+    nav.className = "jns-ext-nav " + (position === "top" ? "jns-ext-nav-top" : "jns-ext-nav-bottom");
+    nav.setAttribute("aria-label", position === "top" ? "前後回ナビゲーション（上部）" : "前後回ナビゲーション（下部）");
 
     if (prev) {
       var aPrev = document.createElement("a");
@@ -356,11 +353,17 @@
       nav.appendChild(spPrev);
     }
 
-    var aIdx = document.createElement("a");
-    aIdx.className = "jns-ext-nav-link is-index";
-    aIdx.href = "index.html";
-    aIdx.textContent = "📋 体験デモ一覧";
-    nav.appendChild(aIdx);
+    if (includeIndexLink) {
+      var aIdx = document.createElement("a");
+      aIdx.className = "jns-ext-nav-link is-index";
+      aIdx.href = "index.html";
+      aIdx.textContent = "📋 体験デモ一覧";
+      nav.appendChild(aIdx);
+    } else {
+      var spCenter = document.createElement("span");
+      spCenter.className = "jns-ext-nav-spacer";
+      nav.appendChild(spCenter);
+    }
 
     if (next) {
       var aNext = document.createElement("a");
@@ -374,11 +377,26 @@
       nav.appendChild(spNext);
     }
 
-    var footer = document.querySelector("footer");
-    if (footer && footer.parentElement) {
-      footer.parentElement.insertBefore(nav, footer);
-    } else {
-      document.body.appendChild(nav);
+    return nav;
+  }
+
+  function initPrevNextNav(lessonIdx) {
+    if (lessonIdx === -1) return;
+
+    var topbar = document.querySelector(".jns-ext-topbar");
+    if (topbar && topbar.parentElement && !document.querySelector(".jns-ext-nav-top")) {
+      var topNav = createPrevNextNav(lessonIdx, false, "top");
+      topbar.parentElement.insertBefore(topNav, topbar.nextSibling);
+    }
+
+    if (!document.querySelector(".jns-ext-nav-bottom")) {
+      var bottomNav = createPrevNextNav(lessonIdx, true, "bottom");
+      var footer = document.querySelector("footer");
+      if (footer && footer.parentElement) {
+        footer.parentElement.insertBefore(bottomNav, footer);
+      } else {
+        document.body.appendChild(bottomNav);
+      }
     }
   }
 
