@@ -64,8 +64,9 @@
             <div><label><span>④ 見送り・完了画面（エンド）</span><span id="v3">90</span></label><input type="range" id="s3" min="10" max="100" value="90" /></div>
             <div class="scores">
               <div class="sc"><div class="l">全体の単純平均</div><div class="v" id="avgSc" style="color:#475569;">80点</div></div>
-              <div class="sc"><div class="l">記憶の星評価（ピークエンド）</div><div class="v" id="memSc">★ 4.7</div></div>
+              <div class="sc"><div class="l">記憶の星評価（モデル例）</div><div class="v" id="memSc">★ 4.7</div></div>
             </div>
+            <div style="font-size:0.76rem; color:#475569; margin-top:6px;">※授業用の簡易モデル例（（ピーク＋エンド）÷2 を★1〜5換算）。本デモではいずれかの工程が40点未満のとき「強い不快（マイナス・ピーク）」として扱う独自ルールを採用しています。</div>
             <div class="note" id="diag"></div>
           </div>
         </div>
@@ -243,7 +244,7 @@ function pickPeakQuiz(choice, btn) {
   }
   document.getElementById("peakQuizRev").classList.add("is-open");
   document.getElementById("peakQuizText").innerHTML = choice === "B"
-    ? "<b>✅ 正解！B店が圧勝します。</b> 単純平均は同じ75点でも、記憶は「ピーク（90点）＋エンド（90点）」で決まるため、B店のほうが★4.6以上の高評価になりやすいのです。"
+    ? "<b>✅ 正解！B店が圧勝します。</b> 単純平均は同じ75点でも、記憶は「ピーク（90点）＋エンド（90点）」の影響を強く受けるため、モデル例上もB店の方が★4.6相当の高評価になりやすいイメージです（実際は文脈により変動）。"
     : "<b>💡 実はB店が圧倒的に記憶に残ります！</b> 全部75点のA店は平均75点でも印象が薄く、後半90点＋見送り90点のB店が選ばれやすくなります。";
   document.getElementById("peakCompSvg").innerHTML =
     '<line x1="35" y1="20" x2="35" y2="115" stroke="#cbd5e1"/><line x1="35" y1="115" x2="395" y2="115" stroke="#cbd5e1"/>' +
