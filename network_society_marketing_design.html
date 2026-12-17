@@ -122,7 +122,7 @@
         </div>
       </div>
       <p id="netNote" style="font-size:0.88rem; color:#334155; margin-top:12px;">
-        利用者が10人から100人（10倍）になると、つながりの組合せは45通りから4,950通り（110倍）へ急増します。EC（Electronic Commerce：電子商取引）マーケットプレイスでは「買い手×売り手」が互いに増え合う間接ネットワーク効果も働きます。
+        利用者が10人から100人（10倍）になると、つながりの組合せは45通りから4,950通り（110倍）へ急増します。EC（Electronic Commerce：電子商取引）マーケットプレイスでは「買い手×売り手」が互いに増え合う間接ネットワーク効果も働きます（※組合せ数の増加は理論上の前提モデルであり、スパム増加や混雑等により実際の価値が組合せ数に比例して増え続けるとは限りません）。
       </p>
     </div>
 
@@ -211,7 +211,7 @@
         <div class="jns-ext-result-lead"><b>⚠️ ローチモーテル（解約迷路）の罠：</b>短期の売上は残っても、SNSでの悪評・解約苦情・規制リスクが急増し、長期的には顧客を失います。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>Web集客8施策で人を集めても、接客UI（解約・休止の分かりやすさ）が悪いと「穴の空いたバケツ」になります。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ（事実性違反）や、解約妨害（退出可能性違反）は国内外で規制対象です。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ等の誤認を招く表示は景品表示法等の問題となるおそれがあり、解約妨害は特定商取引法等の規制対象やEUのDSA（デジタルサービス法）等で問題視される場合があります（適用法規は国や事案により異なります）。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第1回は「ネット社会の舞台（3大構造）× 倫理4基準（事実性・透明性・退出可能性・顧客利益）」の土台として押さえよう！</div>
         </div>
       </div>
@@ -219,7 +219,7 @@
         <div class="jns-ext-result-lead"><b>✅ 誠実なフリーミアム／サブスク設計：</b>終了3日前の事前通知（透明性）と申込同階層の解約導線（退出可能性）により、納得して継続・再登録する顧客が増えます。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>集客施策（SEO・SNS・広告）と接客施策（LPO・EFO・UI改善）を掛け算し、KGI/KPIをGA4で計測してPDCAを回します。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ（事実性違反）や、解約妨害（退出可能性違反）は国内外で規制対象です。</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>偽の未読バッジ等の誤認を招く表示は景品表示法等の問題となるおそれがあり、解約妨害は特定商取引法等の規制対象やEUのDSA（デジタルサービス法）等で問題視される場合があります（適用法規は国や事案により異なります）。</div>
           <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第1回は「ネット社会の舞台（3大構造）× 倫理4基準（事実性・透明性・退出可能性・顧客利益）」の土台として押さえよう！</div>
         </div>
       </div>
@@ -342,7 +342,7 @@ function stepRoach() {
   roachStage = (roachStage % 3) + 1;
   document.getElementById("roachCount").textContent = roachTaps + "回タップ";
   if (roachStage === 1) {
-    document.getElementById("roachText").textContent = "① 確認シェイミング：解約すると全履歴と特典が即消去されます。本当によいですか？";
+    document.getElementById("roachText").textContent = "① 確認シェイミング：「いいえ、成長の機会を手放して損をします」と罪悪感を煽るボタン表示！";
     document.getElementById("roachNextBtn").textContent = "損をしてでも次へ進む";
   } else if (roachStage === 2) {
     document.getElementById("roachText").textContent = "② 解約理由アンケート（全5問）の入力が必須です…";
