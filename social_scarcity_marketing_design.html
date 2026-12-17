@@ -68,8 +68,12 @@
 
     <!-- Tab 1: Hotel Towel Experiment + SVG -->
     <div class="jns-demo-panel active" id="tabPanel1">
-      <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">まず直感で選ぼう：宿泊客が最もタオルを再利用した案内カードはどれ？（選ぶまで結果は隠れます）</div>
-      <div class="jns-demo-choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div style="font-weight:700; font-size:0.94rem; color:#0f2547;">実験1・実験2を切り替えて選ぼう：宿泊客が最もタオルを再利用した案内カードはどれ？</div>
+      <div class="jns-demo-mode-row" style="margin-top:8px;">
+        <button type="button" class="jns-demo-mode-btn active" id="towelExp1Btn" onclick="setTowelExp(1)">実験1：環境保護 vs 宿泊客の75%</button>
+        <button type="button" class="jns-demo-mode-btn" id="towelExp2Btn" onclick="setTowelExp(2)">実験2：自分に近い他者（この部屋）</button>
+      </div>
+      <div class="jns-demo-choice-grid" id="towelChoices" style="grid-template-columns: repeat(2, 1fr);">
         <button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)">
           <strong>① 環境保護のお願い</strong>
           <span>「水と電力を守りましょう」</span>
@@ -77,10 +81,6 @@
         <button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)">
           <strong>② 他の宿泊客の75％</strong>
           <span>「他の宿泊客の75％が再利用」</span>
-        </button>
-        <button type="button" class="jns-demo-choice" id="t3" onclick="pickTowel(3, this)">
-          <strong>③ この部屋の75％</strong>
-          <span>「この部屋に泊まった人の75％」</span>
         </button>
       </div>
       <div class="jns-demo-reveal" id="towelReveal">
@@ -138,7 +138,7 @@
       <ul>
         <li><b>不確実な状況ほど働く</b>：初めての店・高額商品・比較が難しいサービスほど他人の評価に頼る。</li>
         <li><b>類似性（Similarity）が鍵</b>：「みんな」より「同じ大学生」「同じ悩みを持つ人」の声が刺さる。</li>
-        <li><b>星4.2〜4.6の黄金帯</b>：星5.0満点だけはサクラを疑われやすい。正直な注意点がある方が購買率が上がる。</li>
+        <li><b>満点より「正直な星4台」</b>：星5.0満点ばかりだとサクラを疑われやすく、多少の注意点も含めた星4台の方が信頼されやすい傾向があります。</li>
       </ul>
     </div>
     <div class="info">
@@ -193,16 +193,16 @@
         <div class="jns-ext-result-lead"><b>💡 ステマ規制（景表法）の対象：</b>広告であることを隠して口コミ風に見せる行為は、日本では景品表示法（不当表示）の措置命令対象となり得ます。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PR表記・実在庫・実期限を徹底し、AI生成素材を使う場合も著作権・肖像権を事前確認して、授業整理・倫理4基準（OECD［Organisation for Economic Co-operation and Development：経済協力開発機構］報告書2022を参考に本授業で整理）をすべて満たす。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿、リセットされる偽カウントダウン、権利未確認のAI画像を商用広告に使う行為はすべてNG。</div>
-          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、社会的証明・希少性＋4大現象＋ステマ規制・AI著作権・倫理4基準（本授業整理）で完璧な総仕上げ！</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿（景品表示法・ステマ規制のおそれ）、リセットされる偽カウントダウン（景品表示法・有利誤認等のおそれ）、他者の著作権・肖像権を侵害するAI生成物の無断商用利用はNG（利用規約や権利侵害の有無・表示ルールを分けて確認する）。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、社会的証明・希少性＋10大現象の総統合＋ステマ規制・AI著作権・倫理4基準（本授業整理）で完璧な総仕上げ！</div>
         </div>
       </div>
       <div class="jns-ext-result" data-for="B">
         <div class="jns-ext-result-lead"><b>🔥 10大現象の総統合 × 誠実な倫理：</b>「#PR」を明記しても、本当に良い体験であれば<b>ウィンザー効果</b>や<b>バンドワゴン効果</b>は十分に働きます。また残り席数・期間限定（FOMO）や対象者限定（カリギュラ）も、すべて「事実」に基づくことが大前提です。</div>
         <div class="jns-ext-meta-grid">
           <div class="jns-ext-meta-box is-good"><b>💻 デジマ実務での誠実UI活用</b>PR表記・実在庫・実期限を徹底し、AI生成素材を使う場合も著作権・肖像権を事前確認して、授業整理・倫理4基準（OECD［Organisation for Economic Co-operation and Development：経済協力開発機構］報告書2022を参考に本授業で整理）をすべて満たす。</div>
-          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿、リセットされる偽カウントダウン、権利未確認のAI画像を商用広告に使う行為はすべてNG。</div>
-          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、社会的証明・希少性＋4大現象＋ステマ規制・AI著作権・倫理4基準（本授業整理）で完璧な総仕上げ！</div>
+          <div class="jns-ext-meta-box is-ng"><b>⚠️ NGダークパターン・法規注意点</b>ステマ投稿（景品表示法・ステマ規制のおそれ）、リセットされる偽カウントダウン（景品表示法・有利誤認等のおそれ）、他者の著作権・肖像権を侵害するAI生成物の無断商用利用はNG（利用規約や権利侵害の有無・表示ルールを分けて確認する）。</div>
+          <div class="jns-ext-meta-box is-exam"><b>📝 第13回テスト＆実務での活かし方</b>第13回テストや実務設計では、社会的証明・希少性＋10大現象の総統合＋ステマ規制・AI著作権・倫理4基準（本授業整理）で完璧な総仕上げ！</div>
         </div>
       </div>
     </div>
@@ -219,34 +219,72 @@ function switchTab(n) {
   }
 }
 
+var towelExp = 1;
+function setTowelExp(exp) {
+  towelExp = exp;
+  document.getElementById("towelExp1Btn").classList.toggle("active", exp === 1);
+  document.getElementById("towelExp2Btn").classList.toggle("active", exp === 2);
+  document.getElementById("towelReveal").classList.remove("is-open");
+  var grid = document.getElementById("towelChoices");
+  if (exp === 1) {
+    grid.style.gridTemplateColumns = "repeat(2, 1fr)";
+    grid.innerHTML =
+      '<button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)"><strong>① 環境保護のお願い</strong><span>「水と電力を守りましょう」</span></button>' +
+      '<button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)"><strong>② 他の宿泊客の75％</strong><span>「他の宿泊客の75％が再利用」</span></button>';
+  } else {
+    grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+    grid.innerHTML =
+      '<button type="button" class="jns-demo-choice" id="t1" onclick="pickTowel(1, this)"><strong>① 環境保護（正論）</strong><span>「環境のためにご協力ください」</span></button>' +
+      '<button type="button" class="jns-demo-choice" id="t2" onclick="pickTowel(2, this)"><strong>② 他の社会的証明条件</strong><span>一般の宿泊客・市民などの平均</span></button>' +
+      '<button type="button" class="jns-demo-choice" id="t3" onclick="pickTowel(3, this)"><strong>③ この部屋の75％</strong><span>「この部屋に泊まった人の75％」</span></button>';
+  }
+}
+
 function pickTowel(n, btn) {
-  ["t1", "t2", "t3"].forEach(function (id) { document.getElementById(id).classList.remove("is-selected"); });
+  document.querySelectorAll("#towelChoices .jns-demo-choice").forEach(function (el) { el.classList.remove("is-selected"); });
   if (btn) btn.classList.add("is-selected");
   document.getElementById("towelReveal").classList.add("is-open");
   var v = document.getElementById("towelVerdict");
   var note = document.getElementById("towelNote");
-  if (n === 3) {
-    v.textContent = "✅ 正解！③「この部屋の75％」が 49.3％（実験2内で最高）でした！";
-    v.style.color = "#059669";
+  var svg = document.getElementById("towelSvg");
+  if (towelExp === 1) {
+    if (n === 2) {
+      v.textContent = "✅ 正解！実験1では②「他の宿泊客の75％」が 44.1％（正論より+9.0pt）でした！";
+      v.style.color = "#059669";
+    } else {
+      v.textContent = "💡 実験1では②「他の宿泊客の75％」が 44.1％（正論より+9.0pt）でした！";
+      v.style.color = "#0284c7";
+    }
+    note.textContent = "実験1では「環境保護の正論」より「他の宿泊客もしている（社会的証明）」の方が再利用率が高くなりました（出典：Goldstein, Cialdini, & Griskevicius, 2008, Journal of Consumer Research）。";
+    svg.innerHTML =
+      '<text x="10" y="20" font-size="11" font-weight="800" fill="#0369a1">実験1の結果（Goldstein et al., 2008）</text>' +
+      '<text x="10" y="54" font-size="11.5" font-weight="700" fill="#475569">① 環境保護（正論）</text>' +
+      '<rect x="150" y="40" width="130" height="20" rx="4" fill="#94a3b8"/>' +
+      '<text x="286" y="54" font-size="11.5" font-weight="700" fill="#475569">35.1％</text>' +
+      '<text x="10" y="94" font-size="11.5" font-weight="700" fill="#0284c7">② 他の宿泊客75％</text>' +
+      '<rect x="150" y="80" width="164" height="20" rx="4" fill="#0284c7"/>' +
+      '<text x="320" y="94" font-size="11.5" font-weight="700" fill="#0284c7">44.1％（＋9.0pt）</text>';
   } else {
-    v.textContent = "💡 ③「この部屋の75％」が 49.3％（実験2内で最高）でした！";
-    v.style.color = "#0284c7";
+    if (n === 3) {
+      v.textContent = "✅ 正解！実験2では③「この部屋の75％」が 49.3％（実験2内で最高）でした！";
+      v.style.color = "#059669";
+    } else {
+      v.textContent = "💡 実験2では③「この部屋の75％」が 49.3％（実験2内で最高）でした！";
+      v.style.color = "#0284c7";
+    }
+    note.textContent = "実験2では、自分に近い属性（同じ部屋に泊まった人）を示した条件が最も高い再利用率でした。※追試では効果が一貫しない場合もあります（出典：Goldstein, Cialdini, & Griskevicius, 2008）。";
+    svg.innerHTML =
+      '<text x="10" y="20" font-size="11" font-weight="800" fill="#b45309">実験2の結果（Goldstein et al., 2008）</text>' +
+      '<text x="10" y="50" font-size="11" font-weight="700" fill="#475569">① 環境保護（正論）</text>' +
+      '<rect x="150" y="36" width="138" height="18" rx="4" fill="#94a3b8"/>' +
+      '<text x="294" y="50" font-size="11" font-weight="700" fill="#475569">37.2％</text>' +
+      '<text x="10" y="82" font-size="11" font-weight="700" fill="#0284c7">② 他条件平均</text>' +
+      '<rect x="150" y="68" width="159" height="18" rx="4" fill="#0284c7"/>' +
+      '<text x="315" y="82" font-size="11" font-weight="700" fill="#0284c7">42.8％</text>' +
+      '<text x="10" y="114" font-size="11" font-weight="700" fill="#b45309">③ この部屋の75％</text>' +
+      '<rect x="150" y="100" width="183" height="18" rx="4" fill="#d97706"/>' +
+      '<text x="339" y="114" font-size="11" font-weight="700" fill="#b45309">49.3％（最高）</text>';
   }
-  note.textContent = "自分に近い他者（同じ部屋に泊まった人）を示した条件は、実験2では最も高い再利用率でした。※①②は実験1、③は実験2の結果（実験2の正論条件37.2％・他の社会的証明条件の平均42.8％）。追試では効果が一貫しない場合もあります（出典：Goldstein, Cialdini, & Griskevicius, 2008, Journal of Consumer Research）。";
-  document.getElementById("towelSvg").innerHTML =
-    '<text x="10" y="15" font-size="10.5" font-weight="800" fill="#0369a1">実験1</text>' +
-    '<text x="10" y="38" font-size="11" font-weight="700" fill="#475569">① 環境保護</text>' +
-    '<rect x="130" y="25" width="130" height="18" rx="4" fill="#94a3b8"/>' +
-    '<text x="266" y="38" font-size="11" font-weight="700" fill="#475569">35.1％</text>' +
-    '<text x="10" y="68" font-size="11" font-weight="700" fill="#0284c7">② 他の宿泊客75％</text>' +
-    '<rect x="130" y="55" width="164" height="18" rx="4" fill="#0284c7"/>' +
-    '<text x="300" y="68" font-size="11" font-weight="700" fill="#0284c7">44.1％（＋9.0pt）</text>' +
-    '<line x1="10" y1="84" x2="430" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>' +
-    '<text x="10" y="102" font-size="10.5" font-weight="800" fill="#b45309">実験2</text>' +
-    '<text x="10" y="126" font-size="11" font-weight="700" fill="#b45309">③ この部屋の75％</text>' +
-    '<rect x="130" y="113" width="184" height="18" rx="4" fill="#d97706"/>' +
-    '<text x="320" y="126" font-size="11" font-weight="700" fill="#b45309">49.3％（実験2内最高）</text>' +
-    '<text x="10" y="154" font-size="9.5" fill="#64748b">※①②＝実験1／③＝実験2（正論37.2％・他の社会的証明条件平均42.8％）</text>';
 }
 
 var fakeReloads = 0;
