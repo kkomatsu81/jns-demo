@@ -134,6 +134,7 @@
       gap: 14px;
     }
     .card {
+      position: relative;
       display: flex;
       flex-direction: column;
       background: var(--card);
@@ -204,12 +205,20 @@
       text-decoration: none;
     }
     .cta-sub {
+      position: relative;
+      z-index: 2;
       display: inline-block;
       margin-top: 6px;
       font-size: 0.8rem;
       font-weight: 700;
       color: #0f766e;
       text-decoration: none;
+    }
+    div.card .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
     .cta-sub:hover { text-decoration: underline; }
     footer {
@@ -283,7 +292,7 @@
         <span class="cta">体験デモを開く →</span>
       </a>
 
-      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="" data-digima="Web集客">
+      <a class="card" href="loss_aversion_marketing_design.html" data-phenomena="FOMO" data-digima="Web集客">
         <span class="badge">第2回①</span>
         <h2>損失回避とプロスペクト理論①</h2>
         <p>コイン投げ＋SVG S字価値関数・マグカップ実験・NG恐怖煽り vs 誠実保証UIの3タブで体感する。</p>
@@ -311,7 +320,7 @@
         <p>5,000円引き実験＋SVG逓減カーブ・快楽編集・NG後出し請求 vs 誠実総額UIの3タブで操作する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">コントラスト効果</span>
-          <span class="mini-tag dg">② LPO・EFO・CJM（Customer Journey Map：カスタマージャーニーマップ／顧客体験図）</span>
+          <span class="mini-tag dg">② LPO・EFO</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -346,7 +355,7 @@
         <p>選好逆転＆SVG双曲割引カーブ・開始摩擦ファネルSVG・NG偽期限 vs 誠実1ステップUIの3タブで体感する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">目標勾配</span>
-          <span class="mini-tag dg">⑤ ナーチャリング・SLA（Service Level Agreement：サービス品質保証／部門間合意基準）</span>
+          <span class="mini-tag dg">⑤ ナーチャリング</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -358,7 +367,7 @@
         <div class="card-tags">
           <span class="mini-tag ph">バンドワゴン効果</span>
           <span class="mini-tag ph">おとり効果</span>
-          <span class="mini-tag dg">⑤ MA・SFA・CRM</span>
+          <span class="mini-tag dg">⑤ MA・CRM</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -395,7 +404,7 @@
           <span class="mini-tag ph">おとり効果</span>
           <span class="mini-tag ph">コントラスト効果</span>
           <span class="mini-tag ph">ゼロ価格効果</span>
-          <span class="mini-tag dg">⑥ AI動的価格・GA4（Google Analytics 4：グーグル・アナリティクス4／アクセス解析ツール）</span>
+          <span class="mini-tag dg">⑥ GA4計測</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
@@ -418,7 +427,7 @@
         <p>ホテルタオル実験SVG・30秒「偽タイマー」裏側暴き・NGステマ vs 誠実表示UIの3タブで体験する。</p>
         <div class="card-tags">
           <span class="mini-tag ph">FOMO・カリギュラ【俗称】・バンドワゴン・ウィンザー【俗称】</span>
-          <span class="mini-tag dg">⑥ ステマ規制・AI著作権</span>
+          <span class="mini-tag dg">⑥ ステマ規制</span>
         </div>
         <span class="cta">体験デモを開く →</span>
       </a>
