@@ -151,7 +151,10 @@
             <label><input type="checkbox" id="optBreak" checked> 15分ごとに休憩リマインダーを出す</label>
             <label><input type="checkbox" id="optHideLike" checked> 他人の「いいね数」を非表示にする</label>
           </div>
-          <button type="button" class="action-btn ok" onclick="tapAttentionOk()">通知をまとめて確認する</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="action-btn ok" onclick="tapAttentionOk()">通知をまとめて確認する</button>
+            <button type="button" class="action-btn reset" onclick="resetAttentionNg()">リセット</button>
+          </div>
           <div class="feed-log" id="okLog">設定した重要通知だけを受け取り、自分の時間を守れます。</div>
         </div>
       </div>
@@ -320,6 +323,9 @@ function resetAttentionNg() {
   document.getElementById("ngMinutes").textContent = "0分";
   document.getElementById("ngMeter").style.width = "10%";
   document.getElementById("ngLog").textContent = "赤いバッジが気になり、ついアプリを開いてしまった…";
+  document.getElementById("okFocus").textContent = "100% キープ";
+  document.getElementById("okMeter").style.width = "100%";
+  document.getElementById("okLog").textContent = "設定した重要通知だけを受け取り、自分の時間を守れます。";
 }
 function tapAttentionOk() {
   var cnt = (document.getElementById("optImportant").checked ? 1 : 0) +

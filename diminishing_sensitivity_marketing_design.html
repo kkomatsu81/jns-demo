@@ -129,7 +129,10 @@
           <div style="font-size:0.84rem; color:#115e59;">購入満足度：<strong id="allinScore">75%</strong></div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="allinMeter" style="width:75%;"></div></div>
           <div class="jns-demo-feedback" id="allinLog">最初から「税込・送料込み総額 4,630円」を1回で明示。後出しの痛みがゼロです。</div>
-          <button type="button" class="jns-demo-btn is-ok" onclick="stepAllin()">🎁 購入する（嬉しい特典を2回に分けて受取）</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ok" onclick="stepAllin()">🎁 購入する（嬉しい特典を2回に分けて受取）</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetDrip()">リセット</button>
+          </div>
         </div>
       </div>
     </div>
@@ -391,6 +394,10 @@ function resetDrip() {
   document.getElementById("dripMeter").style.width = "20%";
   document.getElementById("dripLog").textContent = "「本体 3,000円！安い！」と思って購入手続きへ進みます。";
   document.getElementById("dripNextBtn").textContent = "購入手続きへ進む";
+  allinStep = 0;
+  document.getElementById("allinScore").textContent = "75%";
+  document.getElementById("allinMeter").style.width = "75%";
+  document.getElementById("allinLog").textContent = "最初から「税込・送料込み総額 4,630円」を1回で明示。後出しの痛みがゼロです。";
 }
 
 var allinStep = 0;

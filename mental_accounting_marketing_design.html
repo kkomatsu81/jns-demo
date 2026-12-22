@@ -107,6 +107,7 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="jns-demo-btn is-ok" onclick="actSubOk('keep')">✅ 納得して継続する</button>
               <button type="button" class="jns-demo-btn is-ok" onclick="actSubOk('pause')">⏸ 1タップで休止</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetSubNg()">リセット</button>
             </div>
           </div>
         </div>
@@ -232,6 +233,9 @@ function resetSubNg() {
   document.getElementById("subNgTrust").textContent = "20%";
   document.getElementById("subNgMeter").style.width = "20%";
   document.getElementById("subNgLog").textContent = "無料体験終了日…事前メールなしで980円が自動請求されました。";
+  document.getElementById("subOkScore").textContent = "85%";
+  document.getElementById("subOkMeter").style.width = "85%";
+  document.getElementById("subOkLog").textContent = "「作品3点・学習18時間」の保有効果を確認しつつ、1タップで休止・解約も選べます。";
 }
 function actSubOk(kind) {
   document.getElementById("subOkScore").textContent = "100%";

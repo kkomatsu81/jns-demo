@@ -366,7 +366,10 @@
               <div style="font-size:0.86rem; color:#0f2547;">実売実績のある松12,800円／竹5,980円／梅3,980円を高い順に並べ、用途別ガイドを明示。</div>
               <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestMsrpMeter" style="width:85%;"></div></div>
               <div class="jns-demo-feedback" id="honestMsrpLog">嘘の元値を使わなくても、実在する上位プランとの比較で納得感が生まれます。</div>
-              <button type="button" class="jns-demo-btn is-ok" onclick="actHonestMsrp()">✅ 納得して竹（5,980円）を選ぶ</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="jns-demo-btn is-ok" onclick="actHonestMsrp()">✅ 納得して竹（5,980円）を選ぶ</button>
+                <button type="button" class="jns-demo-btn is-reset" onclick="resetMsrp()">リセット</button>
+              </div>
             </div>
           </div>
         </div>
@@ -626,6 +629,8 @@
       document.getElementById("msrpBadge").textContent = "未調査";
       document.getElementById("msrpMeter").style.width = "15%";
       document.getElementById("msrpLog").textContent = "「約3万円が5千円！？」と飛びつきたくなりますが、販売実績を調べてみましょう。";
+      document.getElementById("honestMsrpMeter").style.width = "85%";
+      document.getElementById("honestMsrpLog").textContent = "嘘の元値を使わなくても、実在する上位プランとの比較で納得感が生まれます。";
     }
     function actHonestMsrp() {
       document.getElementById("honestMsrpMeter").style.width = "100%";

@@ -113,7 +113,10 @@
             <div style="font-size:0.84rem; color:#115e59;">CX（顧客体験）記憶：<strong id="endOkMem">80%</strong></div>
             <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="endOkMeter" style="width:80%;"></div></div>
             <div class="jns-demo-feedback" id="endOkLog">スマホ順番通知で待ち時間ストレス（マイナス・ピーク）を消し、退店時も1タップ完了。</div>
-            <button type="button" class="jns-demo-btn is-ok" onclick="stepEndOk()">✅ 事前決済＆お礼メッセージを受け取る</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ok" onclick="stepEndOk()">✅ 事前決済＆お礼メッセージを受け取る</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetEndNg()">リセット</button>
+            </div>
           </div>
         </div>
       </div>
@@ -274,6 +277,9 @@ function resetEndNg() {
   document.getElementById("endNgMem").textContent = "90%";
   document.getElementById("endNgMeter").style.width = "90%";
   document.getElementById("endNgLog").textContent = "料理も接客も最高（90点）でした！さあアプリで退会・精算しようとしたら…";
+  document.getElementById("endOkMem").textContent = "80%";
+  document.getElementById("endOkMeter").style.width = "80%";
+  document.getElementById("endOkLog").textContent = "スマホ順番通知で待ち時間ストレス（マイナス・ピーク）を消し、退店時も1タップ完了。";
 }
 function stepEndOk() {
   document.getElementById("endOkMem").textContent = "100%";

@@ -93,7 +93,10 @@
             <div style="font-size:0.84rem; color:#115e59;">完了進捗：<strong id="pbOkPct">50%</strong></div>
             <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="pbOkMeter" style="width:50%;"></div></div>
             <div class="jns-demo-feedback" id="pbOkLog">まずは1問だけのミニ診断！あとから必要な項目だけ入力できます。</div>
-            <button type="button" class="jns-demo-btn is-ok" onclick="stepPbOk()">✅ 1クリックで診断を完了する</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ok" onclick="stepPbOk()">✅ 1クリックで診断を完了する</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetPbNg()">リセット</button>
+            </div>
           </div>
         </div>
       </div>
@@ -255,6 +258,10 @@ function resetPbNg() {
   document.getElementById("pbNgDrop").textContent = "75%";
   document.getElementById("pbNgMeter").style.width = "75%";
   document.getElementById("pbNgLog").textContent = "「今すぐ登録しないと損！」と煽りつつ、入力欄が10項目も並んでいます。";
+  document.getElementById("pbOkBadge").textContent = "ステップ 1/2";
+  document.getElementById("pbOkPct").textContent = "50%";
+  document.getElementById("pbOkMeter").style.width = "50%";
+  document.getElementById("pbOkLog").textContent = "まずは1問だけのミニ診断！あとから必要な項目だけ入力できます。";
 }
 function stepPbOk() {
   document.getElementById("pbOkBadge").textContent = "完了 2/2";

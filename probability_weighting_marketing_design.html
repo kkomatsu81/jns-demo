@@ -156,7 +156,10 @@
             </div>
             <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestGachaMeter" style="width:85%;"></div></div>
             <div class="jns-demo-feedback" id="honestGachaLog">低い確率を過大評価させず、上限と確実な特典を示すことで納得して楽しめます。</div>
-            <button type="button" class="jns-demo-btn is-ok" onclick="pullHonestGacha()">✅ 条件に納得して参加する</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jns-demo-btn is-ok" onclick="pullHonestGacha()">✅ 条件に納得して参加する</button>
+              <button type="button" class="jns-demo-btn is-reset" onclick="resetNgGacha()">リセット</button>
+            </div>
           </div>
         </div>
       </div>
@@ -343,6 +346,8 @@ function resetNgGacha() {
   document.getElementById("gachaTrust").textContent = "10%";
   document.getElementById("gachaMeter").style.width = "10%";
   document.getElementById("gachaLog").textContent = "「今だけ限定SSR超絶UP！」と書いてありますが、正確な確率（%）は非表示です。";
+  document.getElementById("honestGachaMeter").style.width = "85%";
+  document.getElementById("honestGachaLog").textContent = "低い確率を過大評価させず、上限と確実な特典を示すことで納得して楽しめます。";
 }
 function pullHonestGacha() {
   document.getElementById("honestGachaMeter").style.width = "100%";

@@ -116,7 +116,10 @@
           </div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="zeroOkMeter" style="width:85%;"></div></div>
           <div class="jns-demo-feedback" id="zeroOkLog">日割りの魅力を伝えつつ、総額と解約条件を同じ視野に並べるのが倫理の鉄則です。</div>
-          <button type="button" class="jns-demo-btn is-ok" onclick="actZeroOk()">✅ 条件に納得して申し込む</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ok" onclick="actZeroOk()">✅ 条件に納得して申し込む</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetZeroNg()">リセット</button>
+          </div>
         </div>
       </div>
     </div>
@@ -283,6 +286,8 @@ function resetZeroNg() {
   document.getElementById("zeroNgTrust").textContent = "20%";
   document.getElementById("zeroNgMeter").style.width = "20%";
   document.getElementById("zeroNgLog").textContent = "特大文字で「今だけ実質 0円！」と表示。画面下の小さな※印を押してみましょう。";
+  document.getElementById("zeroOkMeter").style.width = "85%";
+  document.getElementById("zeroOkLog").textContent = "日割りの魅力を伝えつつ、総額と解約条件を同じ視野に並べるのが倫理の鉄則です。";
 }
 function actZeroOk() {
   document.getElementById("zeroOkMeter").style.width = "100%";

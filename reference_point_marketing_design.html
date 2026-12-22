@@ -145,7 +145,10 @@
           </div>
           <div style="font-size:0.82rem; color:#115e59;">納得度（イメージ）：<strong id="honestDualScore">中〜高</strong></div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="honestDualMeter" style="width:75%;"></div></div>
-          <button type="button" class="jns-demo-btn is-ok" onclick="toggleHonestBasis()">📋 誰向けか・実売根拠を表示する</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ok" onclick="toggleHonestBasis()">📋 誰向けか・実売根拠を表示する</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetDualPrice()">リセット</button>
+          </div>
           <div class="jns-demo-feedback" id="honestDualLog">各プランの「向いている人」と過去の販売実績を並べて比較できます。</div>
           <div style="font-size:0.78rem; color:#475569; margin-top:6px;">※上位プランに実質価値がある3プラン提示は松竹梅（極端の回避）／コントラスト効果であり、おとり効果ではありません。</div>
         </div>
@@ -362,6 +365,10 @@ function resetDualPrice() {
   document.getElementById("dualTrust").textContent = "低";
   document.getElementById("dualMeter").style.width = "15%";
   document.getElementById("dualLog").textContent = "「9,800円が1,980円ならお得」に見えますが、実売履歴を調べてみましょう。";
+  honestBasisOpen = false;
+  document.getElementById("honestDualScore").textContent = "中〜高";
+  document.getElementById("honestDualMeter").style.width = "75%";
+  document.getElementById("honestDualLog").textContent = "各プランの「向いている人」と過去の販売実績を並べて比較できます。";
 }
 
 var honestBasisOpen = false;
