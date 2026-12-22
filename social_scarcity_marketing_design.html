@@ -115,7 +115,10 @@
           <div style="font-size:0.85rem; color:#881337;">「一般の購入者」を装ったPR投稿＋低評価削除で★5.0のみ掲載。</div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ng" id="scNgMeter" style="width:25%;"></div></div>
           <div class="jns-demo-feedback" id="scNgLog">「みんな大絶賛！」に見えますが、ステマ規制（景表法）違反のリスクがあります。</div>
-          <button type="button" class="jns-demo-btn is-ng" onclick="checkScNg()">🔍 投稿の依頼元を確認する</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ng" onclick="checkScNg()">🔍 投稿の依頼元を確認する</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetScNg()">リセット</button>
+          </div>
         </div>
 
         <div class="jns-demo-uibox is-good">
@@ -127,6 +130,9 @@
           </div>
           <div class="jns-demo-meter"><div class="jns-demo-meter-fill ok" id="scOkMeter" style="width:100%;"></div></div>
           <div class="jns-demo-feedback" id="scOkLog">理由と事実に基づく希少性と透明な口コミは、長期的なブランド信頼を高めます。</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetScNg()">リセット</button>
+          </div>
         </div>
       </div>
     </div>
@@ -317,6 +323,13 @@ function checkScNg() {
   document.getElementById("scNgBadge").textContent = "ステマ規制のおそれ";
   document.getElementById("scNgMeter").style.width = "100%";
   document.getElementById("scNgLog").textContent = "⚠️ 企業から報酬を受け取っていたのに「PR」を隠していました！2023年10月施行のステマ規制（景表法）の対象となるおそれがあります。";
+}
+function resetScNg() {
+  document.getElementById("scNgBadge").textContent = "不信リスク";
+  document.getElementById("scNgMeter").style.width = "25%";
+  document.getElementById("scNgLog").textContent = "「みんな大絶賛！」に見えますが、ステマ規制（景表法）違反のリスクがあります。";
+  document.getElementById("scOkMeter").style.width = "100%";
+  document.getElementById("scOkLog").textContent = "理由と事実に基づく希少性と透明な口コミは、長期的なブランド信頼を高めます。";
 }
 </script>
   <script src="jns-demo-common.js" defer></script>

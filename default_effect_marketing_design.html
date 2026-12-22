@@ -261,7 +261,10 @@
             </label>
           </div>
           <div class="jns-demo-feedback" id="dnLog">「結局チェックを入れると届くの？届かないの？」と誤操作を誘うトリック質問です。</div>
-          <button type="button" class="jns-demo-btn is-ng" onclick="testDoubleNeg()">この状態で送信する</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="jns-demo-btn is-ng" onclick="testDoubleNeg()">この状態で送信する</button>
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetDoubleNeg()">リセット</button>
+          </div>
         </div>
 
         <div class="jns-demo-uibox is-good">
@@ -275,6 +278,9 @@
             </label>
           </div>
           <div class="jns-demo-feedback" id="sdLog">有料・広告は必ずオプトイン（初期OFF）、学習支援など顧客利益になる通知だけ分かりやすく提案します。</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="jns-demo-btn is-reset" onclick="resetDoubleNeg()">リセット</button>
+          </div>
         </div>
       </div>
     </div>
@@ -471,6 +477,13 @@ function testDoubleNeg() {
   document.getElementById("dnLog").textContent = chk
     ? "チェックを入れた＝「受け取らないことを希望しない」＝広告メールが届く設定になってしまいました！"
     : "チェックを外した＝混乱して意図と逆の結果になりやすいトリック質問（ダークパターン）です。";
+}
+function resetDoubleNeg() {
+  document.getElementById("dnChk").checked = false;
+  document.getElementById("dnBadge").textContent = "混乱度 大";
+  document.getElementById("dnLog").textContent = "「結局チェックを入れると届くの？届かないの？」と誤操作を誘うトリック質問です。";
+  document.getElementById("sdOpt1").checked = false;
+  document.getElementById("sdOpt2").checked = true;
 }
 
 drawOrganSvg("optin");

@@ -180,6 +180,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="action-btn ok" onclick="honestAction('pause')">⏸ 1か月一時休止</button>
             <button type="button" class="action-btn ok" onclick="honestAction('cancel')">✅ 1タップで解約</button>
+            <button type="button" class="action-btn reset" onclick="resetRoach()">最初からやり直す</button>
           </div>
           <div class="feedback" id="honestOut">現在の状態：無料体験中（終了3日前に事前通知あり）</div>
         </div>
@@ -323,6 +324,9 @@ function resetAttentionNg() {
   document.getElementById("ngMinutes").textContent = "0分";
   document.getElementById("ngMeter").style.width = "10%";
   document.getElementById("ngLog").textContent = "赤いバッジが気になり、ついアプリを開いてしまった…";
+  document.getElementById("optImportant").checked = true;
+  document.getElementById("optBreak").checked = true;
+  document.getElementById("optHideLike").checked = true;
   document.getElementById("okFocus").textContent = "100% キープ";
   document.getElementById("okMeter").style.width = "100%";
   document.getElementById("okLog").textContent = "設定した重要通知だけを受け取り、自分の時間を守れます。";
@@ -364,6 +368,7 @@ function resetRoach() {
   document.getElementById("roachCount").textContent = "0回タップ";
   document.getElementById("roachText").textContent = "無料体験中（あと3日で自動課金）";
   document.getElementById("roachNextBtn").textContent = "それでも全特典と履歴を失って解約へ進む";
+  document.getElementById("honestOut").textContent = "現在の状態：無料体験中（終了3日前に事前通知あり）";
 }
 function honestAction(kind) {
   document.getElementById("honestOut").textContent = (kind === "pause")
