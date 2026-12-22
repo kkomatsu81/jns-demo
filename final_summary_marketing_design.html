@@ -103,16 +103,17 @@
           <svg id="layerMapSvg" viewBox="0 0 460 220" aria-label="行動経済学4段重ねの土台マップ">
             <rect id="layerRect4" x="20" y="10" width="420" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(4)"/>
             <text x="230" y="33" font-size="13" font-weight="800" fill="#1e3a8a" text-anchor="middle" style="pointer-events:none;">第4層：ナッジ・社会的証明・希少性（第11〜12回）</text>
-            <rect id="layerRect3" x="20" y="52" width="420" height="36" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(3)"/>
-            <text x="230" y="75" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle" style="pointer-events:none;">第3層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）</text>
-            <rect id="layerRect2" x="20" y="94" width="420" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(2)"/>
-            <text x="230" y="117" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle" style="pointer-events:none;">第2層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）</text>
+            <rect id="layerRect3" x="20" y="52" width="420" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(3)"/>
+            <text x="230" y="75" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle" style="pointer-events:none;">第3層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）</text>
+            <rect id="layerRect2" x="20" y="94" width="420" height="36" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(2)"/>
+            <text x="230" y="117" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle" style="pointer-events:none;">第2層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）</text>
             <rect id="layerRect1" x="20" y="136" width="420" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(1)"/>
             <text x="230" y="159" font-size="13" font-weight="800" fill="#9f1239" text-anchor="middle" style="pointer-events:none;">第1層：人間の認知基盤 System 1 / System 2（第7回）</text>
             <rect id="layerRect0" x="20" y="178" width="420" height="34" rx="8" fill="#0f2547" stroke="#0f2547" stroke-width="1.5" style="cursor:pointer;" onclick="pickLayer(0)"/>
             <text x="230" y="199" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none;">土台（舞台）：情報ネットワーク社会の3大構造（第1回）</text>
           </svg>
         </div>
+        <p style="font-size:0.8rem; color:#475569; margin:6px 0 8px;">※層は授業回順ではなく、土台から応用への順（理論→現象→システム）です。</p>
         <div class="jns-demo-feedback" id="layerDetailBox" style="margin-bottom:16px;">上のマップの層をクリックすると、各層の狙いと該当回のデモリンクが表示されます。</div>
 
         <h3 style="font-size:1.05rem; color:#0f2547; margin-bottom:6px;">🔍 顧客が止まっている場面から逆引き（3軸マッチング）</h3>
@@ -483,11 +484,11 @@
     var LAYERS = [
       { title: "土台（舞台）：情報ネットワーク社会の3大構造（第1回）", desc: "ネットワーク効果・アテンションエコノミー・フリーミアム／サブスクが、すべての行動経済学が動く舞台です。", url: "network_society_marketing_design.html" },
       { title: "第1層：人間の認知基盤 System 1 / System 2（第7回）", desc: "直感で速く動く System 1 と、熟慮する System 2 の切り替えが判断の出発点です。", url: "heuristics_choice_marketing_design.html" },
-      { title: "第2層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）", desc: "選択肢の絞り方、記憶のピークとエンド、言葉の切り口、最初の基準数字（アンカー）を設計します。", url: "peak_end_marketing_design.html" },
-      { title: "第3層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）", desc: "参照点・損失回避（約2倍）・感応度逓減・確率の歪み・心の財布・先延ばし心理を扱います。", url: "loss_aversion_marketing_design.html" },
+      { title: "第2層：プロスペクト理論・心の会計・現在バイアス（第2〜6回）", desc: "参照点・損失回避（約2倍）・感応度逓減・確率の歪み・心の財布・先延ばし心理を扱います。", url: "loss_aversion_marketing_design.html" },
+      { title: "第3層：選択過多・ピークエンド・フレーミング・アンカリング（第7〜10回）", desc: "選択肢の絞り方、記憶のピークとエンド、言葉の切り口、最初の基準数字（アンカー）を設計します。", url: "peak_end_marketing_design.html" },
       { title: "第4層：ナッジ・社会的証明・希少性（第11〜12回）", desc: "初期設定（デフォルト）や他者の行動・限定性を、倫理4基準を守って誠実に実装します。", url: "default_effect_marketing_design.html" }
     ];
-    var LAYER_STROKES = ["#0f2547", "#e11d48", "#d97706", "#059669", "#1d4ed8"];
+    var LAYER_STROKES = ["#0f2547", "#e11d48", "#059669", "#d97706", "#1d4ed8"];
     function pickLayer(idx) {
       for (var i = 0; i <= 4; i++) {
         var r = document.getElementById("layerRect" + i);
